@@ -1,0 +1,15 @@
+<svg id="f394fb39-4024-46e8-9a68-3f5e53f52bfd" data-name="Ebene 1" viewBox="0 0 267.99999 267.99999" version="1.1" width="268" height="268" xmlns="http://www.w3.org/2000/svg">
+  
+  <defs id="defs645">
+    <style id="style636">
+            .a8bd947d-a1f8-4a14-8069-c9663505e4b1{fill:url(#b905e2c4-4772-4914-b70f-44b4d19aca4b);}.a4ee1f07-8fee-4200-835a-e030a32bca90{fill:none;stroke:#1d1d1b;stroke-miterlimit:10;stroke-width:6px;shape-rendering:geometricPrecision;}
+        </style>
+    <linearGradient id="b905e2c4-4772-4914-b70f-44b4d19aca4b" x1="45.040001" y1="231.72" x2="231.72" y2="45.040001" gradientUnits="userSpaceOnUse" gradientTransform="translate(-4.3800049,-4.3800049)">
+      <stop offset="0" stop-color="#fff" id="stop638"></stop>
+      <stop offset="0" stop-color="#b8edff" id="stop640"></stop>
+      <stop offset="1" stop-color="#d4b8ff" id="stop642"></stop>
+    </linearGradient>
+  </defs>
+  <circle class="a8bd947d-a1f8-4a14-8069-c9663505e4b1" cx="134" cy="134" r="132" id="circle647" style="fill:url(#b905e2c4-4772-4914-b70f-44b4d19aca4b)"></circle>
+  <path id="bfa29dbe-bd65-4058-95bb-bdb844b1d3b1" data-name="Logo Pfad" class="a4ee1f07-8fee-4200-835a-e030a32bca90" d="m 225.19,177.51 -4,24.19 m -178.280005,-23.2 14.81,14 M 153.48,54.849995 57.619995,192.31 a 0.09,0.09 0 0 0 0.07,0.15 L 221.1,201.83 a 0.09,0.09 0 0 0 0.09,-0.13 L 153.62,54.869995 a 0.1,0.1 0 0 0 -0.14,-0.02 z m -19.74,-13.29 L 42.799995,178.31 a 0.13,0.13 0 0 0 0.11,0.19 L 225.09,177.7 a 0.12,0.12 0 0 0 0.1,-0.19 L 133.95,41.559995 a 0.12,0.12 0 0 0 -0.21,0 z m 0.11,-0.16 19.77,13.32"></path>
+</svg>
