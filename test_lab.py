@@ -96,7 +96,11 @@ class LabTests(unittest.TestCase):
     def test_featured_projects_and_identity(self):
         projects = json.loads((PUBLIC.parent / "projects.json").read_text(encoding="utf-8"))
         self.assertEqual([p["slug"] for p in projects["algorithmie"][:3]],
-                         ["edgepuzzle-server", "robotichand", "spectral-color"])
+                         ["edgepuzzle", "robotichand", "spectral-color"])
+        edge = projects["algorithmie"][0]
+        self.assertEqual(len(edge["links"]), 2)
+        self.assertEqual(sum("EdgePuzzle" in link["url"] for project in projects["algorithmie"]
+                             for link in project["links"]), 1)
         for items in projects.values():
             self.assertEqual(items, sorted(items, key=lambda p: not p["live"]))
             for item in items:

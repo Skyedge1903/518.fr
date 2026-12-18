@@ -149,12 +149,15 @@ const features = {
 const aliases = {
   embeddedcode: ["lidar", "robot autonome", "robot explorateur"],
   robotichand: ["main", "main robotique", "robot", "pouce"],
-  "edgepuzzle-server": [
-    "puzzle",
-    "edge puzzle",
-    "eternity",
-    "edge puzzle server",
+  "polynomial-solver": [
+    "wumpus",
+    "polynomialwumpus",
+    "polynomial solver",
+    "demineur",
+    "reines",
   ],
+  arbitrage: ["polymarket", "arbitrage"],
+  edgepuzzle: ["puzzle", "edge puzzle", "eternity", "edge puzzle server"],
   geomservices: [
     "geo",
     "carte",

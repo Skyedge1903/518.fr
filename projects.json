@@ -1,14 +1,18 @@
 {
   "algorithmie": [
     {
-      "name": "EdgePuzzle Server",
-      "slug": "edgepuzzle-server",
-      "topic": "OPTIMIZATION",
-      "text": "Version serveur : suivi en direct des meilleures solutions trouvées.",
+      "name": "Edge Puzzle",
+      "slug": "edgepuzzle",
+      "topic": "PUZZLES / OPTIMIZATION",
+      "text": "Solveur heuristique pour Eternity II, combinant recuit simulé, optimisation locale et recherche parallèle. Version serveur : suivi en direct des meilleures solutions trouvées.",
       "links": [
         {
           "url": "https://eternity.518.fr/",
           "label": "LIVE ↗"
+        },
+        {
+          "url": "https://github.com/Skyedge1903/EdgePuzzle",
+          "label": "SOURCE ↗"
         }
       ],
       "live": true,
@@ -121,20 +125,6 @@
       "scene": "34194e938566"
     },
     {
-      "name": "EdgePuzzle",
-      "slug": "edgepuzzle",
-      "topic": "OPTIMIZATION",
-      "text": "Solveur heuristique pour Eternity II, combinant recuit simulé, optimisation locale et recherche parallèle.",
-      "links": [
-        {
-          "url": "https://github.com/Skyedge1903/EdgePuzzle",
-          "label": "SOURCE ↗"
-        }
-      ],
-      "live": false,
-      "scene": "6bb7be1ea94b"
-    },
-    {
       "name": "GeomDpe",
       "slug": "geomdpe",
       "topic": "GEO / OSINT",
@@ -167,18 +157,18 @@
       "scene": null
     },
     {
-      "name": "PolynomialWumpus",
-      "slug": "polynomialwumpus",
+      "name": "Polynomial Solver",
+      "slug": "polynomial-solver",
       "topic": "PUZZLES",
-      "text": "Méthode en temps polynomial pour le jeu du Wumpus, basée sur un moteur de probabilité.",
+      "text": "Laboratoire d’inférence V6 pour quatre jeux : Démineur, Wumpus, Sudoku et Reines.",
       "links": [
         {
-          "url": "https://github.com/Skyedge1903/PolynomialWumpus",
-          "label": "SOURCE ↗"
+          "url": "https://github.com/Skyedge1903/PolynomialSolver",
+          "label": "DÉPÔT PRIVÉ ↗"
         }
       ],
       "live": false,
-      "scene": null
+      "scene": "polynomial"
     },
     {
       "name": "Rubik’s Cube",
@@ -379,10 +369,15 @@
       "name": "Arbitrage",
       "slug": "arbitrage",
       "topic": "ARBITRAGE",
-      "text": "Recherche d’opportunités d’arbitrage en cycles multi-chaînes et multi-paires.",
-      "links": [],
+      "text": "Recherche d’opportunités d’arbitrage en cycles multi-chaînes et multi-paires. Simulation multi-marchés sur Polymarket.",
+      "links": [
+        {
+          "url": "https://github.com/Skyedge1903/Arbitrage",
+          "label": "DÉPÔT PRIVÉ ↗"
+        }
+      ],
       "live": false,
-      "scene": null
+      "scene": "arbitrage"
     }
   ]
 }

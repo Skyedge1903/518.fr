@@ -92,6 +92,13 @@ export function catalog(root, onSelect) {
   );
   function fromHash() {
     topic = "all";
+    const aliases = new Map([
+      ["#edgepuzzle-server", "#edgepuzzle"],
+      ["#polynomialwumpus", "#polynomial-solver"],
+    ]);
+    const target = aliases.get(location.hash);
+    if (target && entries.some(a => a.hash === target))
+      history.replaceState(null, "", target);
     select(
       Math.max(
         0,

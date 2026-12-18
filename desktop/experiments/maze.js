@@ -95,16 +95,16 @@ orbit((ctx, camera, t) => {
     const a = points[path[k - 1]],
       b = points[path[k]];
     tip = a.map((v, i) => v + (b[i] - v) * Math.min(1, progress - k + 1));
-    const hue = 272 - (94 * k) / path.length;
+    const hue = 267 + (57 * k) / path.length;
     line(a, tip, "hsla(" + hue + ",100%,60%,.22)", 12 * a[3]);
     line(a, tip, "hsl(" + hue + ",100%,74%)", 5 * a[3]);
-    line(a, tip, "#ffffffaa", 1.6 * a[3]);
+    line(a, tip, "#ffd2f7aa", 1.6 * a[3]);
   }
   dot(points[0], 6, "#efbaff");
-  dot(points[124], 10, "#72fff74a");
-  dot(points[124], 4, "#80fff7");
-  ctx.shadowColor = "#9efaff";
+  dot(points[124], 10, "#a027ff88");
+  dot(points[124], 4, "#ff74c9");
+  ctx.shadowColor = "#ec49ff";
   ctx.shadowBlur = 22;
-  dot(tip, 6, "white");
+  dot(tip, 6, "#ffc5ee");
   ctx.shadowBlur = 0;
 });

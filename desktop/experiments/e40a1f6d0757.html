@@ -43,6 +43,7 @@ const W=canvas.width,H=canvas.height,quad=new Float32Array([-1,-1,1,-1,-1,1,-1,1
 // requires nu * dt / h² <= 1/4 (here 0.018).
 const dt = 0.016, h = 1 / 150, nu = 0.00005, iterations = 20;
 const diffusion = nu * dt / (h * h);
+let phase = 0;
 let cyl=[W/4,H/2],cylR=H/10,drag=false;
 
 function compile(src,type){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(s));return s}
@@ -63,10 +64,16 @@ const advFS=`precision highp float;uniform sampler2D u_velocity_texture,u_source
 // Apply the same prescribed velocities before and after projection.
 const constraints = `
 uniform vec2 u_cyl_pos;
-uniform float u_cyl_r;
+uniform float u_cyl_r, u_phase;
 vec2 constrainVelocity(vec2 pos, vec2 v) {
     if (distance(pos, u_cyl_pos) < u_cyl_r) return vec2(0.0);
-    if (pos.x < 2.0) return vec2(2.0, 0.0);
+    // Small transverse inlet oscillations break the symmetric wake.
+    if (pos.x < 2.0) {
+        float y = pos.y / u_cyl_r;
+        float crossFlow = 0.065 * sin(u_phase + 1.8 * y)
+                        + 0.035 * sin(2.3 * u_phase - 3.2 * y);
+        return vec2(2.0, crossFlow);
+    }
     return v;
 }`;
 const forceVelFS = `precision highp float;
@@ -117,11 +124,13 @@ canvas.onpointermove = e => {
 };
 
 function setObstacle(pass) {
+    gl.uniform1f(gl.getUniformLocation(pass, 'u_phase'), phase);
     gl.uniform2fv(gl.getUniformLocation(pass, 'u_cyl_pos'), cyl);
     gl.uniform1f(gl.getUniformLocation(pass, 'u_cyl_r'), cylR);
 }
 
 function animate(){
+    phase = (phase + dt * 4.5) % (20 * Math.PI);
     const texel=[1/W,1/H];
 
     // Advection vitesse

@@ -90,7 +90,7 @@ const controls = {
 const tips = {
   "quantum-coloring":
     "Choisis « À toi de jouer ». Clique sur les sommets pour que deux voisins ne partagent jamais une couleur.",
-  "edgepuzzle-server":
+  edgepuzzle:
     "Le plateau est découpé en 256 pièces. Clique dessus pour recommencer.",
   lenia: "Clique dans le milieu pour y faire apparaître de nouvelles cellules.",
   geomservices: "Survole la carte pour lire le nom des départements.",

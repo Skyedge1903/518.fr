@@ -15,7 +15,7 @@
     </summary>
     <p>Les visualisations embarquées et les expériences interactives originales associées aux algorithmes.</p>
   <div class="section-heading">
-    <div><span class="eyebrow">ALGORITHM INDEX / 16 PROJECTS</span>
+    <div><span class="eyebrow">ALGORITHM INDEX / {{ projects|length }} PROJECTS</span>
       <h2>Methods, <em>not magic.</em></h2>
     </div>
     <p>Projets open source en coloration de graphes, optimisation, recherche, données géographiques, vision et robotique.</p>
@@ -31,7 +31,7 @@
       <button class="filter-chip" data-filter="PUZZLES">PUZZLES</button>
       <button class="filter-chip" data-filter="GEO">GEO / OSINT</button>
       <button class="filter-chip" data-filter="ROBOTICS">ROBOTICS</button>
-    </div><span class="filter-count">16 OBJECTS</span>
+    </div><span class="filter-count">{{ projects|length }} OBJECTS</span>
   </div>
   {% include 'showcase.html' %}
 
