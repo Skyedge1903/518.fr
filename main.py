@@ -1,4 +1,5 @@
 """518 – responsive lab and isolated simulation documents."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -15,6 +16,14 @@ NAV = {
     "home": "ACCUEIL", "services": "SERVICES", "algorithmie": "ALGORITHMIE",
     "simulations": "SIMULATIONS", "articles": "ARTICLES", "economie": "ÉCONOMIE",
 }
+# Cache keys follow the deployed content, including styles shared by all previews.
+@app.template_global()
+def versioned(name):
+    path = PUBLIC / name
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+    return f"/{name}?v={digest}"
+
+
 SCENES = ROOT / "scenes.json"
 PROJECTS = ROOT / "projects.json"
 QUOTES = ROOT / "quotes.json"

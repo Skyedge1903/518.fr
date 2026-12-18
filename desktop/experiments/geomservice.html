@@ -1,12 +1,16 @@
 <!doctype html><meta charset="utf-8" /><title>GeomService · 518</title>
 <style>
+  html, body { overflow: hidden; }
   body {
     margin: 0;
     color: white;
     font: 13px monospace;
   }
   canvas {
-    width: 450px;
+    width: min(100vw, 100vh);
+    max-height: 100vh;
+    height: auto;
+    margin: auto;
     display: block;
   }
   output {
@@ -35,7 +39,7 @@
     return [rho * Math.sin(theta), -rho * Math.cos(theta)];
   }
   async function map() {
-    const { features } = await fetch("./departements.json").then((r) =>
+    const { features } = await fetch("/experiments/departements.json?v=2").then((r) =>
       r.json(),
     );
     const regions = features
@@ -102,5 +106,11 @@
       draw();
     };
   }
-  map();
+  map().catch(() => {
+    const fallback = new Image();
+    fallback.alt = "Départements de France";
+    fallback.style.cssText = "width:100%;height:100vh;object-fit:contain";
+    fallback.src = "/images/geomservice.png";
+    canvas.replaceWith(fallback);
+  });
 </script>

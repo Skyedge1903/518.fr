@@ -2,7 +2,11 @@ const canvas = document.querySelector("canvas"),
   ctx = canvas.getContext("2d");
 ctx.scale(2, 2);
 const image = new Image();
-image.src = "/images/edge-puzzle.jpg";
+image.onerror = () => {
+  image.onerror = null;
+  image.src = "/images/edge-puzzle.png";
+  image.onload = () => ctx.drawImage(image, 0, 0, 800, 450);
+};
 const atlas = document.createElement("canvas");
 atlas.width = atlas.height = 768;
 const brush = atlas.getContext("2d");
@@ -12,7 +16,15 @@ let start = 0;
 // Preserve the 48px source grid and remap its values only once.
 image.onload = () => {
   brush.drawImage(image, 0, 0);
-  const pixels = brush.getImageData(0, 0, 768, 768),
+  let pixels;
+  try {
+    pixels = brush.getImageData(0, 0, 768, 768);
+  } catch {
+    // Privacy protections may block readback. The original atlas still draws.
+    requestAnimationFrame(render);
+    return;
+  }
+  const
     p = pixels.data;
   for (let i = 0; i < p.length; i += 4) {
     const l = (p[i] * 0.32 + p[i + 1] * 0.53 + p[i + 2] * 0.15) / 255;
@@ -23,6 +35,7 @@ image.onload = () => {
   brush.putImageData(pixels, 0, 0);
   requestAnimationFrame(render);
 };
+image.src = "/images/edge-puzzle.jpg?v=2";
 const pieces = Array.from({ length: 256 }, (_, i) => {
   const col = i % 16,
     row = i >> 4,

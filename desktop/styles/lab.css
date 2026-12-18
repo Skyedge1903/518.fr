@@ -201,6 +201,11 @@
   height: 100%;
   color: var(--lilac);
 }
+iframe.responsive-preview {
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+}
 iframe {
   position: absolute;
   left: 50%;

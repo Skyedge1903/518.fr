@@ -15,7 +15,7 @@ if (canvas) observatory(canvas, dialog);
 const formats = {
   "edge-puzzle": [800, 450],
   "7df5b9cfa9b8": [500, 540],
-  adeca1c5ed4f: [800, 600],
+  adeca1c5ed4f: [800, 450],
   "chrome-dino": [800, 450],
   "navier-stokes": [800, 450],
   "machinelearning": [800, 450],
@@ -45,14 +45,17 @@ function mount(host, id) {
   frame.height = height;
   frame.dataset.id = id;
   frame.title = scenes.find((o) => o.value === id).text;
-  frame.src = "/experiments/" + id + ".html";
+  if (["edge-puzzle", "geomservice", "machinelearning", "navier-stokes"].includes(id)) {
+    frame.classList.add("responsive-preview");
+  }
+  frame.src = "/experiments/" + id + ".html" + new URL(import.meta.url).search;
   frame.referrerPolicy = "no-referrer";
   // Three local scenes fetch data or read image pixels and require their origin.
   if (!["geomservice", "edge-puzzle", "b265ab425201"].includes(id))
     frame.setAttribute("sandbox", "allow-scripts");
   if (host.classList.contains("tile-art")) frame.tabIndex = -1;
   host.append(frame);
-  fit.observe(host);
+  if (!frame.classList.contains("responsive-preview")) fit.observe(host);
 }
 let screen = player?.querySelector(".screen");
 let visible = false;
