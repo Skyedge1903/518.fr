@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-hero compact">
+  <div class="page-hero-meta"><span>05 / 05</span><span>ECONOMIC MODELS / BLOCKCHAIN</span><span>518::FRONTIER</span>
+  </div>
+  <div class="page-hero-grid">
+    <div><span class="eyebrow page-eyebrow">ECONOMIC MODELS / BLOCKCHAIN <b>●</b></span>
+      <h1>Économie<br><em>in motion.</em></h1>
+      <p class="page-lead">Explorer les mécanismes de marché, les actifs numériques et les systèmes de décision collective avec une approche orientée données.</p>
+    </div>
+    
+  </div>
+  <details class="notes">
+    <summary>Computation in motion
+    </summary>
+    <p>Visualisations originales associées aux modèles économiques et aux systèmes blockchain.</p>
+  <div class="section-heading">
+    <div><span class="eyebrow">ECONOMIC SYSTEMS / 05</span>
+      <h2>Signals over <em>noise.</em></h2>
+    </div>
+    <p>Tableaux de bord, validateurs Ethereum, contrats intelligents et systèmes de vote.</p>
+  </div>
+  </details>
+</section>
+<section class="content-section collection">
+  
+  {% include 'showcase.html' %}
+
+  <div class="allocation-note"><span class="eyebrow">PORTFOLIO MODEL / KEY</span>
+    <div class="allocation-grid">
+      <div><i class="dot dot-gold"></i><b>OR</b><span>Point de Schelling</span>
+      </div>
+      <div><i class="dot dot-green"></i><b>ASIE / ÉNERGIE</b><span>Économie réelle & énergie</span>
+      </div>
+      <div><i class="dot dot-red"></i><b>YEN / RENMINBI</b><span>Monnaies sous-évaluées</span>
+      </div>
+      <div><i class="dot dot-blue"></i><b>OBLIGATIONS</b><span>Brésil / Islande</span>
+      </div>
+    </div>
+    <div class="quotes" id="citations">
+      {% for quote in guide.quotes %}<blockquote>{{ quote }}</blockquote>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

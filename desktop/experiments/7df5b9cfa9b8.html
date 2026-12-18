@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+	<head>
+<style>
+	html {
+		overflow: hidden;
+	}
+
+	* {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+ 	}
+
+ 	iframe {
+ 		max-width: 100%;
+ 	}
+</style>
+<style>
+  body { margin: 0; overflow: hidden; background: transparent; }
+  canvas { display: block; width: 500px; height: 500px; margin: 20px auto; background: transparent; }
+</style><style>html,body{width:500px!important;height:540px!important;overflow:hidden}</style></head>
+	<body>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Globe ASCII Violet - Continents</title>
+
+
+
+<canvas id="canvas"></canvas>
+
+
+
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+canvas.width = 500;
+canvas.height = 500;
+
+// Nuances de violet du sombre au clair
+const violetShades = ['#2b003f','#3a0066','#5500aa','#7f33ff','#aa77ff','#d0b3ff','#f0e0ff'];
+
+// ASCII pour luminance
+const chars = ' .:-=+*#%@'.split(''); 
+
+let rotation = 0;
+
+// Carte simple des continents (latitude/longitude simplifiée, 1 = terre, 0 = mer)
+const landMap = [];
+const mapSize = 50;
+for(let y=0;y<mapSize;y++){
+  landMap[y] = [];
+  for(let x=0;x<mapSize;x++){
+    landMap[y][x] = 0;
+  }
+}
+// Exemple simple : on dessine un "continent" central
+for(let y=10;y<40;y++){
+  for(let x=15;x<35;x++){
+    if(Math.random() < 0.5) landMap[y][x] = 1;
+  }
+}
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  const radius = 220;
+  const centerX = canvas.width/2;
+  const centerY = canvas.height/2;
+  const fontSize = 12;
+
+  ctx.font = `${fontSize}px monospace`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  const charWidth = fontSize * 0.6;
+  const charHeight = fontSize * 1.2;
+
+  const cosRot = Math.cos(rotation);
+  const sinRot = Math.sin(rotation);
+
+  for(let row = -radius; row <= radius; row += charHeight){
+    for(let col = -radius*1.5; col <= radius*1.5; col += charWidth){
+      let x = col;
+      let y = row;
+
+      const dist2 = (x/radius)**2 + (y/radius)**2;
+      if(dist2 < 1){
+        let z = Math.sqrt(1 - dist2);
+
+        // Rotation autour de Y
+        let rx = (x/radius)*cosRot - z*sinRot;
+        let rz = (x/radius)*sinRot + z*cosRot;
+
+        // Coordonnées pour map
+        let lon = Math.floor(((Math.atan2(rx, rz)/(2*Math.PI)+0.5) * mapSize)) % mapSize;
+        let lat = Math.floor(((y/radius + 0.5) * mapSize));
+        lat = Math.max(0, Math.min(mapSize-1, lat));
+
+        let isLand = landMap[lat][lon];
+
+        // Luminance + effet relief
+        let luminance = (rz + 1)/2;
+        if(isLand) luminance += 0.2; // continents plus clairs
+        luminance += 0.1*Math.sin(rx*10+rotation*5)*Math.cos(y/radius*8);
+        luminance = Math.max(0, Math.min(1, luminance));
+
+        // Choisir couleur violette selon luminance
+        const shadeIndex = Math.floor(luminance * (violetShades.length-1));
+        const color = violetShades[shadeIndex];
+        ctx.fillStyle = color;
+
+        // Choisir caractère
+        const charIndex = Math.floor(luminance*(chars.length-1));
+        const char = chars[charIndex];
+
+        ctx.fillText(char, centerX + x, centerY + y);
+      }
+    }
+  }
+
+  rotation += 0.01;
+  requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+
+</body>
+</html>

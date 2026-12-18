@@ -1,208 +1,73 @@
-from flask import Flask, request, send_from_directory, redirect, Response, abort
+"""518 – responsive lab and isolated simulation documents."""
+import json
+import os
 from pathlib import Path
-import mimetypes
 
-app = Flask(__name__)
+from flask import Flask, abort, render_template, send_from_directory
 
-BASE_DIR = Path(__file__).resolve().parent
-DESKTOP_DIR = BASE_DIR / "desktop"
-MOBILE_DIR = BASE_DIR / "mobile"
-
-MOBILE_KEYWORDS = (
-    "iphone",
-    "android",
-    "mobile",
-    "ipad",
-    "opera mini",
-    "windows phone",
-)
-
-GOOGLE_FONTS_CSS = (
-    "https://fonts.googleapis.com/css2"
-    "?family=Roboto+Mono:wght@400;500;600&display=swap"
-)
-
-BURGER_MENU_SCRIPT = """
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    const burger = document.querySelector('.block-header__hamburger-menu');
-    const dropdown = document.querySelector('.block-header-layout-mobile__dropdown');
-
-    if (!burger || !dropdown) return;
-
-    function setMenuState(isOpen) {
-        burger.classList.toggle('burger--open', isOpen);
-        dropdown.classList.toggle('block-header-layout-mobile__dropdown--open', isOpen);
-        burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    }
-
-    const initialOpen =
-        burger.classList.contains('burger--open') ||
-        dropdown.classList.contains('block-header-layout-mobile__dropdown--open');
-
-    setMenuState(initialOpen);
-
-    burger.addEventListener('click', function (event) {
-        event.preventDefault();
-        event.stopPropagation();
-        setMenuState(!dropdown.classList.contains('block-header-layout-mobile__dropdown--open'));
-    });
-
-    document.addEventListener('click', function (event) {
-        if (!burger.contains(event.target) && !dropdown.contains(event.target)) {
-            setMenuState(false);
-        }
-    });
-
-    document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') {
-            setMenuState(false);
-        }
-    });
-
-    dropdown.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', function () {
-            setMenuState(false);
-        });
-    });
-});
-</script>
-"""
+app = Flask(__name__, static_folder=None)
+app.config["TEMPLATES_AUTO_RELOAD"] = os.getenv("WERKZEUG_RUN_MAIN") == "true"
+ROOT = Path(__file__).resolve().parent
+PUBLIC = ROOT / "desktop"
+NAV = {
+    "home": "ACCUEIL", "services": "SERVICES", "algorithmie": "ALGORITHMIE",
+    "simulations": "SIMULATIONS", "articles": "ARTICLES", "economie": "ÉCONOMIE",
+}
+SCENES = ROOT / "scenes.json"
+PROJECTS = ROOT / "projects.json"
+QUOTES = ROOT / "quotes.json"
 
 
-def is_mobile():
-    user_agent = (request.headers.get("User-Agent") or "").lower()
-    return any(keyword in user_agent for keyword in MOBILE_KEYWORDS)
-
-
-def current_root():
-    return MOBILE_DIR if is_mobile() else DESKTOP_DIR
-
-
-def inject_burger_script(html: str) -> str:
-    if BURGER_MENU_SCRIPT in html:
-        return html
-
-    if "</body>" in html:
-        return html.replace("</body>", BURGER_MENU_SCRIPT + "\n</body>")
-
-    return html + BURGER_MENU_SCRIPT
-
-
-def serve_html_file(file_path: Path):
-    if not file_path.exists() or not file_path.is_file():
+@app.route("/", defaults={"name": "home"})
+@app.route("/<name>")
+@app.route("/pages/<name>")
+def page(name):
+    key = name.removesuffix(".html")
+    if key in {"index", "index2", "page"}:
+        key = "home"
+    if key == "favicon.ico":
+        return send_from_directory(PUBLIC / "images", "05c0a38b-74f4-48d5-b732-32e4b3505cc6-modified-VzStFQIGo2kzJrq3.png")
+    if key == "content.txt":
+        return send_from_directory(PUBLIC, key)
+    if key == "font-file.bin":
+        return send_from_directory(PUBLIC / "images", key, mimetype="font/woff2")
+    if key not in NAV:
         abort(404)
-
-    html = file_path.read_text(encoding="utf-8", errors="ignore")
-    html = inject_burger_script(html)
-    return Response(html, mimetype="text/html")
-
-
-@app.route("/_astro-<path:ignored_path>")
-def ignore_astro_requests(ignored_path):
-    return Response(status=204)
-
-
-@app.route("/styles/<path:filename>")
-def styles(filename):
-    return send_from_directory(current_root() / "styles", filename)
-
-
-@app.route("/images/<path:filename>")
-def images(filename):
-    file_path = current_root() / "images" / filename
-    if file_path.exists():
-        mime, _ = mimetypes.guess_type(str(file_path))
-        return send_from_directory(file_path.parent, file_path.name, mimetype=mime)
-    return "Image not found", 404
+    title = {"home": "Journey to the frontier of Turing Machines",
+             "algorithmie": "Algorithmes"}.get(key, NAV[key].capitalize())
+    projects = json.loads(PROJECTS.read_text(encoding="utf-8"))
+    guide = {
+        "projects": [dict(project, page=section)
+                     for section, items in projects.items() for project in items],
+        "quotes": json.loads(QUOTES.read_text(encoding="utf-8")),
+    }
+    return render_template(
+        f"{key}.html", page=key, navigation=NAV, title=title,
+        projects=projects.get(key, []), guide=guide,
+        scenes=json.loads(SCENES.read_text(encoding="utf-8"))[key],
+    )
 
 
-@app.route("/pages/<path:filename>")
-def pages(filename):
-    file_path = current_root() / "pages" / filename
-    if file_path.suffix.lower() == ".html":
-        return serve_html_file(file_path)
-    return send_from_directory(file_path.parent, file_path.name)
+@app.route("/<folder>/<path:filename>")
+def asset(folder, filename):
+    if folder not in {"images", "styles", "experiments"}:
+        abort(404)
+    return send_from_directory(PUBLIC / folder, filename)
 
 
-@app.route("/content.txt")
-def content():
-    return send_from_directory(current_root(), "content.txt")
 
+if app.config["TEMPLATES_AUTO_RELOAD"]:
+    app.config["LIVE_PREVIEW"] = True
 
-@app.route("/fonts/<path:filename>")
-def fonts(filename):
-    root = current_root()
-
-    candidates = [
-        root / "fonts" / filename,
-        root / "images" / filename,
-    ]
-
-    for file_path in candidates:
-        if file_path.exists():
-            mime, _ = mimetypes.guess_type(str(file_path))
-            if not mime:
-                mime = "font/woff2"
-            return send_from_directory(file_path.parent, file_path.name, mimetype=mime)
-
-    return redirect(GOOGLE_FONTS_CSS, code=302)
-
-
-@app.route("/u1/google-fonts/font-faces")
-def google_fonts_proxy():
-    return redirect(GOOGLE_FONTS_CSS, code=302)
-
-
-@app.route("/font-file.bin")
-def font_bin_root():
-    root = current_root()
-    local_font = root / "images" / "font-file.bin"
-
-    if local_font.exists():
-        return send_from_directory(local_font.parent, local_font.name, mimetype="font/woff2")
-
-    return redirect(GOOGLE_FONTS_CSS, code=302)
-
-
-@app.route("/", defaults={"req_path": ""})
-@app.route("/<path:req_path>")
-def catch_all(req_path):
-    root = current_root()
-
-    if req_path == "":
-        filename = "index2.html" if is_mobile() else "index.html"
-        return serve_html_file(root / filename)
-
-    if req_path.startswith("_astro-"):
-        return Response(status=204)
-
-    candidate = root / req_path
-
-    if candidate.exists() and candidate.is_file():
-        if candidate.suffix.lower() == ".html":
-            return serve_html_file(candidate)
-
-        mime, _ = mimetypes.guess_type(str(candidate))
-        return send_from_directory(candidate.parent, candidate.name, mimetype=mime)
-
-    html_candidate = root / f"{req_path}.html"
-    if html_candidate.exists() and html_candidate.is_file():
-        return serve_html_file(html_candidate)
-
-    pages_candidate = root / "pages" / req_path
-    if pages_candidate.exists() and pages_candidate.is_file():
-        if pages_candidate.suffix.lower() == ".html":
-            return serve_html_file(pages_candidate)
-        mime, _ = mimetypes.guess_type(str(pages_candidate))
-        return send_from_directory(pages_candidate.parent, pages_candidate.name, mimetype=mime)
-
-    pages_html_candidate = root / "pages" / f"{req_path}.html"
-    if pages_html_candidate.exists() and pages_html_candidate.is_file():
-        return serve_html_file(pages_html_candidate)
-
-    return "Not Found", 404
+    @app.get("/_revision")
+    def revision():
+        sources = [ROOT / "main.py", SCENES, PROJECTS, QUOTES,
+                   *(ROOT / "templates").glob("*.html"),
+                   *(PUBLIC / "styles").glob("*"),
+                   *(PUBLIC / "experiments").glob("*.html"),
+                   *(PUBLIC / "experiments").glob("*.js")]
+        return str(max(path.stat().st_mtime_ns for path in sources))
 
 
 if __name__ == "__main__":
-    app.run(debug=True, host="0.0.0.0", port=80)
+    app.run(host=os.getenv("HOST", "127.0.0.1"), port=int(os.getenv("PORT", "80")))

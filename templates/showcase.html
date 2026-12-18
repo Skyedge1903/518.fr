@@ -1,0 +1,44 @@
+<div class="showcase" id="projects">
+  <div class="catalog">
+    <nav aria-label="Projets" class="entries">
+      {% for project in projects %}
+      <a href="#{{ project.slug }}" data-topic="{{ project.topic }}" class="entry"{% if loop.index > 5 %} hidden{% endif %}>
+        <small>{{ '%02d'|format(loop.index) }}</small>
+        <span>{{ project.name }}</span>
+        {% if project.live %}<b>LIVE</b>{% endif %}
+      </a>
+      {% endfor %}
+    </nav>
+    <div class="pager" hidden>
+      <button aria-label="Projets précédents" data-page-step="-1">←</button>
+      <span aria-live="polite"></span>
+      <button aria-label="Projets suivants" data-page-step="1">→</button>
+    </div>
+  </div>
+  <div class="sheets">
+    {% for project in projects %}
+    <article id="{{ project.slug }}" class="sheet"{% if not loop.first %} hidden{% endif %} aria-label="{{ project.name }}">
+      {% if project.scene %}
+      <div class="frame">
+        <div class="screen" data-scene="{{ project.scene }}" style="background-image:url(/images/{{ project.scene }}.png)"></div>
+        <button class="launch" data-open="{{ project.scene }}" aria-label="Agrandir · {{ project.name }}">⛶</button>
+      </div>
+      {% else %}
+      <div class="print" aria-hidden="true" style="--seed:{{ loop.index }}">
+        {% for i in range(25) %}<i style="--i:{{ i }}"></i>{% endfor %}
+      </div>
+      {% endif %}
+      <div class="description">
+        <span class="eyebrow">{{ project.topic }}</span>
+        <h3>{{ project.name }}</h3>
+        <p>{{ project.text }}</p>
+        <div class="destinations">
+          {% for link in project.links %}
+          <a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>
+          {% else %}<span class="wip">IN DEVELOPMENT</span>{% endfor %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div>

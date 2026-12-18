@@ -1,0 +1,17 @@
+<dialog aria-label="Expériences du laboratoire">
+  <div class="controls"><span class="caption" aria-live="polite"></span>
+    <button aria-label="Fermer" data-close>✕</button>
+  </div>
+  {% if page == 'home' %}
+  <p class="gallery-info">Globe ASCII · Labyrinthe A* · Navier–Stokes · Spirale · Jeu de la vie</p>
+  {% endif %}
+  <div class="screen">
+  </div>
+  <div class="controls">
+    <button data-step="-1" aria-label="Précédente">←</button>
+    <select aria-label="Choisir une expérience">
+      {% for scene in scenes %}<option value="{{ scene.id }}">{{ scene.title }}</option>{% endfor %}
+    </select>
+    <button data-step="1" aria-label="Suivante">→</button>
+  </div>
+</dialog>

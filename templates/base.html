@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080610">
+    <meta name="description" content="518 — Computational frontier. Algorithmes, simulations, systèmes et expériences numériques.">
+    <title>{{ title }} · 518</title>
+    <link rel="icon" href="/images/05c0a38b-74f4-48d5-b732-32e4b3505cc6-modified-VzStFQIGo2kzJrq3.png" type="image/png">
+    <link rel="preload" href="/font-file.bin" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles/frontier.css">
+    <script src="/styles/frontier.js" defer></script>
+    <link rel="stylesheet" href="/styles/lab.css">
+    <script type="module" src="/styles/lab.js"></script>
+  <link rel="stylesheet" href="/styles/catalog.css">  <link rel="stylesheet" href="/styles/details.css">
+    <noscript><style>.entry[hidden],.sheet[hidden]{display:block}</style></noscript>
+  </head>
+  <body data-page="{{ page }}">
+    <div class="noise-layer" aria-hidden="true">
+    </div>
+    <div class="site-shell">
+      <header class="topbar"><a class="brand" href="/" aria-label="518, accueil"><img width="32" height="32" alt="" src="/images/05c0a38b-74f4-48d5-b732-32e4b3505cc6-modified-VzStFQIGo2kzJrq3.png"><span class="brand-mark">5<span>1</span>8</span><span class="brand-copy">COMPUTATIONAL<br>FRONTIER</span></a>
+        <nav class="main-nav" aria-label="Navigation principale">
+          {% include 'nav.html' %}
+        </nav>
+        <div class="top-meta"><span class="live-dot"></span><span>LAB ONLINE</span><span class="top-version">v.26.12</span>
+        </div>
+        <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false"><i></i><i></i></button>
+      </header>
+      <div class="mobile-nav">
+        {% include 'nav.html' %}
+      </div>
+      <main>
+        {% block content %}
+        {% endblock %}
+      </main>
+      <footer class="site-footer">
+        <div class="footer-main">
+          <div class="footer-brand"><span class="brand-mark">5<span>1</span>8</span>
+            <p>THE FRONTIER IS<br>NOT A PLACE.<br>IT’S A PROCESS.</p>
+          </div>
+          <div class="footer-message"><span class="eyebrow">OPEN CHANNEL / CONTACT</span>
+            <h2>Une idée à<br><em>explorer&nbsp;?</em></h2>
+            <p>Échange autour des systèmes, des algorithmes et des projets expérimentaux.</p><a class="footer-cta" href="https://www.linkedin.com/in/clement-girard-page/" target="_blank" rel="noopener">CONNECTER SUR LINKEDIN <b>↗</b></a>
+          </div>
+          <div class="footer-meta"><span>518 / DIGITAL LAB</span><span>NETWORK · ONLINE</span><span>© 2026</span><a href="/">BACK TO ORIGIN ↑</a>
+          </div>
+        </div>
+        <div class="footer-bottom"><span>BUILT FROM CURIOSITY / POWERED BY CODE</span><span>END OF TRANSMISSION <b>■</b></span>
+        </div>
+      </footer>
+    </div>
+    {% include 'cat.html' %}
+    {% include 'dialog.html' %}{% if config.LIVE_PREVIEW %}
+    <script src="/styles/preview.js"></script>{% endif %}
+  </body>
+</html>
+

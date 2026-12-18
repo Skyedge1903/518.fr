@@ -1,0 +1,36 @@
+<script id="guide-data" type="application/json">{{ guide|tojson }}</script>
+<aside class="lab-cat" data-lab-cat aria-label="Le petit chat de 518">
+  <div class="lab-cat__panel" id="lab-cat-panel" role="dialog" aria-label="Chat du Cheshire" aria-modal="false" hidden>
+    <div class="lab-cat__panel-head">
+      <div class="lab-cat__portrait"><img src="/images/05c0a38b-74f4-48d5-b732-32e4b3505cc6-modified-VzStFQIGo2kzJrq3.png" alt="Le chat violet de 518">
+      </div>
+      <div class="lab-cat__identity"><strong>Chat du Cheshire</strong><span><i></i> Gardien des curiosités</span>
+      </div>
+      <button type="button" class="erase" data-reset aria-label="Effacer la discussion" title="Effacer la discussion">↺</button>
+      <button class="lab-cat__close" type="button" aria-label="Fermer le chat">×</button>
+    </div>
+    <div class="lab-cat__messages" data-cat-messages aria-live="polite" aria-relevant="additions">
+      <div class="lab-cat__message lab-cat__message--bot">Mrrr… te revoilà. 🐈 Je garde un œil sur les machines. Tu veux explorer quoi aujourd’hui ?
+      </div>
+    </div>
+    <div class="lab-cat__suggestions" aria-label="Suggestions">
+      <button type="button" data-cat-prompt="Montre-moi les expériences">Expériences ↗</button>
+      <button type="button" data-cat-prompt="Je cherche les services">Services ↗</button>
+      <button type="button" data-cat-prompt="Surprends-moi">Surprends-moi</button>
+      <button type="button" data-cat-prompt="Une énigme">Énigme</button>
+      <button type="button" data-cat-prompt="Aide">Aide</button>
+    </div>
+    <form class="lab-cat__form" data-cat-form>
+      <label class="lab-cat__sr-only" for="lab-cat-input">Écrire au petit chat</label>
+      <input id="lab-cat-input"  type="text" placeholder="Question ou commande…" autocomplete="off" maxlength="160">
+      <button type="submit" aria-label="Envoyer le message">↗</button>
+    </form>
+    <div class="lab-cat__footnote">LOCAL · MÉMOIRE DE CET ONGLET
+    </div>
+  </div>
+  <div class="lab-cat__hint" aria-hidden="true">Psst… tu explores quoi ?
+  </div>
+  <button class="lab-cat__launcher" type="button" aria-label="Ouvrir le petit chat de 518" aria-expanded="false" aria-controls="lab-cat-panel">
+    <img src="/images/05c0a38b-74f4-48d5-b732-32e4b3505cc6-modified-VzStFQIGo2kzJrq3.png" alt="">
+    <span class="lab-cat__launcher-signal" aria-hidden="true">✳</span></button>
+</aside>

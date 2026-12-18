@@ -1,0 +1,13 @@
+<div class="player" id="experiments">
+  <div class="screen" style="background-image:url(/images/{{ scenes[0].id }}.png)" data-scene="{{ scenes[0].id }}">
+  </div>
+  <div class="controls">
+    {% if scenes|length > 1 %}
+    <button data-step="-1" aria-label="Précédente">←</button>
+    <button data-step="1" aria-label="Suivante">→</button>
+    {% endif %}
+    <span class="caption" aria-live="polite"></span>
+    <button data-open="{{ scenes[0].id }}" aria-label="Agrandir">⛶</button>
+  </div>
+</div>
+

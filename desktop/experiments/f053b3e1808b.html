@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+	<head>
+<style>
+	html {
+		overflow: hidden;
+	}
+
+	* {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+ 	}
+
+ 	iframe {
+ 		max-width: 100%;
+ 	}
+</style>
+<style>
+html, body, iframe, canvas {
+  margin:0;
+  padding:0;
+  height:450px !important;
+  width:100%;
+  background:transparent;
+}
+body { display:flex; justify-content:center; align-items:center; }
+#logoCanvas { width:100%; height:450px; display:block; }
+</style><style>html,body{width:450px!important;height:450px!important;overflow:hidden}</style></head>
+	<body>
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ethereum Violet Loader</title>
+
+
+
+
+<canvas id="logoCanvas"></canvas>
+
+
+
+
+<script>
+const canvas = document.getElementById('logoCanvas');
+const ctx = canvas.getContext('2d');
+
+// Palette de base violet
+const baseViolets = [
+  [163,102,255], // #a366ff
+  [153,51,255],  // #9933ff
+  [127,0,255],   // #7f00ff
+  [102,0,204],   // #6600cc
+  [82,0,170],    // #5200aa
+  [51,0,102],    // #330066
+  [140,77,255],  // #8c4dff
+  [178,102,255]  // #b266ff
+];
+
+let angle = 0;
+const DEG2RAD = Math.PI / 180;
+
+// Redimensionnement du canvas
+function resizeCanvas(){
+  canvas.width = canvas.clientWidth * devicePixelRatio;
+  canvas.height = canvas.clientHeight * devicePixelRatio;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+// Fonction pour remplir un triangle
+function fillTriangle(x1,y1,x2,y2,x3,y3,color){
+  ctx.beginPath();
+  ctx.moveTo(x1,y1);
+  ctx.lineTo(x2,y2);
+  ctx.lineTo(x3,y3);
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+// Génère une couleur légèrement animée autour de la base
+function animatedViolet(base, t){
+  // Variation sinus pour reflet léger
+  const r = Math.min(255, Math.max(0, base[0] + Math.sin(t + base[0]/50)*20));
+  const g = Math.min(255, Math.max(0, base[1] + Math.sin(t + base[1]/50)*20));
+  const b = Math.min(255, Math.max(0, base[2] + Math.sin(t + base[2]/50)*20));
+  return `rgb(${r},${g},${b})`;
+}
+
+// Dessin du logo Ethereum
+function drawLogo(time){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const scale = Math.min(canvas.width/320, canvas.height/240);
+  ctx.save();
+  ctx.translate(canvas.width/2, canvas.height/2);
+  ctx.rotate(angle * DEG2RAD);
+  ctx.scale(scale, scale);
+  ctx.translate(-160, -120);
+
+  // Logo Ethereum avec reflets animés
+  fillTriangle(160,0,160,170,232,124, animatedViolet(baseViolets[0], time));
+  fillTriangle(172,150,172,40,218,120, animatedViolet(baseViolets[1], time + 0.5));
+  fillTriangle(160,0,160,170,89,124, animatedViolet(baseViolets[2], time + 1));
+  fillTriangle(150,39,150,150,103,119, animatedViolet(baseViolets[3], time + 1.5));
+  fillTriangle(89,136,160,240,160,182, animatedViolet(baseViolets[4], time + 2));
+  fillTriangle(150,206,150,186,127,172, animatedViolet(baseViolets[5], time + 2.5));
+  fillTriangle(231,136,160,240,160,182, animatedViolet(baseViolets[6], time + 3));
+  fillTriangle(171,206,171,186,193,172, animatedViolet(baseViolets[7], time + 3.5));
+
+  ctx.restore();
+}
+
+// Animation
+let lastTime = 0;
+function animate(time){
+  drawLogo(time * 0.002); // le temps en secondes
+  angle += 0.5;
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>

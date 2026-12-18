@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+	<head>
+<style>
+	html {
+		overflow: hidden;
+	}
+
+	* {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+ 	}
+
+ 	iframe {
+ 		max-width: 100%;
+ 	}
+</style>
+<style>
+html, body, iframe, canvas {
+  margin: 0;
+  padding: 0;
+  height: 450px !important;
+}
+body {
+  background: transparent;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+canvas { display:block; }
+</style><style>html,body{width:450px!important;height:450px!important;overflow:hidden}</style></head>
+	<body>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeu de la Vie Violet Auto-Reset</title>
+
+
+
+
+<canvas id="c"></canvas>
+
+
+
+
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const W = canvas.width = 450;
+const H = canvas.height = 450;
+
+// Taille de la grille
+const cols = 90;
+const rows = 90;
+const cellSize = W/cols;
+
+let grid = [];
+
+// Fonction pour initialiser la grille aléatoirement
+function initGrid(){
+  grid = [];
+  for(let y=0; y<rows; y++){
+    grid[y] = [];
+    for(let x=0; x<cols; x++){
+      grid[y][x] = Math.random() < 0.25 ? 1 : 0;
+    }
+  }
+}
+
+// Initialisation
+initGrid();
+
+// Fonction pour compter les voisins vivants
+function countNeighbors(x, y){
+  let count = 0;
+  for(let i=-1;i<=1;i++){
+    for(let j=-1;j<=1;j++){
+      if(i===0 && j===0) continue;
+      const nx = (x+i+cols)%cols;
+      const ny = (y+j+rows)%rows;
+      count += grid[ny][nx];
+    }
+  }
+  return count;
+}
+
+// Mise à jour de la grille
+function updateGrid(){
+  const newGrid = [];
+  for(let y=0; y<rows; y++){
+    newGrid[y] = [];
+    for(let x=0; x<cols; x++){
+      const neighbors = countNeighbors(x,y);
+      if(grid[y][x]===1){
+        newGrid[y][x] = (neighbors===2 || neighbors===3) ? 1 : 0;
+      } else {
+        newGrid[y][x] = (neighbors===3) ? 1 : 0;
+      }
+    }
+  }
+  grid = newGrid;
+}
+
+// Dessin avec nuances de violet
+function drawGrid(){
+  ctx.clearRect(0,0,W,H);
+  for(let y=0; y<rows; y++){
+    for(let x=0; x<cols; x++){
+      if(grid[y][x]===1){
+        const hue = 260 + 40*Math.sin(x/10 + y/10 + Date.now()/2000);
+        const light = 50 + 20*Math.sin(y/5 + Date.now()/1500);
+        ctx.fillStyle = `hsl(${hue}, 70%, ${light}%)`;
+        ctx.fillRect(x*cellSize, y*cellSize, cellSize, cellSize);
+      }
+    }
+  }
+}
+
+// Animation
+function animate(){
+  updateGrid();
+  drawGrid();
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+// Relance automatique toutes les 30 secondes (30000 ms)
+setInterval(() => {
+  initGrid();
+}, 30000);
+</script>
+
+</body>
+</html>

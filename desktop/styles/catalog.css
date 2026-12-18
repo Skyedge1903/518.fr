@@ -1,0 +1,448 @@
+/* Five illustrated destinations */
+@media (min-width: 901px) {
+  .system-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .system-grid .system-tile:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+  .system-grid .system-tile:nth-child(n + 4) .tile-art {
+    height: clamp(245px, 21vw, 330px);
+  }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  .system-grid .system-tile:last-child {
+    grid-column: span 2;
+  }
+}
+.tile-art[data-scene="350477a602b9"] {
+  mask-image: radial-gradient(closest-side, #000 84%, transparent 100%);
+}
+.tile-art {
+  transition: scale 0.7s var(--ease);
+}
+.system-tile:hover .tile-art {
+  scale: 1.04;
+}
+.frame .screen,
+.player .screen {
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.screen:has(iframe) {
+  background-image: none !important;
+}
+.sheet .screen:empty:after,
+.player .screen:empty:after {
+  display: none;
+}
+.compact {
+  padding-block: 26px 30px;
+}
+.compact .page-hero-grid {
+  display: block;
+  padding-top: 32px;
+}
+.compact .page-hero-grid > div {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: end;
+  gap: 4%;
+}
+.compact .page-eyebrow {
+  display: none;
+}
+.compact .page-lead {
+  margin: 0 0 5px;
+  font-size: 13px;
+  max-width: 490px;
+}
+.compact h1 {
+  font-size: clamp(48px, 5vw, 78px);
+}
+.compact .notes {
+  max-width: 100%;
+  margin-top: 22px;
+}
+.compact .notes .section-heading {
+  margin: 22px 0;
+  justify-content: start;
+}
+.compact .notes h2 {
+  font-size: 30px;
+}
+.collection {
+  padding-block: 26px 90px;
+}
+.collection .filter-bar {
+  border: 0;
+  padding: 0 0 20px;
+  gap: 15px;
+}
+.collection .filter-chip,
+.collection .filter-count,
+.collection .filter-bar > span {
+  font-size: 10px;
+}
+.showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.42fr);
+  gap: clamp(30px, 5vw, 90px);
+  align-items: start;
+}
+.entry,
+.pager {
+  display: flex;
+  align-items: center;
+}
+.entry {
+  border-top: 1px solid var(--line);
+  min-height: clamp(70px, 5.7vw, 92px);
+  gap: 18px;
+  padding: 12px;
+  font-size: clamp(15px, 1.39vw, 21px);
+  letter-spacing: -0.055em;
+  position: relative;
+  transition:
+    background 0.22s,
+    padding 0.3s var(--ease);
+  color: #c3b9d1;
+}
+.entry small,
+.pager span {
+  color: var(--lilac);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+.entry span {
+  overflow-wrap: anywhere;
+}
+.entry b {
+  color: var(--green);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+.entry:after {
+  content: "→";
+  margin-left: auto;
+  color: var(--lilac);
+  opacity: 0.45;
+}
+.entry:hover,
+.entry[aria-current] {
+  background: linear-gradient(90deg, #6035e34a, transparent);
+  color: white;
+  padding-left: 22px;
+}
+.entry[aria-current] {
+  box-shadow: inset 2px 0 var(--violet2);
+}
+.entry[aria-current]:after {
+  opacity: 1;
+}
+.pager {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.entry[hidden],
+.pager[hidden],
+.sheet[hidden] {
+  display: none;
+}
+.pager button {
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--line);
+  width: 46px;
+  height: 40px;
+  font-size: 18px;
+}
+.pager button:hover {
+  background: var(--violet);
+}
+.sheet {
+  scroll-margin: 10px;
+  animation: project-in 0.42s var(--ease) both;
+}
+@keyframes project-in {
+  from {
+    opacity: 0.15;
+    transform: translateY(9px);
+  }
+}
+.frame,
+.print {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  height: clamp(280px, 23vw, 370px);
+  border: 1px solid var(--line);
+  background: radial-gradient(ellipse, #32177766, transparent 71%), #0b0815;
+}
+.frame:before,
+.print:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(#bcb0ee45 0.75px, transparent 1px);
+  background-size: 18px 18px;
+  mask-image: linear-gradient(90deg, #000, transparent 48%, #000);
+}
+.sheet .screen {
+  position: absolute;
+  inset: 14px;
+  height: auto;
+}
+.frame .launch {
+  z-index: 1;
+}
+.description {
+  padding: 22px 0 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 9px 24px;
+  align-items: center;
+}
+.description h3 {
+  margin: 0;
+  font-size: clamp(21px, 2.4vw, 36px);
+  line-height: 1.15;
+  letter-spacing: -0.075em;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+  min-width: 0;
+}
+.description p {
+  grid-column: 1/-1;
+  color: var(--muted);
+  max-width: 64ch;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0;
+}
+.destinations {
+  grid-area: 1/2/3/3;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.destinations a {
+  border: 1px solid var(--line);
+  padding: 11px 15px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--lilac);
+}
+.destinations a:first-child {
+  background: var(--violet);
+  color: white;
+}
+.destinations a:hover {
+  background: #8361ef;
+  color: white;
+}
+.print i {
+  position: absolute;
+  height: 55%;
+  aspect-ratio: 1.45;
+  border: 1px solid #bca3ffaa;
+  border-radius: calc(var(--seed) * 3%);
+  transform: rotate(calc(var(--i) * var(--seed) * 0.8deg))
+    scale(calc(1 - var(--i) * 0.023));
+}
+@media (max-width: 1020px) {
+  .description {
+    display: block;
+  }
+  .description h3 {
+    margin: 7px 0;
+  }
+  .destinations {
+    margin-top: 14px;
+  }
+  .entry {
+    gap: 10px;
+    padding: 10px 6px;
+  }
+}
+@media (max-width: 760px) {
+  .compact .page-hero-grid > div,
+  .showcase {
+    display: block;
+  }
+  .compact .page-lead {
+    margin: 17px 0 0;
+    font-size: 12px;
+  }
+  .compact h1 {
+    font-size: min(11vw, 62px);
+  }
+  .collection .filter-bar {
+    display: block;
+  }
+  .collection .filter-bar > span:first-child {
+    display: none;
+  }
+  .collection .filter-count {
+    display: none;
+  }
+  .collection .filters {
+    gap: 2px;
+  }
+  .collection .filter-chip {
+    padding: 9px 6px;
+    font-size: 9px;
+  }
+  .entry {
+    min-height: 48px;
+    font-size: 16px;
+  }
+  .pager {
+    padding-top: 10px;
+  }
+  .sheets {
+    margin-top: 22px;
+  }
+  .frame,
+  .print {
+    height: clamp(220px, 70vw, 340px);
+  }
+  .sheet .screen {
+    inset: 12px;
+  }
+  .description p {
+    font-size: 12px;
+  }
+  .collection {
+    padding-block: 18px 54px;
+  }
+  .compact .notes {
+    margin-top: 14px;
+  }
+  .compact {
+    padding-bottom: 20px;
+  }
+}
+
+@media (min-width: 761px) and (max-height: 900px) {
+  .compact {
+    padding-block: 18px;
+  }
+  .compact .page-hero-grid {
+    padding-top: 21px;
+  }
+  .compact h1 {
+    font-size: clamp(46px, 4.4vw, 70px);
+  }
+  .compact .notes {
+    margin-top: 15px;
+  }
+  .frame,
+  .print {
+    height: clamp(250px, 33vh, 306px);
+  }
+  .entry {
+    min-height: clamp(60px, 8vh, 76px);
+  }
+}
+@media (min-width: 761px) {
+  .description {
+    padding-right: 22px;
+  }
+}
+@media (max-width: 760px) {
+  .compact .page-hero-grid {
+    padding-top: 22px;
+  }
+  .compact .notes {
+    margin-top: 10px;
+  }
+  .collection .filter-bar {
+    padding-bottom: 10px;
+  }
+  .entry {
+    min-height: 44px;
+    padding-block: 6px;
+  }
+  .sheet {
+    scroll-margin-top: 0;
+  }
+  .sheet .launch,
+  .player .controls button:last-child {
+    margin-right: 40px;
+  }
+  .destinations {
+    padding-right: 38px;
+  }
+}
+
+@media (max-width: 760px) {
+  .catalog {
+    position: relative;
+    padding-inline: 45px;
+  }
+  .entries {
+    position: relative;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .entry {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    min-width: 0;
+    justify-content: center;
+    border-block: 1px solid var(--line);
+    font-size: clamp(12px, 3.8vw, 18px);
+  }
+  .entry[aria-current],
+  .entry:hover {
+    padding: 7px;
+    box-shadow: none;
+    background: linear-gradient(90deg, transparent, #653deb44, transparent);
+  }
+  .entry small,
+  .entry:after,
+  .pager span {
+    display: none;
+  }
+  .entry:focus-visible {
+    outline-offset: -3px;
+  }
+  .pager {
+    position: absolute;
+    inset: 0;
+    border: none;
+    padding: 0;
+    pointer-events: none;
+  }
+  .pager button {
+    pointer-events: auto;
+    width: 42px;
+    height: 44px;
+  }
+  .sheets {
+    margin-top: 12px;
+  }
+  .sheet .launch {
+    margin-right: 0;
+  }
+  .sheet .screen {
+    inset: 14px 20px;
+  }
+  .description {
+    padding-top: 15px;
+  }
+  .description p {
+    padding-right: 22px;
+  }
+}

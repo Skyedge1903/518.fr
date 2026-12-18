@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+	<head>
+<style>
+	html {
+		overflow: hidden;
+	}
+
+	* {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+ 	}
+
+ 	iframe {
+ 		max-width: 100%;
+ 	}
+</style>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    overflow: hidden;
+  }
+  canvas {
+    display: block;
+    width: 800px;
+    height: 600px; /* hauteur fixe */
+  }
+</style><style>html,body{width:800px!important;height:600px!important;overflow:hidden}</style></head>
+	<body>
+
+
+<meta charset="UTF-8">
+<title>ASCII Galaxy – Iframe Ready</title>
+
+
+
+<canvas id="galaxyCanvas"></canvas>
+
+
+<script>
+const canvas = document.getElementById("galaxyCanvas");
+const ctx = canvas.getContext("2d");
+
+let width = 800;
+let height = 600;
+canvas.width = width;
+canvas.height = height;
+
+const rowCount = 50;
+let colCount = Math.floor(width / 10);
+const lettersCount = 3000;
+
+const violetShades = [
+  '#EE82EE','#DA70D6','#DDA0DD','#BA55D3','#9932CC',
+  '#9400D3','#8A2BE2','#4B0082','#6A5ACD','#7B68EE'
+];
+const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+
+let letters = [];
+let centerX = colCount/2;
+let centerY = rowCount/2;
+
+// Initialisation des lettres en spirale
+function initLetters(){
+  letters = [];
+  centerX = colCount/2;
+  centerY = rowCount/2;
+  for(let i=0;i<lettersCount;i++){
+    const t = i / lettersCount;
+    const radius = Math.sqrt(t) * (Math.min(colCount/2, rowCount/2)-1);
+    const angle = -t*12*Math.PI + Math.random()*0.5;
+    letters.push({
+      r: radius,
+      a: angle,
+      char: chars[Math.floor(Math.random()*chars.length)],
+      color: violetShades[Math.floor(Math.random()*violetShades.length)],
+      speed: 0.01 + Math.random()*0.01
+    });
+  }
+}
+
+// Dessin de la galaxie
+function drawSpiral(time){
+  ctx.clearRect(0,0,width,height);
+  const cellW = width/colCount;
+  const cellH = height/rowCount;
+
+  for(const l of letters){
+    const r = l.r;
+    const a = l.a + time*l.speed;
+    const x = Math.floor(centerX + r*1.65*Math.cos(a)); // largeur réduite
+    const y = Math.floor(centerY + r*0.75*Math.sin(a)); // hauteur légèrement écrasée
+    if(x>=0 && x<colCount && y>=0 && y<rowCount){
+      ctx.fillStyle = l.color;
+      ctx.fillText(l.char, x*cellW, y*cellH);
+    }
+  }
+}
+
+ctx.font = "12px monospace";
+initLetters();
+
+let time = 0;
+function animate(){
+  time++;
+  drawSpiral(time/20);
+  requestAnimationFrame(animate);
+}
+animate();
+
+window.addEventListener("resize", ()=>{
+  width = 800;
+  canvas.width = width;
+  canvas.height = height;
+  colCount = Math.floor(width/10);
+  centerX = colCount/2;
+  centerY = rowCount/2;
+  initLetters();
+});
+</script>
+
+</body>
+</html>
