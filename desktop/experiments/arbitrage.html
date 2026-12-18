@@ -1,8 +1,110 @@
 <!doctype html>
 <html lang="fr">
-<meta charset="utf-8">
-<title>Arbitrage · Marchés simulés</title>
-<style>body{margin:0}canvas{display:block;width:450px;cursor:pointer}</style>
-<canvas width="900" height="900" aria-label="Arbitrage · Marchés simulés. Cliquer pour recommencer."></canvas>
-<script src="arbitrage.js?v=e09f886"></script>
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Arbitrage · simulation · 518</title
+  ><link rel="icon" href="data:," /><style>
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100dvh;
+      margin: 0;
+    }
+    canvas {
+      width: 100vmin;
+      height: 100vmin;
+    }
+  </style>
+  <body>
+    <canvas
+      width="900"
+      height="900"
+      aria-label="Arbitrage · simulation"
+    ></canvas>
+    <script>
+      const c = document.querySelector("canvas"),
+        g = c.getContext("2d"),
+        tau = 2 * Math.PI,
+        violet = "#a474ff",
+        rose = "#ff95d2",
+        ice = "#eae0ff",
+        mint = "#b6f69a";
+      g.scale(2, 2);
+      g.translate(225, 225);
+      g.lineCap = "round";
+      function line(x, y, a, b, color, width = 1) {
+        g.strokeStyle = color;
+        g.lineWidth = width;
+        g.beginPath();
+        g.moveTo(x, y);
+        g.lineTo(a, b);
+        g.stroke();
+      }
+      function dot(x, y, r, color, stroke = 0) {
+        g.beginPath();
+        g.arc(x, y, r, 0, tau);
+        if (stroke) {
+          g.lineWidth = stroke;
+          g.strokeStyle = color;
+          g.stroke();
+        } else {
+          g.fillStyle = color;
+          g.fill();
+        }
+      }
+      function label(x, y, text, color = ice, size = 13) {
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+        g.font = "bold " + size + "px monospace";
+        g.fillStyle = color;
+        g.fillText(text, x, y);
+      }
+      function paint(t) {
+        const price = (x) =>
+          0.51 +
+          0.105 * Math.sin(x) +
+          0.052 * Math.sin(2.7 * x) +
+          0.018 * Math.cos(8 * x);
+        const y = (p) => (0.5 - p) * 610;
+        for (let v = 3; v <= 7; v++) {
+          line(-170, y(v / 10), 177, y(v / 10), "#463363");
+          label(-192, y(v / 10), v * 10 + "¢", violet, 11);
+        }
+        let a, b;
+        for (let i = 0; i < 350; i++) {
+          const x = t * 0.94 + i * 0.026,
+            u = price(x),
+            v = price(x - 0.62) + 0.022 * Math.cos(2 * x);
+          line(i - 170, y(u), i - 170, y(v), u > v ? "#a564ff40" : "#ff92db38");
+          if (i) {
+            line(i - 171, y(a), i - 170, y(u), rose, 2.4);
+            line(i - 171, y(b), i - 170, y(v), violet, 2.4);
+          }
+          a = u;
+          b = v;
+        }
+        dot(179, y(a), 5, rose);
+        dot(179, y(b), 5, violet);
+        label(-94, -166, "A  " + (100 * a).toFixed(1) + "¢", rose, 19);
+        label(94, -166, "B  " + (100 * b).toFixed(1) + "¢", violet, 19);
+        label(
+          0,
+          166,
+          "ÉCART   " + (100 * Math.abs(a - b)).toFixed(1) + "¢",
+          mint,
+          20,
+        );
+        label(0, 194, "SIMULATION", ice, 11);
+      }
+      function frame(now) {
+        g.clearRect(-225, -225, 450, 450);
+        g.save();
+        paint(now / 1000);
+        g.restore();
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    </script>
+  </body>
 </html>

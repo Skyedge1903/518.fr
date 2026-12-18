@@ -9,6 +9,7 @@ app = Flask(__name__, static_folder=None)
 app.config["TEMPLATES_AUTO_RELOAD"] = os.getenv("WERKZEUG_RUN_MAIN") == "true"
 ROOT = Path(__file__).resolve().parent
 PUBLIC = ROOT / "desktop"
+ASSET_ALIASES = json.loads((ROOT / "asset-aliases.json").read_text(encoding="utf-8"))
 NAV = {
     "home": "ACCUEIL", "services": "SERVICES", "algorithmie": "ALGORITHMIE",
     "simulations": "SIMULATIONS", "articles": "ARTICLES", "economie": "ÉCONOMIE",
@@ -52,7 +53,8 @@ def page(name):
 def asset(folder, filename):
     if folder not in {"images", "styles", "experiments"}:
         abort(404)
-    return send_from_directory(PUBLIC / folder, filename)
+    canonical = ASSET_ALIASES.get(folder, {}).get(filename, filename)
+    return send_from_directory(PUBLIC / folder, canonical)
 
 
 

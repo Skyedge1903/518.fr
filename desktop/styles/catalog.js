@@ -95,6 +95,7 @@ export function catalog(root, onSelect) {
     const aliases = new Map([
       ["#edgepuzzle-server", "#edgepuzzle"],
       ["#polynomialwumpus", "#polynomial-solver"],
+      ["#spectral-color", "#polynomial-solver"],
     ]);
     const target = aliases.get(location.hash);
     if (target && entries.some(a => a.hash === target))

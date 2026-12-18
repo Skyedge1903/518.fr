@@ -13,8 +13,8 @@
       "title": "Spirale"
     },
     {
-      "id": "e40a1f6d0757",
-      "title": "Navier-Stokes Velocity Visualization"
+      "id": "navier-stokes",
+      "title": "Navier–Stokes"
     },
     {
       "id": "8091d6bba478",
@@ -29,43 +29,39 @@
   ],
   "algorithmie": [
     {
-      "id": "6bb7be1ea94b",
-      "title": "EdgePuzzle · 256 pièces"
+      "id": "edge-puzzle",
+      "title": "Edge Puzzle"
     },
     {
       "id": "b265ab425201",
       "title": "RoboticHand"
     },
     {
-      "id": "8245d1328ad6",
-      "title": "Spectral Color"
-    },
-    {
-      "id": "1c1193330362",
-      "title": "France métropolitaine"
-    },
-    {
-      "id": "99e176fbf445",
-      "title": "Réseau de neurones"
-    },
-    {
-      "id": "a21a290b5190",
-      "title": "Quantum Coloring · 36 sommets"
-    },
-    {
-      "id": "34194e938566",
-      "title": "Sudoku Violet - Loop"
-    },
-    {
-      "id": "scan",
-      "title": "EmbeddedCode"
-    },
-    {
-      "id": "polynomial",
+      "id": "polynomial-solver",
       "title": "Polynomial Solver"
     },
     {
-      "id": "cube",
+      "id": "geomservice",
+      "title": "GeomService"
+    },
+    {
+      "id": "machinelearning",
+      "title": "MachineLearning"
+    },
+    {
+      "id": "quantum-coloring",
+      "title": "Quantum Coloring"
+    },
+    {
+      "id": "sudoku",
+      "title": "Sudoku"
+    },
+    {
+      "id": "embedded-code",
+      "title": "Embedded Code"
+    },
+    {
+      "id": "rubiks-cube",
       "title": "Rubik’s Cube"
     },
     {
@@ -82,15 +78,15 @@
   "simulations": [
     {
       "id": "lenia",
-      "title": "Mini-Lenia"
+      "title": "Lenia"
     },
     {
-      "id": "e40a1f6d0757",
-      "title": "Navier-Stokes Velocity Visualization"
+      "id": "navier-stokes",
+      "title": "Navier–Stokes"
     },
     {
-      "id": "03f5f26f48d4",
-      "title": "ChromeDino"
+      "id": "chrome-dino",
+      "title": "Chrome Dino"
     },
     {
       "id": "janus",
@@ -99,23 +95,23 @@
   ],
   "economie": [
     {
-      "id": "69bee06eb2b3",
-      "title": "Correlated Economic Graph"
+      "id": "financial-dashboard",
+      "title": "Financial Dashboard"
     },
     {
       "id": "f053b3e1808b",
       "title": "Ethereum Violet Loader"
     },
     {
-      "id": "draw",
-      "title": "SolidityLoterie"
+      "id": "solidity-lottery",
+      "title": "Solidity Lottery"
     },
     {
-      "id": "ballot",
+      "id": "random-condorcet",
       "title": "RandomCondorcet"
     },
     {
-      "id": "spread",
+      "id": "arbitrage",
       "title": "Arbitrage"
     }
   ]

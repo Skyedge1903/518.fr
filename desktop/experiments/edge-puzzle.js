@@ -2,7 +2,7 @@ const canvas = document.querySelector("canvas"),
   ctx = canvas.getContext("2d");
 ctx.scale(2, 2);
 const image = new Image();
-image.src = "/images/puzzle.jpg";
+image.src = "/images/edge-puzzle.jpg";
 const atlas = document.createElement("canvas");
 atlas.width = atlas.height = 768;
 const brush = atlas.getContext("2d");

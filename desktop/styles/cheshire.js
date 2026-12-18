@@ -14,7 +14,7 @@ const topics = {
     "/pages/services.html",
   ],
   sites: [
-    "GeomService et 3D Recipes.",
+    "GeomService, 3D Recipes et Battle Map.",
     "Sites & projets web",
     "/pages/services.html#sites",
   ],

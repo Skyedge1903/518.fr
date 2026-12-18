@@ -22,7 +22,7 @@ body{margin:0;display:grid;place-items:center;min-height:100dvh}canvas,img{displ
 	<body>
 
 <meta charset="UTF-8">
-<title>Navier-Stokes Velocity Visualization</title>
+<title>Navier–Stokes · 518</title>
 
 
 
@@ -34,7 +34,7 @@ body{margin:0;display:grid;place-items:center;min-height:100dvh}canvas,img{displ
 const canvas=document.getElementById('c'),gl=canvas.getContext('webgl');
 if (!gl || !gl.getExtension('OES_texture_float') || !gl.getExtension('OES_texture_float_linear')) {
   const img = new Image();
-  img.src='/images/e40a1f6d0757.png';
+  img.src='/images/navier-stokes.png';
   img.alt='Aperçu statique du fluide, WebGL indisponible';
   canvas.replaceWith(img);
 } else {

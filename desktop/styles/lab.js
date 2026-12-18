@@ -13,13 +13,13 @@ if (canvas) observatory(canvas, dialog);
 
 // Preserve each original simulation's internal coordinate system.
 const formats = {
-  "6bb7be1ea94b": [800, 450],
+  "edge-puzzle": [800, 450],
   "7df5b9cfa9b8": [500, 540],
   adeca1c5ed4f: [800, 600],
-  "03f5f26f48d4": [800, 450],
-  e40a1f6d0757: [800, 450],
-  "99e176fbf445": [800, 450],
-  "69bee06eb2b3": [800, 450],
+  "chrome-dino": [800, 450],
+  "navier-stokes": [800, 450],
+  "machinelearning": [800, 450],
+  "financial-dashboard": [800, 450],
 };
 const fit = new ResizeObserver((entries) => {
   for (const { target, contentRect: r } of entries) {
@@ -48,7 +48,7 @@ function mount(host, id) {
   frame.src = "/experiments/" + id + ".html";
   frame.referrerPolicy = "no-referrer";
   // Three local scenes fetch data or read image pixels and require their origin.
-  if (!["1c1193330362", "6bb7be1ea94b", "b265ab425201"].includes(id))
+  if (!["geomservice", "edge-puzzle", "b265ab425201"].includes(id))
     frame.setAttribute("sandbox", "allow-scripts");
   if (host.classList.contains("tile-art")) frame.tabIndex = -1;
   host.append(frame);
@@ -77,7 +77,7 @@ function show(root, id) {
     select.value = id;
     const model = dialog.querySelector(".fluid-model");
     if (model) {
-      model.hidden = id !== "e40a1f6d0757";
+      model.hidden = id !== "navier-stokes";
       model.open = false;
     }
     mount(root.querySelector(".screen"), id);

@@ -16,7 +16,7 @@
         }
       ],
       "live": true,
-      "scene": "6bb7be1ea94b"
+      "scene": "edge-puzzle"
     },
     {
       "name": "RoboticHand",
@@ -33,22 +33,22 @@
       "scene": "b265ab425201"
     },
     {
-      "name": "Spectral Color",
-      "slug": "spectral-color",
-      "topic": "GRAPH THEORY",
-      "text": "Heuristique pour la n-coloration de graphe — projet en cours.",
+      "name": "Polynomial Solver",
+      "slug": "polynomial-solver",
+      "topic": "PUZZLES / GRAPH",
+      "text": "Laboratoire d’inférence V6 pour quatre jeux : Démineur, Wumpus, Sudoku et Reines. Spectral Color regroupe les heuristiques de coloration de graphes.",
       "links": [
         {
-          "url": "/experiments/8245d1328ad6.html",
-          "label": "DÉMO ↗"
+          "url": "https://github.com/Skyedge1903/PolynomialSolver",
+          "label": "SOURCE ↗"
         },
         {
-          "url": "https://github.com/Skyedge1903/PolynomialSolver/tree/master/spectral-color",
-          "label": "SOURCE ↗"
+          "url": "https://doc.518.fr/s/Sm4ERpmGI",
+          "label": "ARTICLE ↗"
         }
       ],
       "live": false,
-      "scene": "8245d1328ad6"
+      "scene": "polynomial-solver"
     },
     {
       "name": "GeomService",
@@ -63,7 +63,7 @@
         }
       ],
       "live": false,
-      "scene": "1c1193330362"
+      "scene": "geomservice"
     },
     {
       "name": "MachineLearning",
@@ -76,12 +76,12 @@
           "label": "SOURCE ↗"
         },
         {
-          "url": "/pages/articles.html",
-          "label": "ARTICLES ↗"
+          "url": "https://doc.518.fr/s/oSkGRNe9X",
+          "label": "ARTICLE ↗"
         }
       ],
       "live": false,
-      "scene": "99e176fbf445"
+      "scene": "machinelearning"
     },
     {
       "name": "Quantum Coloring",
@@ -95,11 +95,11 @@
         },
         {
           "url": "https://doc.518.fr/s/Tqz97gTBo",
-          "label": "DOC ↗"
+          "label": "ARTICLE ↗"
         }
       ],
       "live": false,
-      "scene": "a21a290b5190"
+      "scene": "quantum-coloring"
     },
     {
       "name": "Sudoku",
@@ -113,10 +113,10 @@
         }
       ],
       "live": false,
-      "scene": "34194e938566"
+      "scene": "sudoku"
     },
     {
-      "name": "EmbeddedCode",
+      "name": "Embedded Code",
       "slug": "embeddedcode",
       "topic": "EMBEDDED",
       "text": "Robot autonome équipé d’un lidar, capable d’explorer son environnement et de revenir à son point de départ.",
@@ -127,29 +127,7 @@
         }
       ],
       "live": false,
-      "scene": "scan"
-    },
-    {
-      "name": "Polynomial Solver",
-      "slug": "polynomial-solver",
-      "topic": "PUZZLES",
-      "text": "Laboratoire d’inférence V6 pour quatre jeux : Démineur, Wumpus, Sudoku et Reines.",
-      "links": [
-        {
-          "url": "/experiments/inference-v6.html",
-          "label": "DÉMO ↗"
-        },
-        {
-          "url": "https://github.com/Skyedge1903/PolynomialSolver",
-          "label": "SOURCE ↗"
-        },
-        {
-          "url": "https://doc.518.fr/s/Sm4ERpmGI",
-          "label": "ARTICLE ↗"
-        }
-      ],
-      "live": false,
-      "scene": "polynomial"
+      "scene": "embedded-code"
     },
     {
       "name": "Rubik’s Cube",
@@ -158,16 +136,12 @@
       "text": "Recherche bidirectionnelle sur les faces du cube. Le solveur retrouve une solution minimale jusqu’à six quarts de tour, sans connaître le mélange.",
       "links": [
         {
-          "url": "/experiments/cube.html",
-          "label": "DÉMO ↗"
-        },
-        {
-          "url": "https://github.com/Skyedge1903/RubiksCube",
+          "url": "https://github.com/Skyedge1903/518.fr/blob/main/desktop/experiments/rubiks-cube.js",
           "label": "SOURCE ↗"
         }
       ],
       "live": false,
-      "scene": "cube"
+      "scene": "rubiks-cube"
     },
     {
       "name": "Arachnide",
@@ -176,11 +150,7 @@
       "text": "Projet de réplicateur inspiré de Stargate, réalisé à 15 ans. Cinématique inverse et trajectoires des huit pattes.",
       "links": [
         {
-          "url": "/experiments/arachnide.html",
-          "label": "DÉMO ↗"
-        },
-        {
-          "url": "https://github.com/Skyedge1903/Arachnide",
+          "url": "https://github.com/Skyedge1903/518.fr/blob/main/desktop/experiments/arachnide.js",
           "label": "SOURCE ↗"
         }
       ],
@@ -214,19 +184,15 @@
       "text": "Visualisation des vitesses et mélanges de couleurs dans l’équation de Navier–Stokes.",
       "links": [
         {
-          "url": "/experiments/e40a1f6d0757.html",
-          "label": "DÉMO ↗"
-        },
-        {
           "url": "https://github.com/Skyedge1903/NavierStokes",
           "label": "SOURCE ↗"
         }
       ],
       "live": false,
-      "scene": "e40a1f6d0757"
+      "scene": "navier-stokes"
     },
     {
-      "name": "ChromeDino",
+      "name": "Chrome Dino",
       "slug": "chromedino",
       "topic": "GAME AI",
       "text": "Jeu inspiré de Dino Run, avec plusieurs petites IA qui évoluent en compétition.",
@@ -237,7 +203,7 @@
         }
       ],
       "live": false,
-      "scene": "03f5f26f48d4"
+      "scene": "chrome-dino"
     },
     {
       "name": "Janus",
@@ -246,9 +212,8 @@
       "text": "Modèle simplifié à 288 corps. Les masses de même signe s’attirent et les signes opposés se repoussent. Étude inspirée de Janus.",
       "links": [
         {
-          "url": "https://github.com/Skyedge1903/Janus",
-          "label": "SOURCE PRIVÉE",
-          "private": true
+          "url": "https://github.com/Skyedge1903/518.fr/blob/main/desktop/experiments/janus.js",
+          "label": "SOURCE ↗"
         }
       ],
       "live": false,
@@ -257,7 +222,7 @@
   ],
   "economie": [
     {
-      "name": "Dashboard",
+      "name": "Financial Dashboard",
       "slug": "dashboard",
       "topic": "PORTFOLIO / DATA",
       "text": "Tableau de bord financier interactif en Python, inspiré du Permanent Portfolio de Harry Browne et des analyses de Charles Gave.",
@@ -272,7 +237,7 @@
         }
       ],
       "live": true,
-      "scene": "69bee06eb2b3"
+      "scene": "financial-dashboard"
     },
     {
       "name": "NodeViewer",
@@ -293,7 +258,7 @@
       "scene": "f053b3e1808b"
     },
     {
-      "name": "SolidityLoterie",
+      "name": "Solidity Lottery",
       "slug": "solidityloterie",
       "topic": "SMART CONTRACTS",
       "text": "Loterie décentralisée simple, alimentée par Solidity et la machine virtuelle Ethereum.",
@@ -304,11 +269,11 @@
         },
         {
           "url": "https://doc.518.fr/s/ViO2Hz-mR",
-          "label": "DOC ↗"
+          "label": "ARTICLE ↗"
         }
       ],
       "live": false,
-      "scene": "draw"
+      "scene": "solidity-lottery"
     },
     {
       "name": "RandomCondorcet",
@@ -317,16 +282,12 @@
       "text": "Scrutin de Condorcet randomisé sur EVM. Simulateur à trois candidats. Anonymat cryptographique en chantier.",
       "links": [
         {
-          "url": "/experiments/ballot.html",
-          "label": "DÉMO ↗"
-        },
-        {
           "url": "https://github.com/Skyedge1903/RandomCondorcet",
           "label": "SOURCE ↗"
         }
       ],
       "live": false,
-      "scene": "ballot"
+      "scene": "random-condorcet"
     },
     {
       "name": "Arbitrage",
@@ -341,7 +302,7 @@
         }
       ],
       "live": false,
-      "scene": "spread"
+      "scene": "arbitrage"
     }
   ]
 }

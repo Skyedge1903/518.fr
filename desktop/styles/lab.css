@@ -424,7 +424,7 @@ dialog .controls:first-child {
     padding: 0 6px;
   }
 }
-.tile-art[data-scene="e40a1f6d0757"] {
+.tile-art[data-scene="navier-stokes"] {
   mask-image: radial-gradient(ellipse, #000 54%, transparent 75%);
 }
 .tape-cell {

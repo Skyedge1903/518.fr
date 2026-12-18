@@ -3,10 +3,35 @@ import json
 import re
 import unittest
 
-from main import NAV, PUBLIC, SCENES, PROJECTS, app
+from main import ASSET_ALIASES, NAV, PUBLIC, SCENES, PROJECTS, app
 
 
 class LabTests(unittest.TestCase):
+    def test_asset_aliases(self):
+        for folder, aliases in ASSET_ALIASES.items():
+            for old, new in aliases.items():
+                with self.subTest(asset=old):
+                    self.assertFalse((PUBLIC / folder / old).exists())
+                    with self.client.get(f"/{folder}/{old}") as response:
+                        self.assertEqual(response.status_code, 200)
+                        self.assertEqual(response.data, (PUBLIC / folder / new).read_bytes())
+
+    def test_consolidated_catalogue(self):
+        for key in ("algorithmie", "simulations", "economie"):
+            html = self.client.get(f"/pages/{key}.html").text
+            self.assertNotIn('href="#spectral-color"', html)
+            sheets = re.findall(r'<article id="([^"]+)" class="sheet".*?<div class="destinations">(.*?)</div>', html, re.S)
+            self.assertTrue(sheets)
+            for slug, block in sheets:
+                if slug in {"robotichand", "nodeviewer"}:
+                    continue
+                for url, label in re.findall(r'<a href="([^"]*)"[^>]*>([^<]+)</a>', block):
+                    self.assertIn(label, ("SOURCE ↗", "ARTICLE ↗", "LIVE ↗"))
+                    if label == "LIVE ↗":
+                        self.assertRegex(url, r"^https://(?:[\w-]+\.)?518\.fr/")
+        services = self.client.get("/pages/services.html").text
+        self.assertEqual(services.count('href="https://battlemap.fr/"'), 1)
+
     def test_project_catalogue(self):
         projects = json.loads(PROJECTS.read_text(encoding="utf-8"))
         for section, entries in projects.items():
@@ -105,14 +130,14 @@ class LabTests(unittest.TestCase):
         self.assertEqual(html.count("<blockquote>"), 3)
         html = self.client.get("/pages/services.html").text
         groups = re.findall(r'<section class="service-group".*?</section>', html, re.S)
-        self.assertEqual([g.count('class="service-row"') for g in groups], [2, 5, 4])
+        self.assertEqual([g.count('class="service-row"') for g in groups], [3, 5, 4])
         self.assertEqual(self.client.get("/archive/pass2/main.py").status_code, 404)
         self.assertEqual(self.client.get("/experiments/36887efb0c61.html").status_code, 404)
 
     def test_featured_projects_and_identity(self):
         projects = json.loads((PUBLIC.parent / "projects.json").read_text(encoding="utf-8"))
         self.assertEqual([p["slug"] for p in projects["algorithmie"][:3]],
-                         ["edgepuzzle", "robotichand", "spectral-color"])
+                         ["edgepuzzle", "robotichand", "polynomial-solver"])
         edge = projects["algorithmie"][0]
         self.assertEqual(len(edge["links"]), 2)
         self.assertEqual(sum("EdgePuzzle" in link["url"] for project in projects["algorithmie"]
