@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+	<head>
+<style>
+	html {
+		overflow: hidden;
+	}
+
+	* {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+ 	}
+
+ 	iframe {
+ 		max-width: 100%;
+ 	}
+</style>
+<style>
+body,canvas{margin:0;overflow:hidden;height:450px}canvas{display:block}
+</style></head>
+	<body>
+
+<meta charset="UTF-8">
+<title>Navier-Stokes Velocity Visualization</title>
+
+
+
+<canvas id="c" width="800" height="450"></canvas>
+
+
+
+<script>
+const canvas=document.getElementById('c'),gl=canvas.getContext('webgl');
+if (!gl || !gl.getExtension('OES_texture_float') || !gl.getExtension('OES_texture_float_linear')) {
+  const img = new Image();
+  img.src='/images/e40a1f6d0757.png';
+  img.alt='Aperçu statique du fluide, WebGL indisponible';
+  canvas.replaceWith(img);
+} else {
+gl.getExtension('OES_texture_float');gl.getExtension('OES_texture_float_linear');
+const W=canvas.width,H=canvas.height,quad=new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]);
+// Grid spacing h converts velocity to texels per step. Explicit 2D diffusion
+// requires nu * dt / h² <= 1/4 (here 0.018).
+const dt = 0.016, h = 1 / 150, nu = 0.00005, iterations = 20;
+const diffusion = nu * dt / (h * h);
+let phase = 0;
+let cyl=[W/4,H/2],cylR=H/10,drag=false;
+
+function compile(src,type){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(s));return s}
+function program(v,f){let p=gl.createProgram();gl.attachShader(p,compile(v,gl.VERTEX_SHADER));gl.attachShader(p,compile(f,gl.FRAGMENT_SHADER));gl.linkProgram(p);return p}
+function tex(){let t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,W,H,0,gl.RGBA,gl.FLOAT,null);return t}
+function fbo(t){let f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);return f}
+function draw(p){gl.useProgram(p);let loc=gl.getAttribLocation(p,'a_position');gl.bindBuffer(gl.ARRAY_BUFFER,buff);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,6)}
+function swap(a){if(a=='vel'){let t=vel0;vel0=vel1;vel1=t;let f=fboVel0;fboVel0=fboVel1;fboVel1=f} else if(a=='pres'){let t=pres0;pres0=pres1;pres1=t;let f=fboPres0;fboPres0=fboPres1;fboPres1=f}}
+
+const buff=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buff);gl.bufferData(gl.ARRAY_BUFFER,quad,gl.STATIC_DRAW);
+
+let vel0=tex(),vel1=tex(),velPrev=tex(),pres0=tex(),pres1=tex(),div=tex();
+let fboVel0=fbo(vel0),fboVel1=fbo(vel1),fboVelPrev=fbo(velPrev),fboPres0=fbo(pres0),fboPres1=fbo(pres1),fboDiv=fbo(div);
+[fboVel0,fboVel1,fboVelPrev,fboPres0,fboPres1,fboDiv].forEach(f=>{gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT)});
+
+const vs=`attribute vec2 a_position;void main(){gl_Position=vec4(a_position,0.,1.);}`;
+const advFS=`precision highp float;uniform sampler2D u_velocity_texture,u_source_texture;uniform vec2 u_texel_size;uniform float u_dt;void main(){vec2 pos=gl_FragCoord.xy,coord=pos*u_texel_size;vec2 vel=texture2D(u_velocity_texture,coord).xy;vec2 prev=pos-vel*u_dt;gl_FragColor=texture2D(u_source_texture,prev*u_texel_size);}`;
+// Apply the same prescribed velocities before and after projection.
+const constraints = `
+uniform vec2 u_cyl_pos;
+uniform float u_cyl_r, u_phase;
+vec2 constrainVelocity(vec2 pos, vec2 v) {
+    if (distance(pos, u_cyl_pos) < u_cyl_r) return vec2(0.0);
+    // Small transverse inlet oscillations break the symmetric wake.
+    if (pos.x < 2.0) {
+        float y = pos.y / u_cyl_r;
+        float crossFlow = 0.065 * sin(u_phase + 1.8 * y)
+                        + 0.035 * sin(2.3 * u_phase - 3.2 * y);
+        return vec2(2.0, crossFlow);
+    }
+    return v;
+}`;
+const forceVelFS = `precision highp float;
+uniform sampler2D u_texture;
+uniform vec2 u_texel_size;
+uniform float u_diffusion;
+${constraints}
+void main() {
+    vec2 pos = gl_FragCoord.xy, c = pos * u_texel_size;
+    vec2 dx = vec2(u_texel_size.x, 0.0), dy = vec2(0.0, u_texel_size.y);
+    vec2 v = texture2D(u_texture, c).xy;
+    vec2 laplacian = texture2D(u_texture, c - dx).xy + texture2D(u_texture, c + dx).xy
+                   + texture2D(u_texture, c - dy).xy + texture2D(u_texture, c + dy).xy
+                   - 4.0 * v;
+    gl_FragColor = vec4(constrainVelocity(pos, v + u_diffusion * laplacian), 0.0, 1.0);
+}`;
+// Pressure texture stores the scaled potential dt * p / h (unit density).
+const divFS=`precision highp float;uniform sampler2D u_velocity_texture;uniform vec2 u_texel_size;void main(){vec2 c=gl_FragCoord.xy*u_texel_size;float l=texture2D(u_velocity_texture,c-vec2(u_texel_size.x,0)).x,r=texture2D(u_velocity_texture,c+vec2(u_texel_size.x,0)).x,b=texture2D(u_velocity_texture,c-vec2(0,u_texel_size.y)).y,t=texture2D(u_velocity_texture,c+vec2(0,u_texel_size.y)).y;gl_FragColor=vec4(0.5*(r-l+t-b),0,0,1);}`;
+const jacFS=`precision highp float;uniform sampler2D u_texture_x,u_texture_b;uniform float u_alpha,u_beta;uniform vec2 u_texel_size;void main(){vec2 c=gl_FragCoord.xy*u_texel_size;float xl=texture2D(u_texture_x,c-vec2(u_texel_size.x,0)).r,xr=texture2D(u_texture_x,c+vec2(u_texel_size.x,0)).r,xb=texture2D(u_texture_x,c-vec2(0,u_texel_size.y)).r,xt=texture2D(u_texture_x,c+vec2(0,u_texel_size.y)).r,b=texture2D(u_texture_b,c).r;gl_FragColor=vec4((xl+xr+xb+xt+u_alpha*b)/u_beta,0,0,1);}`;
+const gradFS=`precision highp float;uniform sampler2D u_velocity_texture,u_pressure_texture;uniform vec2 u_texel_size;void main(){vec2 c=gl_FragCoord.xy*u_texel_size;vec2 vel=texture2D(u_velocity_texture,c).xy;float pl=texture2D(u_pressure_texture,c-vec2(u_texel_size.x,0)).r,pr=texture2D(u_pressure_texture,c+vec2(u_texel_size.x,0)).r,pb=texture2D(u_pressure_texture,c-vec2(0,u_texel_size.y)).r,pt=texture2D(u_pressure_texture,c+vec2(0,u_texel_size.y)).r;gl_FragColor=vec4(vel-0.5*vec2(pr-pl,pt-pb),0,1);}`;
+const boundFS = `precision highp float;
+uniform sampler2D u_texture;
+uniform vec2 u_texel_size, u_resolution;
+${constraints}
+void main() {
+    vec2 pos = gl_FragCoord.xy;
+    // Open outlet, impermeable horizontal walls.
+    vec2 c = min(pos, vec2(u_resolution.x - 1.5, u_resolution.y)) * u_texel_size;
+    vec2 v = texture2D(u_texture, c).xy;
+    if (pos.y < 1.0 || pos.y > u_resolution.y - 1.0) v.y = 0.0;
+    gl_FragColor = vec4(constrainVelocity(pos, v), 0.0, 1.0);
+}`;
+const dispVelFS=`precision highp float;uniform sampler2D u_velocity_texture;uniform sampler2D u_velocity_prev_texture;uniform vec2 u_texel_size;void main(){vec2 vel=texture2D(u_velocity_texture,gl_FragCoord.xy*u_texel_size).xy;vec2 velPrev=texture2D(u_velocity_prev_texture,gl_FragCoord.xy*u_texel_size).xy;float mag=length(vel);float magPrev=length(velPrev);vec3 col=vec3(0.3*magPrev,0.0,0.5*magPrev)+vec3(0.0,0.0,0.6*mag);gl_FragColor=vec4(col,1.0);}`;
+
+const adv=program(vs,advFS),fvel=program(vs,forceVelFS),divP=program(vs,divFS),jac=program(vs,jacFS),grad=program(vs,gradFS),bound=program(vs,boundFS),disp=program(vs,dispVelFS);
+
+canvas.style.touchAction = "none";
+canvas.onpointerdown = e => {
+    if (Math.hypot(e.offsetX - cyl[0], H - e.offsetY - cyl[1]) > cylR) return;
+    canvas.setPointerCapture(e.pointerId);
+    drag = [e.offsetX - cyl[0], H - e.offsetY - cyl[1]];
+};
+canvas.onlostpointercapture = () => drag = false;
+canvas.onpointermove = e => {
+    if (!drag || !canvas.hasPointerCapture(e.pointerId)) return;
+    cyl[0] = Math.max(cylR, Math.min(W - cylR, e.offsetX - drag[0]));
+    cyl[1] = Math.max(cylR, Math.min(H - cylR, H - e.offsetY - drag[1]));
+};
+
+function setObstacle(pass) {
+    gl.uniform1f(gl.getUniformLocation(pass, 'u_phase'), phase);
+    gl.uniform2fv(gl.getUniformLocation(pass, 'u_cyl_pos'), cyl);
+    gl.uniform1f(gl.getUniformLocation(pass, 'u_cyl_r'), cylR);
+}
+
+function animate(){
+    phase = (phase + dt * 4.5) % (20 * Math.PI);
+    const texel=[1/W,1/H];
+
+    // Advection vitesse
+    gl.bindFramebuffer(gl.FRAMEBUFFER,fboVel1);gl.useProgram(adv);
+    gl.uniform2fv(gl.getUniformLocation(adv,'u_texel_size'),texel);
+    gl.uniform1f(gl.getUniformLocation(adv,'u_dt'),dt/h);
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,vel0);gl.uniform1i(gl.getUniformLocation(adv,'u_velocity_texture'),0);
+    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,vel0);gl.uniform1i(gl.getUniformLocation(adv,'u_source_texture'),1);
+    draw(adv);swap('vel');
+
+    // Diffusion visqueuse et conditions imposées
+    gl.bindFramebuffer(gl.FRAMEBUFFER,fboVel1);gl.useProgram(fvel);
+    gl.uniform2fv(gl.getUniformLocation(fvel,'u_texel_size'),texel);
+    setObstacle(fvel);
+    gl.uniform1f(gl.getUniformLocation(fvel,'u_diffusion'),diffusion);
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,vel0);gl.uniform1i(gl.getUniformLocation(fvel,'u_texture'),0);
+    draw(fvel);swap('vel');
+
+    // Divergence
+    gl.bindFramebuffer(gl.FRAMEBUFFER,fboDiv);gl.useProgram(divP);
+    gl.uniform2fv(gl.getUniformLocation(divP,'u_texel_size'),texel);
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,vel0);gl.uniform1i(gl.getUniformLocation(divP,'u_velocity_texture'),0);
+    draw(divP);
+
+    // Jacobi pression
+    for(let i=0;i<iterations;i++){
+        gl.bindFramebuffer(gl.FRAMEBUFFER,fboPres1);gl.useProgram(jac);
+        gl.uniform1f(gl.getUniformLocation(jac,'u_alpha'),-1.);
+        gl.uniform1f(gl.getUniformLocation(jac,'u_beta'),4.);
+        gl.uniform2fv(gl.getUniformLocation(jac,'u_texel_size'),texel);
+        gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,pres0);gl.uniform1i(gl.getUniformLocation(jac,'u_texture_x'),0);
+        gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,div);gl.uniform1i(gl.getUniformLocation(jac,'u_texture_b'),1);
+        draw(jac);swap('pres');
+    }
+
+    // Gradient
+    gl.bindFramebuffer(gl.FRAMEBUFFER,fboVel1);gl.useProgram(grad);
+    gl.uniform2fv(gl.getUniformLocation(grad,'u_texel_size'),texel);
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,vel0);gl.uniform1i(gl.getUniformLocation(grad,'u_velocity_texture'),0);
+    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,pres0);gl.uniform1i(gl.getUniformLocation(grad,'u_pressure_texture'),1);
+    draw(grad);swap('vel');
+
+    // Boundaries
+    gl.bindFramebuffer(gl.FRAMEBUFFER,fboVel1);gl.useProgram(bound);
+    setObstacle(bound);
+    gl.uniform2fv(gl.getUniformLocation(bound,'u_texel_size'),texel);
+    gl.uniform2f(gl.getUniformLocation(bound,'u_resolution'),W,H);
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,vel0);gl.uniform1i(gl.getUniformLocation(bound,'u_texture'),0);
+    draw(bound);swap('vel');
+
+    // Display
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.clearColor(0.05,0,0.1,1);gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.useProgram(disp);
+    gl.uniform2fv(gl.getUniformLocation(disp,'u_texel_size'),texel);
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,vel0);gl.uniform1i(gl.getUniformLocation(disp,'u_velocity_texture'),0);
+    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,velPrev);gl.uniform1i(gl.getUniformLocation(disp,'u_velocity_prev_texture'),1);
+    draw(disp);
+
+    // Sauvegarde frame précédente
+    gl.bindFramebuffer(gl.FRAMEBUFFER,fboVelPrev);
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,vel0);
+    draw(bound);
+
+    requestAnimationFrame(animate);
+}
+animate();
+}
+</script>
+
+</body>
+</html>
