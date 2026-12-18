@@ -1,10 +1,13 @@
-import { cheshire } from "./cheshire.js";
-import { catalog } from "./catalog.js";
-import { observatory } from "./sky.js";
+const moduleVersions = JSON.parse(document.body.dataset.moduleVersions || "{}");
+const moduleUrl = (name) => `/styles/${name}.js?v=${moduleVersions[name] || ""}`;
+const [{ cheshire }, { catalog }, { observatory }] = await Promise.all(
+  ["cheshire", "catalog", "sky"].map((name) => import(moduleUrl(name))),
+);
 
 const dialog = document.querySelector("dialog");
 const select = dialog.querySelector("select");
 const scenes = [...select.options];
+const previewVersions = JSON.parse(document.body.dataset.previewVersions || "{}");
 const player = document.querySelector(".player");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const tiles = [...document.querySelectorAll(".tile-art")];
@@ -48,7 +51,8 @@ function mount(host, id) {
   if (["edge-puzzle", "geomservice", "machinelearning", "navier-stokes"].includes(id)) {
     frame.classList.add("responsive-preview");
   }
-  frame.src = "/experiments/" + id + ".html" + new URL(import.meta.url).search;
+  const version = previewVersions[id] || new URL(import.meta.url).searchParams.get("v");
+  frame.src = "/experiments/" + id + ".html" + (version ? "?v=" + version : "");
   frame.referrerPolicy = "no-referrer";
   // Three local scenes fetch data or read image pixels and require their origin.
   if (!["geomservice", "edge-puzzle", "b265ab425201"].includes(id))

@@ -2,9 +2,10 @@
 import hashlib
 import json
 import os
+from functools import lru_cache
 from pathlib import Path
 
-from flask import Flask, abort, render_template, send_from_directory
+from flask import Flask, abort, render_template, request, send_from_directory
 from geomservice import create_blueprint
 
 app = Flask(__name__, static_folder=None)
@@ -17,11 +18,30 @@ NAV = {
     "simulations": "SIMULATIONS", "articles": "ARTICLES", "economie": "ÉCONOMIE",
 }
 # Cache keys follow the deployed content, including styles shared by all previews.
+@lru_cache(maxsize=512)
+def _asset_digest(name, mtime_ns, size):
+    return hashlib.sha256((PUBLIC / name).read_bytes()).hexdigest()[:12]
+
+
+def asset_version(name):
+    path = PUBLIC / name
+    stat = path.stat()
+    return _asset_digest(name, stat.st_mtime_ns, stat.st_size)
+
+
 @app.template_global()
 def versioned(name):
-    path = PUBLIC / name
-    digest = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
-    return f"/{name}?v={digest}"
+    return f"/{name}?v={asset_version(name)}"
+
+
+@app.context_processor
+def shared_asset_versions():
+    return {
+        "module_versions": {
+            name: asset_version(f"styles/{name}.js")
+            for name in ("cheshire", "catalog", "sky")
+        }
+    }
 
 
 SCENES = ROOT / "scenes.json"
@@ -86,6 +106,12 @@ def page(name):
     title = {"home": "Journey to the frontier of Turing Machines",
              "algorithmie": "Algorithmes"}.get(key, NAV[key].capitalize())
     projects = json.loads(PROJECTS.read_text(encoding="utf-8"))
+    page_scenes = json.loads(SCENES.read_text(encoding="utf-8"))[key]
+    preview_versions = {
+        scene["id"]: asset_version(f"experiments/{scene['id']}.html")
+        for scene in page_scenes
+        if (PUBLIC / "experiments" / f"{scene['id']}.html").is_file()
+    }
     guide = {
         "projects": [dict(project, page=section)
                      for section, items in projects.items() for project in items],
@@ -94,7 +120,8 @@ def page(name):
     return render_template(
         f"{key}.html", page=key, navigation=NAV, title=title,
         projects=projects.get(key, []), guide=guide,
-        scenes=json.loads(SCENES.read_text(encoding="utf-8"))[key],
+        scenes=page_scenes,
+        preview_versions=preview_versions,
     )
 
 
@@ -103,7 +130,15 @@ def asset(folder, filename):
     if folder not in {"images", "styles", "experiments"}:
         abort(404)
     canonical = ASSET_ALIASES.get(folder, {}).get(filename, filename)
-    return send_from_directory(PUBLIC / folder, canonical)
+    response = send_from_directory(PUBLIC / folder, canonical)
+    requested_version = request.args.get("v")
+    if requested_version:
+        name = f"{folder}/{canonical}"
+        if requested_version == asset_version(name):
+            response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+        else:
+            response.headers["Cache-Control"] = "public, max-age=300"
+    return response
 
 
 

@@ -4,7 +4,7 @@ ctx.scale(2, 2);
 const image = new Image();
 image.onerror = () => {
   image.onerror = null;
-  image.src = "/images/edge-puzzle.png";
+  image.src = "/images/edge-puzzle.png?v=788a5a64e868";
   image.onload = () => ctx.drawImage(image, 0, 0, 800, 450);
 };
 const atlas = document.createElement("canvas");
@@ -35,7 +35,7 @@ image.onload = () => {
   brush.putImageData(pixels, 0, 0);
   requestAnimationFrame(render);
 };
-image.src = "/images/edge-puzzle.jpg?v=2";
+image.src = "/images/edge-puzzle.jpg?v=991bead42ae7";
 const pieces = Array.from({ length: 256 }, (_, i) => {
   const col = i % 16,
     row = i >> 4,

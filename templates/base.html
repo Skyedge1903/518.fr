@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="{{ versioned('styles/catalog.css') }}">  <link rel="stylesheet" href="{{ versioned('styles/details.css') }}">
     <noscript><style>.entry[hidden],.sheet[hidden]{display:block}</style></noscript>
   </head>
-  <body data-page="{{ page }}">
+  <body data-page="{{ page }}" data-module-versions='{{ module_versions|tojson }}' data-preview-versions='{{ preview_versions|default({})|tojson }}'>
     <div class="noise-layer" aria-hidden="true">
     </div>
     <div class="site-shell">

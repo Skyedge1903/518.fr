@@ -39,7 +39,7 @@
     return [rho * Math.sin(theta), -rho * Math.cos(theta)];
   }
   async function map() {
-    const { features } = await fetch("/experiments/departements.json?v=2").then((r) =>
+    const { features } = await fetch("/experiments/departements.json?v=1fbe757c45d3").then((r) =>
       r.json(),
     );
     const regions = features
@@ -91,15 +91,18 @@
     draw();
     let previous;
     canvas.onpointermove = (e) => {
-      const x = e.offsetX,
-        y = e.offsetY;
+      const rect = canvas.getBoundingClientRect();
+      const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+      const y = (e.clientY - rect.top) * (canvas.height / rect.height);
       const active = regions.find((r) =>
-        c.isPointInPath(r.path, x * 2, y * 2, "evenodd"),
+        c.isPointInPath(r.path, x, y, "evenodd"),
       );
       if (active !== previous) draw(active);
       previous = active;
-      label.style.left = Math.min(x + 8, 440 - label.offsetWidth) + "px";
-      label.style.top = Math.min(y + 6, 419) + "px";
+      const pointerX = e.clientX + 8;
+      const pointerY = e.clientY + 6;
+      label.style.left = Math.min(pointerX, innerWidth - label.offsetWidth - 8) + "px";
+      label.style.top = Math.min(pointerY, innerHeight - label.offsetHeight - 8) + "px";
     };
     canvas.onpointerleave = () => {
       previous = null;

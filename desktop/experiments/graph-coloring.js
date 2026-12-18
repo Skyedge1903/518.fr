@@ -11,25 +11,38 @@ function makeGraph(n, edges) {
   return {n, edges, adj};
 }
 
+const MAX_DIMACS_BYTES = 2_000_000;
+const MAX_DIMACS_LINES = 100_002;
+
 function parseDimacs(text) {
-  let n, m;
+  if (typeof text !== "string" || text.length > MAX_DIMACS_BYTES)
+    throw Error("Fichier DIMACS trop volumineux.");
+  if (text.includes("\0")) throw Error("Le fichier contient des caractères interdits.");
+  let n = null, m = null;
   const edges = [];
-  for (const [i,raw] of text.split(/\r?\n/).entries()) {
+  const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/);
+  if (lines.length > MAX_DIMACS_LINES)
+    throw Error("Trop de lignes dans le fichier DIMACS.");
+  for (const [i,raw] of lines.entries()) {
+    if (raw.length > 4096) throw Error("Ligne DIMACS trop longue à la ligne " + (i + 1));
     const line = raw.trim();
     if (!line || /^c(?:\s|$)/i.test(line)) continue;
     const header = /^p\s+(?:edge|col)\s+(\d+)\s+(\d+)$/i.exec(line);
-    if (header && !n) {
+    if (header && n === null && edges.length === 0) {
       n = Number(header[1]);
       m = Number(header[2]);
-      if (!n || n > 2000 || m > Math.min(100000,n*(n-1)/2))
+      if (!Number.isSafeInteger(n) || n < 1 || n > 2000 ||
+          !Number.isSafeInteger(m) || m < 0 || m > Math.min(100000,n*(n-1)/2))
         throw Error("Taille ou nombre d’arêtes hors limites.");
       continue;
     }
     const edge = /^e\s+(\d+)\s+(\d+)$/i.exec(line);
-    if (!n || !edge || edges.length >= m) throw Error("DIMACS invalide à la ligne " + (i+1));
+    if (n === null || !edge || edges.length >= m)
+      throw Error("DIMACS invalide à la ligne " + (i+1));
     edges.push([Number(edge[1])-1, Number(edge[2])-1]);
   }
-  if (!n || edges.length !== m) throw Error("En-tête absent ou nombre d’arêtes incorrect.");
+  if (n === null || edges.length !== m)
+    throw Error("En-tête absent ou nombre d’arêtes incorrect.");
   return makeGraph(n, edges);
 }
 
@@ -346,7 +359,10 @@ function initGraphLab(Core) {
     const id = ++revision;
     pause();
     try {
-      if (file.size>4000000) throw Error("Fichier trop volumineux (4 Mo maximum).");
+      if (!/\.(?:col|dimacs|txt|edge|gr)$/i.test(file.name))
+        throw Error("Format refusé. Utilisez un fichier .col, .dimacs, .edge, .gr ou .txt.");
+      if (file.size > MAX_DIMACS_BYTES)
+        throw Error("Fichier trop volumineux (2 Mo maximum).");
       const text = await file.text();
       if (id===revision) load(parseDimacs(text),file.name);
     } catch (error) { if (id===revision) message(error.message,true); }

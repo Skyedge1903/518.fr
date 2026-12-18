@@ -259,7 +259,7 @@
       "scene": "financial-dashboard"
     },
     {
-      "name": "NodeViewer",
+      "name": "Node Viewer",
       "slug": "nodeviewer",
       "topic": "ETHEREUM / HARDWARE",
       "text": "Version matérielle Arduino de beaconcha.in, pour afficher les performances d’un validateur sur un écran de bureau.",
@@ -295,7 +295,7 @@
       "scene": "solidity-lottery"
     },
     {
-      "name": "RandomCondorcet",
+      "name": "Random Condorcet",
       "slug": "randomcondorcet",
       "topic": "GOVERNANCE",
       "text": "Scrutin de Condorcet randomisé sur EVM. Simulateur à trois candidats. Anonymat cryptographique en chantier.",

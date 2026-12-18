@@ -119,7 +119,7 @@ function loop(timestamp){
   for(let i=0;i<60;i++)ctx.fillRect((i*73-(t*4)%800+800)%800,ground+7+(i*19)%18,4+i%11,2);
   // Use world distance so changing monitor refresh rate never crowds a jump.
   if(obstacles.at(-1).x <= canvas.width - spacing){
-    const flight = 300 - Math.max(...birds.map(b => b.length))*PIX - 24;
+    const flight = ground - Math.max(...birds.map(b => b.length))*PIX - 100;
     obstacles.push({ x: canvas.width, y: flight, cactus: nextCactus });
     nextCactus = !nextCactus;
   }
@@ -135,7 +135,7 @@ function loop(timestamp){
     } else drawSprite(birds[birdStep], obstacle.x, obstacle.y);
     if(obstacles[i].x < -100) obstacles.splice(i,1);
   }
-  // --- Dino physics ---
+  // Only cacti trigger a jump; flying birds stay above the running line.
   ai();
   dino.vy += dino.gravity;
   dino.y += dino.vy;
@@ -151,12 +151,10 @@ function loop(timestamp){
   t++;
   requestAnimationFrame(loop);
 }
-// AI: saut amélioré
 function ai(){
-  for(let o of obstacles){
-    let dist = o.x - dino.x;
-    const jumpDistance = o.cactus ? 124 : 210;
-    if(dist <= jumpDistance && dist > 0 && dino.y === 300){
+  for(const obstacle of obstacles){
+    const distance = obstacle.x - dino.x;
+    if(obstacle.cactus && distance <= 124 && distance > 0 && dino.y === 300){
       dino.vy = dino.jump;
       break;
     }
