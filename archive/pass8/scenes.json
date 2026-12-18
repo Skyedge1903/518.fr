@@ -1,0 +1,118 @@
+{
+  "home": [
+    {
+      "id": "7df5b9cfa9b8",
+      "title": "Globe ASCII Violet - Continents"
+    },
+    {
+      "id": "a9a8188c718e",
+      "title": "Labyrinthe A* animé"
+    },
+    {
+      "id": "350477a602b9",
+      "title": "Spirale"
+    },
+    {
+      "id": "navier-stokes",
+      "title": "Navier–Stokes"
+    },
+    {
+      "id": "8091d6bba478",
+      "title": "Jeu de la Vie Violet Auto-Reset"
+    }
+  ],
+  "services": [
+    {
+      "id": "7df5b9cfa9b8",
+      "title": "Globe ASCII Violet - Continents"
+    }
+  ],
+  "algorithmie": [
+    {
+      "id": "edge-puzzle",
+      "title": "Edge Puzzle"
+    },
+    {
+      "id": "b265ab425201",
+      "title": "RoboticHand"
+    },
+    {
+      "id": "polynomial-solver",
+      "title": "Polynomial Solver"
+    },
+    {
+      "id": "geomservice",
+      "title": "GeomService"
+    },
+    {
+      "id": "machinelearning",
+      "title": "MachineLearning"
+    },
+    {
+      "id": "quantum-coloring",
+      "title": "Quantum Coloring"
+    },
+    {
+      "id": "sudoku",
+      "title": "Sudoku"
+    },
+    {
+      "id": "embedded-code",
+      "title": "Embedded Code"
+    },
+    {
+      "id": "rubiks-cube",
+      "title": "Rubik’s Cube"
+    },
+    {
+      "id": "arachnide",
+      "title": "Arachnide"
+    }
+  ],
+  "articles": [
+    {
+      "id": "adeca1c5ed4f",
+      "title": "Spirale ASCII"
+    }
+  ],
+  "simulations": [
+    {
+      "id": "lenia",
+      "title": "Lenia"
+    },
+    {
+      "id": "navier-stokes",
+      "title": "Navier–Stokes"
+    },
+    {
+      "id": "chrome-dino",
+      "title": "Chrome Dino"
+    },
+    {
+      "id": "janus",
+      "title": "Janus"
+    }
+  ],
+  "economie": [
+    {
+      "id": "financial-dashboard",
+      "title": "Financial Dashboard"
+    },
+    {
+      "id": "f053b3e1808b",
+      "title": "Ethereum Violet Loader"
+    },
+    {
+      "id": "solidity-lottery",
+      "title": "Solidity Lottery"
+    },
+    {
+      "id": "random-condorcet",
+      "title": "RandomCondorcet"
+    },
+    {
+      "id": "arbitrage",
+      "title": "Arbitrage"
+    }
+  ]
+}

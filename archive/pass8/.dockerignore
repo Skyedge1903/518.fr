@@ -1,0 +1,6 @@
+.audit
+.venv
+__pycache__
+archive
+
+.git

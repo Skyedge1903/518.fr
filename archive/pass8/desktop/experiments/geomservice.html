@@ -1,0 +1,106 @@
+<!doctype html><meta charset="utf-8" /><title>GeomService · 518</title>
+<style>
+  body {
+    margin: 0;
+    color: white;
+    font: 13px monospace;
+  }
+  canvas {
+    width: 450px;
+    display: block;
+  }
+  output {
+    position: absolute;
+    background: #180d36;
+    padding: 5px;
+    pointer-events: none;
+  }
+  output:empty {
+    display: none;
+  }
+</style>
+<canvas width="900" height="900"></canvas><output></output>
+<script>
+  const canvas = document.querySelector("canvas"),
+    c = canvas.getContext("2d"),
+    label = document.querySelector("output");
+  c.scale(2, 2);
+  const rad = Math.PI / 180,
+    parallel = Math.sin(46.5 * rad);
+  // Spherical Lambert conformal conic. The same scale applies along both axes.
+  function project([lon, lat]) {
+    const theta = parallel * (lon - 3) * rad;
+    const rho =
+      Math.pow(Math.tan(Math.PI / 4 + (lat * rad) / 2), -parallel) / parallel;
+    return [rho * Math.sin(theta), -rho * Math.cos(theta)];
+  }
+  async function map() {
+    const { features } = await fetch("./departements.json").then((r) =>
+      r.json(),
+    );
+    const regions = features
+      .filter((f) => f.properties.code.length === 2)
+      .map((f) => {
+        const { type, coordinates } = f.geometry;
+        const rings = (
+          type === "Polygon" ? coordinates : coordinates.flat()
+        ).map((r) => r.map(project));
+        return { name: f.properties.nom, rings, path: new Path2D() };
+      });
+    let left = Infinity,
+      right = -Infinity,
+      bottom = Infinity,
+      top = -Infinity;
+    for (const { rings } of regions)
+      for (const ring of rings)
+        for (const [x, y] of ring) {
+          left = Math.min(left, x);
+          right = Math.max(right, x);
+          bottom = Math.min(bottom, y);
+          top = Math.max(top, y);
+        }
+    const k = 420 / Math.max(right - left, top - bottom);
+    for (const { rings, path } of regions)
+      for (const ring of rings) {
+        ring.forEach(([x, y], i) =>
+          path[i ? "lineTo" : "moveTo"](
+            225 + k * (x - (left + right) / 2),
+            225 - k * (y - (top + bottom) / 2),
+          ),
+        );
+        path.closePath();
+      }
+    const color = c.createLinearGradient(0, 0, 390, 400);
+    color.addColorStop(0, "#bfacff");
+    color.addColorStop(1, "#7448ff");
+    function draw(active) {
+      c.clearRect(0, 0, 450, 450);
+      c.lineWidth = 0.82;
+      c.strokeStyle = color;
+      for (const region of regions) {
+        c.fillStyle = region === active ? "#8853ff" : "#653ce825";
+        c.fill(region.path, "evenodd");
+        c.stroke(region.path);
+      }
+      label.textContent = active?.name || "";
+    }
+    draw();
+    let previous;
+    canvas.onpointermove = (e) => {
+      const x = e.offsetX,
+        y = e.offsetY;
+      const active = regions.find((r) =>
+        c.isPointInPath(r.path, x * 2, y * 2, "evenodd"),
+      );
+      if (active !== previous) draw(active);
+      previous = active;
+      label.style.left = Math.min(x + 8, 440 - label.offsetWidth) + "px";
+      label.style.top = Math.min(y + 6, 419) + "px";
+    };
+    canvas.onpointerleave = () => {
+      previous = null;
+      draw();
+    };
+  }
+  map();
+</script>

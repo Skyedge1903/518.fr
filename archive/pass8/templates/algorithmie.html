@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-hero compact">
+  <div class="page-hero-meta"><span>02 / 05</span><span>COMPUTATIONAL METHODS / OPEN SOURCE</span><span>518::FRONTIER</span>
+  </div>
+  <div class="page-hero-grid">
+    <div><span class="eyebrow page-eyebrow">COMPUTATIONAL METHODS / OPEN SOURCE <b>●</b></span>
+      <h1>Algorithmes<br><em>and agency.</em></h1>
+      <p class="page-lead">Des graphes aux systèmes embarqués : concevoir des méthodes, explorer leurs limites et les confronter au réel.</p>
+    </div>
+    
+  </div>
+  <details class="notes">
+    <summary>Computation in motion
+    </summary>
+    <p>Les visualisations embarquées et les expériences interactives originales associées aux algorithmes.</p>
+  <div class="section-heading">
+    <div><span class="eyebrow">ALGORITHM INDEX / {{ projects|length }} PROJECTS</span>
+      <h2>Methods, <em>not magic.</em></h2>
+    </div>
+    <p>Projets en coloration de graphes, optimisation, recherche, données géographiques et robotique.</p>
+  </div>
+  </details>
+</section>
+<section class="content-section collection">
+  
+  <div class="filter-bar"><span>FILTER / TOPIC</span>
+    <div class="filters">
+      <button class="filter-chip is-selected" data-filter="all">ALL</button>
+      <button class="filter-chip" data-filter="GRAPH">GRAPH</button>
+      <button class="filter-chip" data-filter="PUZZLES">PUZZLES</button>
+      <button class="filter-chip" data-filter="GEO">GEO / OSINT</button>
+      <button class="filter-chip" data-filter="ROBOTICS">ROBOTICS</button>
+    </div><span class="filter-count">{{ projects|length }} OBJECTS</span>
+  </div>
+  {% include 'showcase.html' %}
+
+</section>
+{% endblock %}

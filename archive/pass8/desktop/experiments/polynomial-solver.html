@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Polynomial Solver · 518</title>
+  <style>
+    body {
+      margin: 0;
+      display: grid;
+      place-items: center;
+      min-height: 100dvh;
+    }
+    canvas {
+      width: 100vmin;
+      grid-area: 1/1;
+      cursor: pointer;
+      transition: opacity 0.55s;
+    }
+    canvas[aria-hidden="true"] {
+      opacity: 0;
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      canvas {
+        transition: none;
+      }
+    }
+  </style>
+  <canvas
+    width="900"
+    height="900"
+    aria-label="Polynomial Solver · Huit reines"
+  ></canvas>
+  <canvas
+    width="900"
+    height="900"
+    aria-label="Spectral Color"
+    aria-hidden="true"
+  ></canvas>
+  <script src="polynomial-solver.js"></script>
+</html>
