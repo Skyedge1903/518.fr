@@ -1,0 +1,92 @@
+<!doctype html><meta charset="utf-8" /><title>MachineLearning</title>
+<style>
+  body {
+    margin: 0;
+  }
+  canvas {
+    display: block;
+    width: 800px;
+    height: 450px;
+  }
+</style>
+<canvas width="1200" height="675"></canvas>
+<script>
+  const canvas = document.querySelector("canvas"),
+    c = canvas.getContext("2d");
+  c.scale(1.5, 1.5);
+  const sizes = [5, 9, 13, 11, 7, 3];
+  const layers = sizes.map((size, l) =>
+    Array.from({ length: size }, (_, i) => ({
+      i,
+      l,
+      y: (i - (size - 1) / 2) * 29,
+      x: 85 + l * 126,
+      z: Math.cos(i * 0.79 + l) * 30,
+    })),
+  );
+  const edges = [];
+  layers.slice(1).forEach((layer, l) => {
+    for (const from of layers[l])
+      for (const to of layer) {
+        const weight = Math.sin(from.i * 71 + to.i * 44 + l * 14);
+        if (weight > -0.26) edges.push({ from, to, weight });
+      }
+  });
+  let mouse = 0,
+    tilt = 0;
+  canvas.onpointermove = (e) => (mouse = e.offsetY / canvas.clientHeight - 0.5);
+  canvas.onpointerleave = () => (mouse = 0);
+  function orb(x, y, r, color) {
+    c.fillStyle = color;
+    c.beginPath();
+    c.arc(x, y, r, 0, Math.PI * 2);
+    c.fill();
+  }
+  function render(ms) {
+    const t = ms * 0.001;
+    tilt += (mouse - tilt) * 0.07;
+    c.clearRect(0, 0, 800, 450);
+    c.globalCompositeOperation = "lighter";
+    const pulse = (t * 1.35) % 7;
+    for (const layer of layers)
+      for (const p of layer) {
+        const a = t * 0.49 + p.l * 0.94 + tilt * 2;
+        p.u = p.x + p.z * Math.cos(a) + p.y * 0.09;
+        p.v = 225 + p.y + p.z * Math.sin(a) + tilt * 40 * Math.sin(p.l);
+        p.charge = Math.exp(-((pulse - p.l - 0.18 * Math.sin(p.i)) ** 2) * 4);
+      }
+    for (const { from: a, to: b, weight: w } of edges) {
+      const f = pulse - a.l - 0.13 * Math.sin(a.i * 5);
+      c.strokeStyle = "rgba(134,81,255," + (0.105 + w * 0.09) + ")";
+      c.beginPath();
+      c.moveTo(a.u, a.v);
+      c.lineTo(b.u, b.v);
+      c.stroke();
+      if (f >= 0 && f < 1 && w > 0.35) {
+        const x = a.u + (b.u - a.u) * f,
+          y = a.v + (b.v - a.v) * f;
+        c.strokeStyle = "#8154ef";
+        c.beginPath();
+        c.moveTo(x, y);
+        c.lineTo(x - (b.u - a.u) * 0.12, y - (b.v - a.v) * 0.12);
+        c.stroke();
+        orb(x, y, 1.6, "#efddff");
+      }
+    }
+    for (const layer of layers)
+      for (const p of layer) {
+        const r = 3 + 3 * p.charge;
+        const glow = c.createRadialGradient(p.u, p.v, 0, p.u, p.v, 5 * r);
+        glow.addColorStop(0, "#7146fd");
+        glow.addColorStop(1, "#582aff00");
+        orb(p.u, p.v, r * 5, glow);
+        orb(p.u, p.v, r, "#ae88ff");
+        c.strokeStyle = "#ad92ff77";
+        c.beginPath();
+        c.arc(p.u, p.v, r + 4, 0, Math.PI * 2);
+        c.stroke();
+      }
+    requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
+</script>

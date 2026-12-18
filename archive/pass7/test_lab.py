@@ -1,0 +1,133 @@
+"""Run with python -m unittest."""
+import json
+import re
+import unittest
+
+from main import NAV, PUBLIC, SCENES, PROJECTS, app
+
+
+class LabTests(unittest.TestCase):
+    def test_project_catalogue(self):
+        projects = json.loads(PROJECTS.read_text(encoding="utf-8"))
+        for section, entries in projects.items():
+            html = self.client.get(f"/pages/{section}.html").text
+            for entry in entries:
+                with self.subTest(slug=entry["slug"]):
+                    self.assertTrue(entry["scene"])
+                    self.assertTrue(any(link["url"].startswith("https://github.com/")
+                                        for link in entry["links"]))
+                    for link in entry["links"]:
+                        if link.get("private"):
+                            self.assertNotIn(f'href="{link["url"]}"', html)
+                        if link["url"].startswith("/experiments/"):
+                            with self.client.get(link["url"]) as response:
+                                self.assertEqual(response.status_code, 200)
+
+    def setUp(self):
+        self.client = app.test_client()
+        self.catalog = json.loads(SCENES.read_text(encoding="utf-8"))
+
+    def test_pages(self):
+        for key in NAV:
+            with self.subTest(page=key):
+                path = "/" if key == "home" else f"/pages/{key}.html"
+                response = self.client.get(path)
+                self.assertEqual(response.status_code, 200)
+                html = response.text
+                self.assertEqual(html.count("<h1>"), 1)
+                self.assertEqual(html.count("data-lab-cat"), 1)
+                self.assertNotIn("<iframe", html)
+                ids = {scene["id"] for scene in self.catalog[key]}
+                self.assertTrue(set(re.findall(r'data-open="(.*?)"', html)) <= ids)
+                for url in re.findall(r'(?:href|src)="(/[^"]*)"', html):
+                    with self.client.get(url) as resource:
+                        self.assertEqual(resource.status_code, 200, url)
+                for anchor in re.findall('href="#(.*?)"', html):
+                    self.assertIn(f'id="{anchor}"', html)
+
+    def test_assets(self):
+        for scenes in self.catalog.values():
+            for scene in scenes:
+                path = f"/experiments/{scene['id']}.html"
+                with self.client.get(path) as response:
+                    self.assertEqual(response.status_code, 200)
+                    self.assertNotIn("iframeHeightUpdated", response.text)
+        for scene in self.catalog["home"]:
+            self.assertTrue((PUBLIC / "images" / (scene["id"] + ".png")).is_file())
+
+    def test_aliases_and_private_files(self):
+        for path in ["/index2.html", "/pages/page.html", "/algorithmie"]:
+            self.assertEqual(self.client.get(path).status_code, 200)
+        for path in ["/main.py", "/.audit/live.html", "/templates/home.html",
+                     "/images/../../main.py", "/pages/unknown.html"]:
+            self.assertEqual(self.client.get(path).status_code, 404)
+
+
+    def test_project_catalog(self):
+        projects = json.loads((PUBLIC.parent / "projects.json").read_text(encoding="utf-8"))
+        for key, items in projects.items():
+            ids = {scene["id"] for scene in self.catalog[key]}
+            slugs = {item["slug"] for item in items}
+            self.assertEqual(len(slugs), len(items))
+            self.assertTrue(items[0]["live"])
+            self.assertEqual(ids, {item["scene"] for item in items if item["scene"]})
+            html = self.client.get(f"/pages/{key}.html").text
+            for slug in slugs:
+                self.assertIn(f'id="{slug}"', html)
+                self.assertIn(f'href="#{slug}"', html)
+
+    def test_five_doors(self):
+        html = self.client.get("/").text
+        self.assertEqual(html.count('class="system-tile"'), 5)
+        self.assertEqual(html.count('class="fluid-model" hidden'), 1)
+        simulations = self.client.get("/pages/simulations.html").text
+        fluid = simulations.split('id="navierstokes"', 1)[1].split("</article>", 1)[0]
+        self.assertIn("∂ₜu + (u · ∇)u = −∇p + ν Δu", fluid)
+        self.assertIn("∇ · u = 0", fluid)
+        self.assertEqual(simulations.count('class="fluid-model"'), 2)
+        self.assertEqual(re.findall('data-scene="(.*?)"', html),
+                         [scene["id"] for scene in self.catalog["home"]])
+        retired = {"671fe4d1c4bf", "36887efb0c61", "c0e62785ff11"}
+        for scenes in self.catalog.values():
+            for scene in scenes:
+                self.assertNotIn(scene["id"], retired)
+                self.assertTrue((PUBLIC / "images" / (scene["id"] + ".png")).is_file())
+
+    def test_initial_project_state(self):
+        for key in ("algorithmie", "simulations", "economie"):
+            html = self.client.get(f"/pages/{key}.html").text
+            articles = re.findall(r'<article [^>]*class="sheet"[^>]*>', html)
+            self.assertEqual(sum(' hidden' not in tag for tag in articles), 1)
+            self.assertEqual(html.count('class="showcase"'), 1)
+
+    def test_quotes_services_and_archives(self):
+        html = self.client.get("/pages/economie.html").text
+        self.assertEqual(html.count("<blockquote>"), 3)
+        html = self.client.get("/pages/services.html").text
+        groups = re.findall(r'<section class="service-group".*?</section>', html, re.S)
+        self.assertEqual([g.count('class="service-row"') for g in groups], [2, 5, 4])
+        self.assertEqual(self.client.get("/archive/pass2/main.py").status_code, 404)
+        self.assertEqual(self.client.get("/experiments/36887efb0c61.html").status_code, 404)
+
+    def test_featured_projects_and_identity(self):
+        projects = json.loads((PUBLIC.parent / "projects.json").read_text(encoding="utf-8"))
+        self.assertEqual([p["slug"] for p in projects["algorithmie"][:3]],
+                         ["edgepuzzle", "robotichand", "spectral-color"])
+        edge = projects["algorithmie"][0]
+        self.assertEqual(len(edge["links"]), 2)
+        self.assertEqual(sum("EdgePuzzle" in link["url"] for project in projects["algorithmie"]
+                             for link in project["links"]), 1)
+        for items in projects.values():
+            self.assertEqual(items, sorted(items, key=lambda p: not p["live"]))
+            for item in items:
+                if item["live"]:
+                    self.assertRegex(item["links"][0]["url"],
+                                     r"^https://(eternity|finance|node|lenia)\.518\.fr/")
+                else:
+                    self.assertFalse(any("LIVE" in link["label"] for link in item["links"]))
+        with self.client.get("/favicon.ico") as response:
+            self.assertEqual(response.mimetype, "image/png")
+        services = self.client.get("/pages/services.html").text
+        for host, label in [("py", "IDE Python"), ("jpy", "Jupyter")]:
+            row = services.split(f'href="https://{host}.518.fr/"')[1].split("</a>")[0]
+            self.assertIn(f"<h3>{label}</h3>", row)

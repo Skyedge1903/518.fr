@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>RandomCondorcet · 518</title
+  ><link rel="icon" href="data:," /><style>
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100dvh;
+      margin: 0;
+    }
+    canvas {
+      width: 100vmin;
+      height: 100vmin;
+    }
+  </style>
+  <body>
+    <canvas width="900" height="900" aria-label="RandomCondorcet"></canvas>
+    <script>
+      const c = document.querySelector("canvas"),
+        g = c.getContext("2d"),
+        tau = 2 * Math.PI,
+        violet = "#a474ff",
+        rose = "#ff95d2",
+        ice = "#eae0ff",
+        mint = "#b6f69a";
+      g.scale(2, 2);
+      g.translate(225, 225);
+      g.lineCap = "round";
+      function line(x, y, a, b, color, width = 1) {
+        g.strokeStyle = color;
+        g.lineWidth = width;
+        g.beginPath();
+        g.moveTo(x, y);
+        g.lineTo(a, b);
+        g.stroke();
+      }
+      function dot(x, y, r, color, stroke = 0) {
+        g.beginPath();
+        g.arc(x, y, r, 0, tau);
+        if (stroke) {
+          g.lineWidth = stroke;
+          g.strokeStyle = color;
+          g.stroke();
+        } else {
+          g.fillStyle = color;
+          g.fill();
+        }
+      }
+      function label(x, y, text, color = ice, size = 13) {
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+        g.font = "bold " + size + "px monospace";
+        g.fillStyle = color;
+        g.fillText(text, x, y);
+      }
+      // Rankings ABC, BCA, CAB. Each group backs two edges of the cycle.
+      let groups = [4, 3, 2],
+        winner = -1;
+      function weights() {
+        const [a, b, c] = groups,
+          m = [a + c - b, a + b - c, b + c - a];
+        if (m[0] < 0) return [0, 1, 0];
+        if (m[1] < 0) return [0, 0, 1];
+        if (m[2] < 0) return [1, 0, 0];
+        return [m[1], m[2], m[0]];
+      }
+      const points = [
+          [0, -123],
+          [120, 78],
+          [-120, 78],
+        ],
+        colors = [rose, violet, mint];
+      function paint(t) {
+        let w = weights(),
+          sum = w.reduce((x, y) => x + y);
+        points.forEach(([x, y], i) => {
+          const j = (i + 1) % 3,
+            k = (i + 2) % 3,
+            [a, b] = points[j],
+            margin = groups[i] + groups[k] - groups[j];
+          line(x, y, a, b, "#614388", 3);
+          for (let n = 0; n < 6; n++) {
+            let u = (t * 0.46 + n / 6) % 1;
+            if (margin < 0) u = 1 - u;
+            dot(
+              x + (a - x) * u,
+              y + (b - y) * u,
+              3,
+              colors[margin > 0 ? i : j],
+            );
+          }
+          label(
+            (x + a) * 0.7,
+            (y + b) * 0.7 + (i === 1 ? 20 : 0),
+            Math.abs(margin),
+            ice,
+            16,
+          );
+        });
+        points.forEach(([x, y], i) => {
+          dot(x, y, 38, "#1b102d");
+          dot(x, y, 38, colors[i], winner === i ? 6 : 2);
+          label(x, y - 8, "ABC"[i], colors[i], 23);
+          label(x, y + 15, Math.round((100 * w[i]) / sum) + "%");
+        });
+        label(0, 0, winner < 0 ? "TIRER" : "→ " + "ABC"[winner], ice, 19);
+        label(
+          0,
+          166,
+          groups.map((n, i) => ["ABC", "BCA", "CAB"][i] + " ×" + n).join("   "),
+          ice,
+          15,
+        );
+        label(0, 198, "CLIC · TIRER   /   SOMMET · +2 VOIX", violet, 12);
+      }
+      c.onclick = (e) => {
+        const x = (450 * e.offsetX) / c.clientWidth - 225,
+          y = (450 * e.offsetY) / c.clientHeight - 225;
+        const i = points.findIndex(([a, b]) => Math.hypot(a - x, b - y) < 40);
+        if (i >= 0) {
+          groups[i] += 2;
+          winner = -1;
+          return;
+        }
+        const [a, b, third] = weights(),
+          v = Math.random() * (a + b + third);
+        winner = v < a ? 0 : v < a + b ? 1 : 2;
+      };
+      function frame(now) {
+        g.clearRect(-225, -225, 450, 450);
+        g.save();
+        paint(now / 1000);
+        g.restore();
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    </script>
+  </body>
+</html>

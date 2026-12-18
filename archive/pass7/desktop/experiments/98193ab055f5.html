@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+	<head>
+<style>
+	html {
+		overflow: hidden;
+	}
+
+	* {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+ 	}
+
+ 	iframe {
+ 		max-width: 100%;
+ 	}
+</style>
+<style>
+html, body, iframe, canvas {
+  margin:0;
+  padding:0;
+  width:100%;
+  height:450px !important;
+  background: transparent;
+  overflow:hidden;
+}
+canvas { display:block; }
+</style><style>html,body{width:450px!important;height:450px!important;overflow:hidden}</style></head>
+	<body>
+
+
+<meta charset="UTF-8">
+<title>Roulette Loterie Violet</title>
+
+
+
+<canvas id="rouletteCanvas"></canvas>
+
+
+
+<script>
+const canvas = document.getElementById('rouletteCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = 450;
+canvas.height = 450;
+
+const center = {x: canvas.width/2, y: canvas.height/2};
+const radius = 100;
+
+const segments = 12;
+const segmentColors = [];
+for(let i=0;i<segments;i++){
+  const h = 260 + i*6;
+  segmentColors.push(`hsl(${h}, 80%, 60%)`);
+}
+
+let rouletteAngle = 0;
+let rouletteSpeed = 0.15;
+let spinning = true;
+
+const players = [];
+const maxPlayers = 20;
+
+// Chaque joueur prend un segment et sa couleur correspond exactement à ce segment
+function randomPlayer() {
+  const segmentIndex = Math.floor(Math.random() * segments);
+  const angle = Math.random() * 2 * Math.PI;
+  const distance = radius + 50 + Math.random() * 50;
+  const size = 4 + Math.random() * 6;
+  return {
+    angle,
+    distance,
+    size,
+    targetSize: size,
+    segment: segmentIndex,
+    color: segmentColors[segmentIndex],
+    isWinner: false,
+    growTime: 0
+  };
+}
+
+for(let i=0;i<maxPlayers;i++){
+  players.push(randomPlayer());
+}
+
+function spinRoulette(){
+  spinning = true;
+  rouletteSpeed = 0.2 + Math.random()*0.1;
+}
+
+function drawRoulette(){
+  for(let i=0;i<segments;i++){
+    const start = rouletteAngle + i*2*Math.PI/segments;
+    const end = rouletteAngle + (i+1)*2*Math.PI/segments;
+    ctx.beginPath();
+    ctx.moveTo(center.x, center.y);
+    ctx.lineTo(center.x + radius*Math.cos(start), center.y + radius*Math.sin(start));
+    ctx.lineTo(center.x + radius*Math.cos(end), center.y + radius*Math.sin(end));
+    ctx.closePath();
+    ctx.fillStyle = segmentColors[i];
+    ctx.fill();
+  }
+
+  ctx.beginPath();
+  ctx.arc(center.x, center.y, radius, 0, 2*Math.PI);
+  ctx.strokeStyle = '#bb77ff';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(center.x, center.y + radius + 10);
+  ctx.lineTo(center.x, center.y + radius - 10);
+  ctx.strokeStyle = '#ff99ff';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+}
+
+function drawPlayers(){
+  players.forEach(p=>{
+    if(p.isWinner){
+      const maxSize = p.targetSize*2;
+      p.size += (maxSize - p.size) * 0.1;
+      p.growTime -= 1;
+      if(p.growTime <= 0) p.isWinner = false;
+    } else {
+      p.size += (p.targetSize - p.size) * 0.05;
+    }
+
+    const x = center.x + p.distance * Math.cos(p.angle);
+    const y = center.y + p.distance * Math.sin(p.angle);
+
+    ctx.beginPath();
+    ctx.arc(x, y, p.size, 0, 2*Math.PI);
+    ctx.fillStyle = p.color;
+    ctx.fill();
+  });
+}
+
+// Calculer le segment exact sous le pointeur
+function getWinningSegment(){
+  const pointerAngle = Math.PI/2; // trait vertical
+  let angle = (pointerAngle - rouletteAngle + 2*Math.PI) % (2*Math.PI);
+  return Math.floor(angle / (2*Math.PI) * segments) % segments;
+}
+
+function triggerWinners(){
+  const winningSegment = getWinningSegment();
+  players.forEach(p=>{
+    if(p.segment === winningSegment){
+      p.isWinner = true;
+      p.growTime = 120; // ~2s
+    }
+  });
+  setTimeout(spinRoulette, 5000);
+}
+
+function updateRoulette(){
+  if(spinning){
+    rouletteAngle += rouletteSpeed;
+    rouletteSpeed *= 0.98;
+    if(rouletteSpeed < 0.002 && spinning){
+      rouletteSpeed = 0;
+      spinning = false;
+      triggerWinners();
+    }
+  }
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  drawRoulette();
+  drawPlayers();
+  updateRoulette();
+  requestAnimationFrame(animate);
+}
+
+spinRoulette();
+animate();
+
+window.addEventListener('resize', ()=>{
+  canvas.width = 450;
+  canvas.height = 450;
+  center.x = canvas.width/2;
+  center.y = canvas.height/2;
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+	<head>
+<style>
+	html {
+		overflow: hidden;
+	}
+
+	* {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+ 	}
+
+ 	iframe {
+ 		max-width: 100%;
+ 	}
+</style>
+<style>
+html, body, iframe, canvas {
+  margin:0;
+  padding:0;
+  height:450px !important;
+  width:100%;
+  background:transparent;
+}
+body {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+canvas {
+  display:block;
+  background:transparent;
+}
+</style><style>html,body{width:800px!important;height:450px!important;overflow:hidden}</style></head>
+	<body>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Correlated Economic Graph</title>
+
+
+
+
+<canvas id="canvas"></canvas>
+
+
+
+
+
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+
+function resize() {
+  canvas.width = canvas.clientWidth * devicePixelRatio;
+  canvas.height = canvas.clientHeight * devicePixelRatio;
+}
+resize();
+window.addEventListener('resize', resize);
+
+// Séries économiques (corrélées)
+const series = [
+  { color:'#ded0ff', bias: 0.9 },
+  { color:'#8c4dff', bias: 1.0 },
+  { color:'#623ce8', bias: 1.1 }
+];
+
+const points = 220;
+const data = series.map(() =>
+  Array.from({length: points}, () => 100)
+);
+
+// Bruit gaussien
+function randn() {
+  let u = 0, v = 0;
+  while(u === 0) u = Math.random();
+  while(v === 0) v = Math.random();
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+}
+
+let frame = 0;
+let macro = 100;
+
+// Mise à jour corrélée
+function update() {
+  frame++;
+  if (frame % 3 !== 0) return;
+
+  // facteur macro commun
+  macro +=
+    0.05 +
+    randn() * 0.35 +
+    (Math.random() < 0.01 ? randn() * 6 : 0);
+
+  series.forEach((s, i) => {
+    const last = data[i][data[i].length - 1];
+
+    // retour vers le macro (mean reversion)
+    const pull = (macro - last) * 0.08;
+
+    // bruit individuel faible
+    const idio = randn() * 0.6;
+
+    const next =
+      last +
+      pull +
+      idio * s.bias;
+
+    data[i].shift();
+    data[i].push(next);
+  });
+}
+
+// Auto-scale intelligent
+function computeScale() {
+  let min = Infinity, max = -Infinity;
+
+  data.forEach(arr =>
+    arr.forEach(v => {
+      if (v < min) min = v;
+      if (v > max) max = v;
+    })
+  );
+
+  const padding = (max - min) * 0.18 + 1;
+  return {
+    min: min - padding,
+    max: max + padding
+  };
+}
+
+// Grille
+function drawGrid() {
+  ctx.strokeStyle = 'rgba(170,120,255,0.05)';
+  ctx.lineWidth = 1;
+  const step = canvas.width / 14;
+
+  for (let x = 0; x < canvas.width; x += step) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, canvas.height);
+    ctx.stroke();
+  }
+}
+
+// Dessin courbes
+function drawSeries(scale) {
+  series.forEach((s, i) => {
+    ctx.beginPath();
+    ctx.lineWidth = 2.2 * devicePixelRatio;
+    ctx.shadowColor=s.color;ctx.shadowBlur=6;
+    ctx.strokeStyle = s.color;
+
+    data[i].forEach((v, x) => {
+      const px = x / (points - 1) * canvas.width;
+      const norm = (v - scale.min) / (scale.max - scale.min);
+      const py = canvas.height - norm * canvas.height;
+      x === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+    });
+
+    ctx.stroke();
+  });
+}
+
+// Fill the time window before the first paint.
+for (let i=0;i<points*3;i++) update();
+// Animation
+function animate() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  const scale = computeScale();
+  ctx.shadowBlur=0;
+  drawGrid();
+  drawSeries(scale);
+  update();
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>

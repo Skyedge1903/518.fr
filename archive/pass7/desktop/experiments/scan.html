@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Exploration LiDAR · 518</title
+  ><link rel="icon" href="data:," /><style>
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100dvh;
+      margin: 0;
+    }
+    canvas {
+      width: 100vmin;
+      height: 100vmin;
+    }
+  </style>
+  <body>
+    <canvas width="900" height="900" aria-label="Exploration LiDAR"></canvas>
+    <script>
+      const c = document.querySelector("canvas"),
+        g = c.getContext("2d"),
+        tau = 2 * Math.PI,
+        violet = "#a474ff",
+        rose = "#ff95d2",
+        ice = "#eae0ff",
+        mint = "#b6f69a";
+      g.scale(2, 2);
+      g.translate(225, 225);
+      g.lineCap = "round";
+      function line(x, y, a, b, color, width = 1) {
+        g.strokeStyle = color;
+        g.lineWidth = width;
+        g.beginPath();
+        g.moveTo(x, y);
+        g.lineTo(a, b);
+        g.stroke();
+      }
+      function dot(x, y, r, color, stroke = 0) {
+        g.beginPath();
+        g.arc(x, y, r, 0, tau);
+        if (stroke) {
+          g.lineWidth = stroke;
+          g.strokeStyle = color;
+          g.stroke();
+        } else {
+          g.fillStyle = color;
+          g.fill();
+        }
+      }
+      function label(x, y, text, color = ice, size = 13) {
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+        g.font = "bold " + size + "px monospace";
+        g.fillStyle = color;
+        g.fillText(text, x, y);
+      }
+      const walls = [
+        [-170, -158, 170, -158],
+        [170, -158, 170, 158],
+        [170, 158, -170, 158],
+        [-170, 158, -170, -158],
+        [-170, -58, -76, -58],
+        [-76, -58, -76, 36],
+        [42, -158, 42, -95],
+        [84, 50, 170, 50],
+        [84, 50, 84, 108],
+        [-30, 158, -30, 105],
+      ];
+      function paint(t) {
+        for (let i = -150; i <= 150; i += 15)
+          for (let j = -150; j <= 150; j += 15) dot(i, j, 0.9, "#694da2");
+        for (const w of walls) line(...w, "#9269db", 4);
+        const x = 42 * Math.cos(t * 0.56),
+          y = 66 * Math.sin(t * 0.56);
+        for (let i = 0; i < 240; i++) {
+          const a = t * 2 - (i * tau) / 240,
+            dx = Math.cos(a),
+            dy = Math.sin(a);
+          let d = 500;
+          for (const [u, v, r, s] of walls) {
+            const cross = dx * (s - v) - dy * (r - u);
+            if (Math.abs(cross) < 1e-6) continue;
+            const k = ((u - x) * (s - v) - (v - y) * (r - u)) / cross,
+              h = ((u - x) * dy - (v - y) * dx) / cross;
+            if (k > 0 && h >= 0 && h <= 1) d = Math.min(d, k);
+          }
+          const X = x + d * dx,
+            Y = y + d * dy;
+          if (i < 52)
+            line(x, y, X, Y, "rgba(169,107,255," + (0.54 - i * 0.01) + ")");
+          dot(X, Y, 1.9, i < 52 ? mint : ice);
+        }
+        dot(x, y, 18, "#211635");
+        dot(x, y, 17, ice, 2);
+        dot(x, y, 8, violet);
+        dot(x, y, 3, "white");
+        label(0, 188, "LiDAR    /    360°", violet);
+      }
+      function frame(now) {
+        g.clearRect(-225, -225, 450, 450);
+        g.save();
+        paint(now / 1000);
+        g.restore();
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    </script>
+  </body>
+</html>

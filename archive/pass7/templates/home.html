@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <div class="hero-gridline hero-gridline-v">
+  </div>
+  <div class="hero-gridline hero-gridline-h">
+  </div>
+  <div class="hero-left">
+    <div class="hero-kicker"><span class="live-dot"></span> 518 / OPEN COMPUTATIONAL LAB <span class="kicker-version">BUILD 2026.12</span>
+    </div>
+    <p class="hero-pretitle">A DIGITAL FIELD GUIDE TO</p>
+    <h1>Journey to<br>the frontier of<br><span class="outlined-word">Turing Machines</span><span class="title-period">.</span></h1>
+    <p class="hero-lead">Là où le code devient matière. Un laboratoire d’algorithmes, de systèmes émergents et de simulations interactives, à la frontière entre mathématiques et imagination.</p>
+    <div class="hero-actions"><a class="action-primary" href="#systems">EXPLORE THE SYSTEMS <span>↘</span></a><a class="action-quiet" href="#experiments" data-tour>VIEW LIVE EXPERIMENTS <span>⌁</span></a>
+    </div>
+    <div class="hero-readout"><span>ENGINE <b>LIGHT BENDING</b></span><span>FIELD <b>COMPUTATIONAL</b></span><span>STATUS <b class="status-bright">OBSERVING</b></span>
+    </div>
+  </div>
+  {% include 'observatory.html' %}
+</section>
+<section class="ticker">
+  <div>ALGORITHMIE <b>✳</b> SIMULATION <b>✳</b> DATA SYSTEMS <b>✳</b> ARTIFICIAL LIFE <b>✳</b> COMPUTATIONAL ART <b>✳</b> ALGORITHMIE <b>✳</b> SIMULATION <b>✳</b> DATA SYSTEMS <b>✳</b>
+  </div>
+</section>
+<section id="systems" class="content-section systems-section">
+  <div class="section-heading">
+    <div><span class="eyebrow">THE FIELD / 518.001</span>
+      <h2>Five doors into<br><em>the unknown.</em></h2>
+    </div>
+    <p>Un écosystème de projets personnels, de services auto-hébergés et d’expériences où les idées s’éprouvent dans le code.</p>
+  </div>
+  <div class="system-grid">
+    <article class="system-tile" data-reveal><span class="tile-number">01 / INFRASTRUCTURE</span>
+      <div class="tile-art" data-scene="7df5b9cfa9b8" aria-hidden="true">
+      </div>
+      <h3><a href="/pages/services.html">Services<span>↗</span></a></h3>
+      <p>Une infrastructure numérique indépendante, construite et opérée sur mesure.</p>
+      <button class="launch" data-open="7df5b9cfa9b8" aria-label="Agrandir · Globe ASCII Violet - Continents">⛶</button>
+    </article>
+    <article class="system-tile" data-reveal><span class="tile-number">02 / ALGORITHMIE</span>
+      <div class="tile-art" data-scene="a9a8188c718e" aria-hidden="true">
+      </div>
+      <h3><a href="/pages/algorithmie.html">Algorithmes<span>↗</span></a></h3>
+      <p>Graphes, optimisation, robotique et intelligence artificielle.</p>
+      <button class="launch" data-open="a9a8188c718e" aria-label="Agrandir · Labyrinthe A* animé">⛶</button>
+    </article>
+    <article class="system-tile" data-reveal><span class="tile-number">03 / DYNAMIC SYSTEMS</span>
+      <div class="tile-art" data-scene="350477a602b9" aria-hidden="true">
+      </div>
+      <h3><a href="/pages/simulations.html">Simulations<span>↗</span></a></h3>
+      <p>Des règles simples qui produisent des comportements complexes.</p>
+      <button class="launch" data-open="350477a602b9" aria-label="Agrandir · Spirale">⛶</button>
+    </article>
+    <article class="system-tile" data-reveal><span class="tile-number">04 / NOTES & THEORY</span>
+      <div class="tile-art" data-scene="e40a1f6d0757" aria-hidden="true">
+      </div>
+      <h3><a href="/pages/articles.html">Articles<span>↗</span></a></h3>
+      <p>Des idées techniques, des modèles et des explorations écrites.</p>
+      <button class="launch" data-open="e40a1f6d0757" aria-label="Agrandir · Navier-Stokes Velocity Visualization">⛶</button>
+    </article>
+    <article class="system-tile" data-reveal><span class="tile-number">05 / ECONOMY & CRYPTO</span>
+      <div class="tile-art" data-scene="8091d6bba478" aria-hidden="true">
+      </div>
+      <h3><a href="/pages/economie.html">Économie<span>↗</span></a></h3>
+      <p>Modèles financiers, blockchains et mécanismes de décision collective.</p>
+      <button class="launch" data-open="8091d6bba478" aria-label="Agrandir · Jeu de la Vie Violet Auto-Reset">⛶</button>
+    </article>
+  </div>
+</section>
+<section class="tape-band" id="machine" aria-label="Bande de calcul Turing">
+  <div class="tape-intro"><span class="eyebrow">MACHINE STATE</span><b>Q₃ / READ-WRITE</b>
+  </div>
+  <div class="tape-sequence" id="tape-sequence">
+    <div class="tape-cells">
+      <button class="tape-cell">0</button>
+      <button class="tape-cell">1</button>
+      <button class="tape-cell">1</button>
+      <button class="tape-cell">0</button>
+      <button class="tape-cell">1</button>
+      <button class="tape-cell">0</button>
+      <button class="tape-cell">0</button>
+      <button class="tape-cell">1</button>
+      <button class="tape-cell">1</button>
+      <button class="tape-cell">0</button>
+      <button class="tape-cell">1</button>
+    </div>
+  </div>
+  <div class="tape-status"><span>δ(q₃, 1) →</span><b>q₄, 0, R</b>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+	<head>
+<style>
+	html {
+		overflow: hidden;
+	}
+
+	* {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+ 	}
+
+ 	iframe {
+ 		max-width: 100%;
+ 	}
+</style>
+<style>
+html, body, iframe, canvas {
+  margin:0;
+  padding:0;
+  height:450px !important;
+}
+body {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: transparent;
+  overflow:hidden;
+}
+canvas { display:block; background: transparent; }
+</style><style>html,body{width:450px!important;height:450px!important;overflow:hidden}</style></head>
+	<body>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sudoku Violet - Loop</title>
+
+
+
+<canvas id="canvas"></canvas>
+
+
+
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+const W = canvas.width = 450;
+const H = canvas.height = 450;
+const gridSize = 9;
+const cellSize = W / gridSize;
+
+// Palette violet
+const colors = [
+  '#330033','#4d004d','#660066','#800080','#993399',
+  '#b366b3','#cc99cc','#e0b3e0','#f0d9f0','#ffebff'
+];
+
+let grid = Array.from({length: gridSize}, () => Array(gridSize).fill(0));
+let solveSteps = [];
+let stepIndex = 0;
+
+// ────────────────────────────────────────────────
+function isValid(grid, row, col, num) {
+  for (let i = 0; i < 9; i++) {
+    if (grid[row][i] === num) return false;
+    if (grid[i][col] === num) return false;
+  }
+  let startRow = row - row % 3;
+  let startCol = col - col % 3;
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 3; c++) {
+      if (grid[startRow + r][startCol + c] === num) return false;
+    }
+  }
+  return true;
+}
+
+// ────────────────────────────────────────────────
+function fillGrid(grid) {
+  for (let r = 0; r < 9; r++) {
+    for (let c = 0; c < 9; c++) {
+      if (grid[r][c] === 0) {
+        let nums = [1,2,3,4,5,6,7,8,9].sort(() => Math.random() - 0.5);
+        for (let n of nums) {
+          if (isValid(grid, r, c, n)) {
+            grid[r][c] = n;
+            if (fillGrid(grid)) return true;
+            grid[r][c] = 0;
+          }
+        }
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
+// ────────────────────────────────────────────────
+function makePuzzle(grid, emptyCells = 40) {
+  let attempts = emptyCells;
+  while (attempts > 0) {
+    let r = Math.floor(Math.random() * 9);
+    let c = Math.floor(Math.random() * 9);
+    if (grid[r][c] !== 0) {
+      grid[r][c] = 0;
+      attempts--;
+    }
+  }
+}
+
+// ────────────────────────────────────────────────
+function drawGrid(grid, highlightCell = null) {
+  ctx.clearRect(0, 0, W, H);
+  ctx.lineWidth = 1;
+
+  // Grille
+  for (let i = 0; i <= gridSize; i++) {
+    ctx.beginPath();
+    ctx.moveTo(0, i * cellSize);
+    ctx.lineTo(W, i * cellSize);
+    ctx.moveTo(i * cellSize, 0);
+    ctx.lineTo(i * cellSize, H);
+    ctx.strokeStyle = (i % 3 === 0) ? '#990099' : '#550055';
+    ctx.stroke();
+  }
+
+  // Chiffres
+  ctx.font = `${cellSize * 0.6}px monospace`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  for (let r = 0; r < 9; r++) {
+    for (let c = 0; c < 9; c++) {
+      let val = grid[r][c];
+      if (val !== 0) {
+        ctx.fillStyle = colors[val - 1];
+        ctx.fillText(val, c * cellSize + cellSize / 2, r * cellSize + cellSize / 2);
+      }
+    }
+  }
+}
+
+// ────────────────────────────────────────────────
+function solveSudoku(grid) {
+  for (let r = 0; r < 9; r++) {
+    for (let c = 0; c < 9; c++) {
+      if (grid[r][c] === 0) {
+        for (let n = 1; n <= 9; n++) {
+          if (isValid(grid, r, c, n)) {
+            grid[r][c] = n;
+            solveSteps.push({row: r, col: c, val: n});
+            if (solveSudoku(grid)) return true;
+            grid[r][c] = 0;
+            solveSteps.push({row: r, col: c, val: 0});
+          }
+        }
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
+// ────────────────────────────────────────────────
+function animateSolve() {
+  if (stepIndex < solveSteps.length) {
+    let s = solveSteps[stepIndex];
+    grid[s.row][s.col] = s.val;
+    drawGrid(grid);
+    stepIndex++;
+    setTimeout(animateSolve, 30); // ← vitesse de l'animation
+  } else {
+    // Animation terminée → pause puis nouveau Sudoku
+    setTimeout(startNewSudoku, 2000); // 2 secondes de pause
+  }
+}
+
+// ────────────────────────────────────────────────
+function startNewSudoku() {
+  // Réinitialisation
+  grid = Array.from({length: gridSize}, () => Array(gridSize).fill(0));
+  solveSteps = [];
+  stepIndex = 0;
+
+  // Création puzzle
+  fillGrid(grid);
+  makePuzzle(grid, 40);
+
+  // Affichage puzzle de départ
+  drawGrid(grid);
+
+  // Préparation + lancement résolution animée
+  solveSudoku(JSON.parse(JSON.stringify(grid))); // copie pour ne pas modifier l'original pendant solve
+  stepIndex = 0;
+  setTimeout(animateSolve, 800); // petite pause avant de commencer l'animation
+}
+
+// Démarrage initial
+startNewSudoku();
+</script>
+
+</body>
+</html>

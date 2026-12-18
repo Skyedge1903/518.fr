@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Arachnide · 518</title
+  ><link rel="icon" href="data:," /><style>
+    body {
+      margin: 0;
+      display: grid;
+      place-items: center;
+      min-height: 100dvh;
+    }
+    canvas {
+      width: 100vmin;
+      height: 100vmin;
+    }
+  </style>
+  <script src="vendor/three.min.js"></script>
+  <body>
+    <script src="kinematics.js"></script>
+    <script>
+      const T = THREE,
+        renderer = new T.WebGLRenderer({ antialias: true, alpha: true }),
+        scene = new T.Scene(),
+        camera = new T.PerspectiveCamera(36, 1, 0.1, 80),
+        root = new T.Group();
+      renderer.setSize(
+        Math.min(980, innerWidth * devicePixelRatio),
+        Math.min(980, innerWidth * devicePixelRatio),
+        false,
+      );
+      document.body.append(renderer.domElement);
+      scene.add(root);
+      camera.position.set(0, 4.6, 8);
+      camera.lookAt(0, 0, 0);
+      scene.add(new T.HemisphereLight(0xffedff, 0x7759dd, 1));
+      for (const [x, y, z, color] of [
+        [4, 7, 3, 0xffdbff],
+        [-4, 3, -4, 0x9670ff],
+      ]) {
+        const light = new T.DirectionalLight(color, 1.3);
+        light.position.set(x, y, z);
+        scene.add(light);
+      }
+      const material = (color) =>
+        new T.MeshStandardMaterial({ color, roughness: 0.36, metalness: 0.25 });
+      function mesh(g, m, parent = root) {
+        let obj = new T.Mesh(g, m);
+        parent.add(obj);
+        return obj;
+      }
+      const sphere = new T.SphereGeometry(1, 32, 18),
+        joint = material(0x893bed),
+        shell = material(0x351568),
+        eye = new T.MeshBasicMaterial({ color: 0xe9b2ff });
+      function oval(x, y, z, a, b, c, m) {
+        let o = mesh(sphere, m);
+        o.position.set(x, y, z);
+        o.scale.set(a, b, c);
+        return o;
+      }
+      oval(0, 0.12, -0.63, 0.65, 0.59, 0.9, shell);
+      oval(0, 0.04, 0.48, 0.48, 0.38, 0.55, joint);
+      for (let s of [-1, 1]) {
+        for (let i = 0; i < 3; i++)
+          oval(
+            s * (0.11 + i * 0.116),
+            0.16,
+            1 - i * 0.065,
+            0.075 - i * 0.012,
+            0.086 - i * 0.012,
+            0.07,
+            eye,
+          );
+        for (let i = 0; i < 5; i++)
+          oval(
+            s * (0.24 + i * 0.038),
+            0.64 - 0.03 * i,
+            -0.41 - 0.155 * i,
+            0.055,
+            0.05,
+            0.13,
+            joint,
+          ).rotation.y = -s * 0.55;
+        oval(0.2 * s, -0.11, 1.02, 0.08, 0.105, 0.23, shell);
+      }
+      const legs = [];
+      for (let s of [-1, 1])
+        for (let i = 0; i < 4; i++) {
+          let nodes = [0, 1, 2, 3].map(() =>
+            oval(0, 0, 0, 0.088, 0.088, 0.088, joint),
+          );
+          let rods = [0, 1, 2].map((j) =>
+            mesh(
+              new T.CylinderGeometry(j === 2 ? 0.016 : 0.068, 0.096, 1, 10),
+              j === 1 ? joint : shell,
+            ),
+          );
+          legs.push({ i, s, nodes, rods });
+        }
+      const up = new T.Vector3(0, 1, 0);
+      function animate(t) {
+        root.rotation.y = 0.48 + 0.65 * Math.sin(t * 0.6);
+        for (let { s, i, nodes, rods } of legs) {
+          const { points } = Arachnide.gait(t, s, i);
+          nodes.forEach((node, j) => node.position.set(...points[j]));
+          rods.forEach((r, j) => {
+            const a = nodes[j].position,
+              b = nodes[j + 1].position;
+            r.position.lerpVectors(a, b, 0.5);
+            r.scale.y = a.distanceTo(b);
+            r.quaternion.setFromUnitVectors(up, b.clone().sub(a).normalize());
+          });
+        }
+      }
+      let start = performance.now();
+      function frame(now) {
+        animate((now - start) / 1000);
+        renderer.render(scene, camera);
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    </script>
+  </body>
+</html>

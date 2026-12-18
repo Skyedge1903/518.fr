@@ -1,0 +1,122 @@
+{
+  "home": [
+    {
+      "id": "7df5b9cfa9b8",
+      "title": "Globe ASCII Violet - Continents"
+    },
+    {
+      "id": "a9a8188c718e",
+      "title": "Labyrinthe A* animé"
+    },
+    {
+      "id": "350477a602b9",
+      "title": "Spirale"
+    },
+    {
+      "id": "e40a1f6d0757",
+      "title": "Navier-Stokes Velocity Visualization"
+    },
+    {
+      "id": "8091d6bba478",
+      "title": "Jeu de la Vie Violet Auto-Reset"
+    }
+  ],
+  "services": [
+    {
+      "id": "7df5b9cfa9b8",
+      "title": "Globe ASCII Violet - Continents"
+    }
+  ],
+  "algorithmie": [
+    {
+      "id": "6bb7be1ea94b",
+      "title": "EdgePuzzle · 256 pièces"
+    },
+    {
+      "id": "b265ab425201",
+      "title": "RoboticHand"
+    },
+    {
+      "id": "8245d1328ad6",
+      "title": "Spectral Color"
+    },
+    {
+      "id": "1c1193330362",
+      "title": "France métropolitaine"
+    },
+    {
+      "id": "99e176fbf445",
+      "title": "Réseau de neurones"
+    },
+    {
+      "id": "a21a290b5190",
+      "title": "Quantum Coloring · 36 sommets"
+    },
+    {
+      "id": "34194e938566",
+      "title": "Sudoku Violet - Loop"
+    },
+    {
+      "id": "scan",
+      "title": "EmbeddedCode"
+    },
+    {
+      "id": "polynomial",
+      "title": "Polynomial Solver"
+    },
+    {
+      "id": "cube",
+      "title": "Rubik’s Cube"
+    },
+    {
+      "id": "arachnide",
+      "title": "Arachnide"
+    }
+  ],
+  "articles": [
+    {
+      "id": "adeca1c5ed4f",
+      "title": "Spirale ASCII"
+    }
+  ],
+  "simulations": [
+    {
+      "id": "lenia",
+      "title": "Mini-Lenia"
+    },
+    {
+      "id": "e40a1f6d0757",
+      "title": "Navier-Stokes Velocity Visualization"
+    },
+    {
+      "id": "03f5f26f48d4",
+      "title": "ChromeDino"
+    },
+    {
+      "id": "janus",
+      "title": "Janus"
+    }
+  ],
+  "economie": [
+    {
+      "id": "69bee06eb2b3",
+      "title": "Correlated Economic Graph"
+    },
+    {
+      "id": "f053b3e1808b",
+      "title": "Ethereum Violet Loader"
+    },
+    {
+      "id": "draw",
+      "title": "SolidityLoterie"
+    },
+    {
+      "id": "ballot",
+      "title": "RandomCondorcet"
+    },
+    {
+      "id": "spread",
+      "title": "Arbitrage"
+    }
+  ]
+}
