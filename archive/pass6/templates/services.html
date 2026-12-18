@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-hero">
+  <div class="page-hero-meta"><span>01 / 05</span><span>INFRASTRUCTURE / SELF-HOSTED</span><span>518::FRONTIER</span>
+  </div>
+  <div class="page-hero-grid">
+    <div><span class="eyebrow page-eyebrow">INFRASTRUCTURE / SELF-HOSTED <b>●</b></span>
+      <h1>Services<br><em>that scale.</em></h1>
+      <p class="page-lead">Une constellation de services auto-hébergés pour créer, partager, calculer et expérimenter.</p>
+    </div>
+    {% include 'player.html' %}
+  </div>
+</section>
+<section class="content-section service-section">
+  <div class="section-heading">
+    <div><span class="eyebrow">INFRASTRUCTURE INDEX</span>
+      <h2>Connected <em>systems.</em></h2>
+    </div>
+    <p>Douze points d’entrée vers une infrastructure personnelle et des outils spécialisés.</p>
+  </div>
+  <section class="service-group" id="sites"><h2>Sites & projets web</h2>
+    <div class="service-list">
+      <a class="service-row" href="https://geomservices.com/" target="_blank" rel="noopener" data-reveal><span class="service-id">01</span>
+    <div class="service-name">
+      <h3>GeomServices</h3>
+      <p>Services et données géographiques</p>
+    </div><span class="service-protocol">GEO / DATA</span><span class="service-arrow">↗</span></a>
+      <a class="service-row" href="https://3d.recipes/" target="_blank" rel="noopener" data-reveal><span class="service-id">02</span>
+    <div class="service-name">
+      <h3>3D Recipes</h3>
+      <p>Impression 3D et capture volumétrique</p>
+    </div><span class="service-protocol">3D / FAB</span><span class="service-arrow">↗</span></a>
+      <a class="service-row" href="https://battlemap.fr/" target="_blank" rel="noopener" data-reveal><span class="service-id">03</span>
+    <div class="service-name">
+      <h3>BattleMaps</h3>
+      <p>Cartes de combat pour D&amp;D et Foundry</p>
+    </div><span class="service-protocol">MAP / GAME</span><span class="service-arrow">↗</span></a>
+    </div>
+  </section>
+  <section class="service-group" id="public"><h2>Services utiles</h2>
+    <div class="service-list">
+      <a class="service-row" href="https://music.518.fr/" target="_blank" rel="noopener" data-reveal><span class="service-id">04</span>
+    <div class="service-name">
+      <h3>Swing Music</h3>
+      <p>Plateforme de streaming musical</p>
+    </div><span class="service-protocol">AUDIO / STREAM</span><span class="service-arrow">↗</span></a>
+      <a class="service-row" href="https://img.518.fr/" target="_blank" rel="noopener" data-reveal><span class="service-id">05</span>
+    <div class="service-name">
+      <h3>PhotoPrism</h3>
+      <p>Serveur et bibliothèque d’images</p>
+    </div><span class="service-protocol">IMAGE / INDEX</span><span class="service-arrow">↗</span></a>
+      <a class="service-row" href="https://drive.518.fr/" target="_blank" rel="noopener" data-reveal><span class="service-id">06</span>
+    <div class="service-name">
+      <h3>Pydio</h3>
+      <p>Serveur de fichiers et espace de partage</p>
+    </div><span class="service-protocol">DATA / STORAGE</span><span class="service-arrow">↗</span></a>
+      <a class="service-row" href="https://ai.518.fr/" target="_blank" rel="noopener" data-reveal><span class="service-id">07</span>
+    <div class="service-name">
+      <h3>Open WebUI</h3>
+      <p>Interface web pour les interactions IA</p>
+    </div><span class="service-protocol">LLM / INTERFACE</span><span class="service-arrow">↗</span></a>
+      <a class="service-row" href="https://doc.518.fr/" target="_blank" rel="noopener" data-reveal><span class="service-id">08</span>
+    <div class="service-name">
+      <h3>HedgeDoc</h3>
+      <p>Éditeur collaboratif de Markdown</p>
+    </div><span class="service-protocol">TEXT / COLLAB</span><span class="service-arrow">↗</span></a>
+    </div>
+  </section>
+  <section class="service-group" id="admin"><h2>Administration</h2>
+    <div class="service-list">
+      <a class="service-row" href="https://docker.518.fr/" target="_blank" rel="noopener" data-reveal><span class="service-id">09</span>
+    <div class="service-name">
+      <h3>Portainer</h3>
+      <p>Développement et gestion du serveur</p>
+    </div><span class="service-protocol">CONTAINERS / OPS</span><span class="service-arrow">↗</span></a>
+      <a class="service-row" href="https://proxy.518.fr/" target="_blank" rel="noopener" data-reveal><span class="service-id">10</span>
+    <div class="service-name">
+      <h3>Nginx Proxy</h3>
+      <p>Proxy et routage des services</p>
+    </div><span class="service-protocol">NETWORK / GATEWAY</span><span class="service-arrow">↗</span></a>
+      <a class="service-row" href="https://py.518.fr/" target="_blank" rel="noopener" data-reveal><span class="service-id">11</span>
+    <div class="service-name">
+      <h3>IDE Python</h3>
+      <p>Environnement de développement Python</p>
+    </div><span class="service-protocol">PYTHON / IDE</span><span class="service-arrow">↗</span></a>
+      <a class="service-row" href="https://jpy.518.fr/" target="_blank" rel="noopener" data-reveal><span class="service-id">12</span>
+    <div class="service-name">
+      <h3>Jupyter</h3>
+      <p>Environnements notebooks Python</p>
+    </div><span class="service-protocol">PYTHON / NOTEBOOK</span><span class="service-arrow">↗</span></a>
+    </div>
+  </section>
+  <div class="service-note"><span class="eyebrow">OPERATIONS / 24·7</span>
+    <p>Services personnels et externes, regroupés autour d’un même principe : garder les outils proches du code, des données et de leurs utilisateurs.</p>
+  </div>
+</section>
+{% endblock %}

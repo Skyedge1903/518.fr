@@ -1,0 +1,383 @@
+{
+  "algorithmie": [
+    {
+      "name": "Edge Puzzle",
+      "slug": "edgepuzzle",
+      "topic": "PUZZLES / OPTIMIZATION",
+      "text": "Solveur heuristique pour Eternity II, combinant recuit simulé, optimisation locale et recherche parallèle. Version serveur : suivi en direct des meilleures solutions trouvées.",
+      "links": [
+        {
+          "url": "https://eternity.518.fr/",
+          "label": "LIVE ↗"
+        },
+        {
+          "url": "https://github.com/Skyedge1903/EdgePuzzle",
+          "label": "SOURCE ↗"
+        }
+      ],
+      "live": true,
+      "scene": "6bb7be1ea94b"
+    },
+    {
+      "name": "RoboticHand",
+      "slug": "robotichand",
+      "topic": "ROBOTICS",
+      "text": "Main robotique proche de l’anatomie humaine, avec os imprimés en fibre de carbone et tendons techniques.",
+      "links": [
+        {
+          "url": "https://github.com/Skyedge1903/RoboticHand",
+          "label": "SOURCE ↗"
+        }
+      ],
+      "live": false,
+      "scene": "b265ab425201"
+    },
+    {
+      "name": "Spectral Color",
+      "slug": "spectral-color",
+      "topic": "GRAPH THEORY",
+      "text": "Heuristique pour la n-coloration de graphe — projet en cours.",
+      "links": [
+        {
+          "url": "https://github.com/Skyedge1903/SpectralColor",
+          "label": "SOURCE ↗"
+        }
+      ],
+      "live": false,
+      "scene": "8245d1328ad6"
+    },
+    {
+      "name": "GeomServices",
+      "slug": "geomservices",
+      "topic": "GEO / OSINT",
+      "text": "Croisement de travaux sur les données et bases géographiques.",
+      "links": [
+        {
+          "url": "https://geomservices.com/",
+          "label": "SITE ↗"
+        }
+      ],
+      "live": false,
+      "scene": "1c1193330362"
+    },
+    {
+      "name": "MachineLearning",
+      "slug": "machinelearning",
+      "topic": "MACHINE LEARNING",
+      "text": "Notebooks et travaux de data science réalisés pendant les études.",
+      "links": [
+        {
+          "url": "https://github.com/Skyedge1903/MachineLearning",
+          "label": "SOURCE ↗"
+        },
+        {
+          "url": "/pages/articles.html",
+          "label": "ARTICLES ↗"
+        }
+      ],
+      "live": false,
+      "scene": "99e176fbf445"
+    },
+    {
+      "name": "Vision par ordinateur",
+      "slug": "vision-par-ordinateur",
+      "topic": "COMPUTER VISION",
+      "text": "Projets de vision par ordinateur, notamment dans le domaine médical.",
+      "links": [
+        {
+          "url": "https://algoscope.fr/",
+          "label": "SITE ↗"
+        }
+      ],
+      "live": false,
+      "scene": "99e176fbf445"
+    },
+    {
+      "name": "Quantum Coloring",
+      "slug": "quantum-coloring",
+      "topic": "GRAPH THEORY",
+      "text": "Implémentation de la coloration de graphes grâce à l’informatique quantique.",
+      "links": [
+        {
+          "url": "https://github.com/Skyedge1903/QuantumColoring",
+          "label": "SOURCE ↗"
+        },
+        {
+          "url": "https://doc.518.fr/s/Tqz97gTBo",
+          "label": "DOC ↗"
+        }
+      ],
+      "live": false,
+      "scene": "a21a290b5190"
+    },
+    {
+      "name": "Sudoku",
+      "slug": "sudoku",
+      "topic": "PUZZLES",
+      "text": "Code complet de Sudoku dans le terminal, en langage C.",
+      "links": [
+        {
+          "url": "https://github.com/Skyedge1903/Sudoku",
+          "label": "SOURCE ↗"
+        }
+      ],
+      "live": false,
+      "scene": "34194e938566"
+    },
+    {
+      "name": "GeomDpe",
+      "slug": "geomdpe",
+      "topic": "GEO / OSINT",
+      "text": "Régénération d’un DPE à partir d’une adresse grâce aux données ouvertes.",
+      "links": [
+        {
+          "url": "https://github.com/Skyedge1903/GeomDpe",
+          "label": "SOURCE ↗"
+        }
+      ],
+      "live": false,
+      "scene": "1c1193330362"
+    },
+    {
+      "name": "EmbeddedCode",
+      "slug": "embeddedcode",
+      "topic": "EMBEDDED",
+      "text": "Robot autonome équipé d’un lidar, capable d’explorer son environnement et de revenir à son point de départ.",
+      "links": [
+        {
+          "url": "https://github.com/Skyedge1903/EmbeddedCode",
+          "label": "SOURCE ↗"
+        },
+        {
+          "url": "https://doc.518.fr/s/Tqz97gTBo",
+          "label": "DOC ↗"
+        }
+      ],
+      "live": false,
+      "scene": null
+    },
+    {
+      "name": "Polynomial Solver",
+      "slug": "polynomial-solver",
+      "topic": "PUZZLES",
+      "text": "Laboratoire d’inférence V6 pour quatre jeux : Démineur, Wumpus, Sudoku et Reines.",
+      "links": [
+        {
+          "url": "https://github.com/Skyedge1903/PolynomialSolver",
+          "label": "DÉPÔT PRIVÉ ↗"
+        }
+      ],
+      "live": false,
+      "scene": "polynomial"
+    },
+    {
+      "name": "Rubik’s Cube",
+      "slug": "rubiks-cube",
+      "topic": "PUZZLES",
+      "text": "Générateur et solveur de Rubik’s Cube géant paramétrique — projet en cours.",
+      "links": [],
+      "live": false,
+      "scene": null
+    },
+    {
+      "name": "SuperTally",
+      "slug": "supertally",
+      "topic": "IOT",
+      "text": "Codes C++ Arduino pour un système émetteur-récepteur contrôlé par une API locale, avec liaison BLE.",
+      "links": [
+        {
+          "url": "https://github.com/Skyedge1903/SuperTally",
+          "label": "SOURCE ↗"
+        }
+      ],
+      "live": false,
+      "scene": null
+    },
+    {
+      "name": "DataProvider",
+      "slug": "dataprovider",
+      "topic": "GEO / OSINT",
+      "text": "Agrégateur de données géographiques et de sources OSINT à grande échelle.",
+      "links": [
+        {
+          "url": "https://github.com/Skyedge1903/DataProvider",
+          "label": "SOURCE ↗"
+        }
+      ],
+      "live": false,
+      "scene": null
+    },
+    {
+      "name": "Arachnide",
+      "slug": "arachnide",
+      "topic": "ROBOTICS",
+      "text": "Projet de réplicateur inspiré de Stargate, réalisé à 15 ans.",
+      "links": [],
+      "live": false,
+      "scene": null
+    }
+  ],
+  "simulations": [
+    {
+      "name": "Lenia",
+      "slug": "lenia",
+      "topic": "ARTIFICIAL LIFE",
+      "text": "Simulation en temps réel de vie artificielle : des formes complexes émergent de règles continues simples.",
+      "links": [
+        {
+          "url": "https://lenia.518.fr/",
+          "label": "LIVE ↗"
+        },
+        {
+          "url": "https://github.com/Skyedge1903/Lenia",
+          "label": "SOURCE ↗"
+        }
+      ],
+      "live": true,
+      "scene": "lenia"
+    },
+    {
+      "name": "Navier–Stokes",
+      "slug": "navierstokes",
+      "topic": "FLUID DYNAMICS",
+      "text": "Visualisation des vitesses et mélanges de couleurs dans l’équation de Navier–Stokes.",
+      "links": [
+        {
+          "url": "https://codepen.io/DULA2025/pen/MYywMeG",
+          "label": "SOURCE ↗"
+        }
+      ],
+      "live": false,
+      "scene": "e40a1f6d0757"
+    },
+    {
+      "name": "ChromeDino",
+      "slug": "chromedino",
+      "topic": "GAME AI",
+      "text": "Jeu inspiré de Dino Run, avec plusieurs petites IA qui évoluent en compétition.",
+      "links": [
+        {
+          "url": "https://github.com/Skyedge1903/ChromeDino",
+          "label": "SOURCE ↗"
+        }
+      ],
+      "live": false,
+      "scene": "03f5f26f48d4"
+    },
+    {
+      "name": "QuantumRandom",
+      "slug": "quantumrandom",
+      "topic": "RANDOMNESS",
+      "text": "Exploitation du bruit de Poisson dans des vidéos nocturnes pour générer du hasard quantique via API.",
+      "links": [
+        {
+          "url": "https://github.com/Skyedge1903/QuantumRandom",
+          "label": "SOURCE ↗"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=L3iKvwoXZ38",
+          "label": "FLUX UTC−11 ↗"
+        }
+      ],
+      "live": false,
+      "scene": "350477a602b9"
+    },
+    {
+      "name": "Janus",
+      "slug": "janus",
+      "topic": "COSMOLOGY",
+      "text": "Approximation N-body d’un univers à masses positives et négatives, selon le modèle Janus — WIP.",
+      "links": [
+        {
+          "url": "https://github.com/Skyedge1903/Janus",
+          "label": "SOURCE ↗"
+        },
+        {
+          "url": "https://www.januscosmologicalmodel.fr/post/janus",
+          "label": "MODÈLE ↗"
+        }
+      ],
+      "live": false,
+      "scene": null
+    }
+  ],
+  "economie": [
+    {
+      "name": "Dashboard",
+      "slug": "dashboard",
+      "topic": "PORTFOLIO / DATA",
+      "text": "Tableau de bord financier interactif en Python, inspiré du Permanent Portfolio de Harry Browne et des analyses de Charles Gave.",
+      "links": [
+        {
+          "url": "https://finance.518.fr/",
+          "label": "LIVE ↗"
+        },
+        {
+          "url": "https://github.com/Skyedge1903/Dashboard",
+          "label": "SOURCE ↗"
+        }
+      ],
+      "live": true,
+      "scene": "69bee06eb2b3"
+    },
+    {
+      "name": "NodeViewer",
+      "slug": "nodeviewer",
+      "topic": "ETHEREUM / HARDWARE",
+      "text": "Version matérielle Arduino de beaconcha.in, pour afficher les performances d’un validateur sur un écran de bureau.",
+      "links": [
+        {
+          "url": "https://node.518.fr/",
+          "label": "EXPLORER ↗"
+        },
+        {
+          "url": "https://github.com/Skyedge1903/NodeViewer",
+          "label": "SOURCE ↗"
+        }
+      ],
+      "live": true,
+      "scene": "f053b3e1808b"
+    },
+    {
+      "name": "SolidityLoterie",
+      "slug": "solidityloterie",
+      "topic": "SMART CONTRACTS",
+      "text": "Loterie décentralisée simple, alimentée par Solidity et la machine virtuelle Ethereum.",
+      "links": [
+        {
+          "url": "https://github.com/Skyedge1903/SolidityLoterie",
+          "label": "SOURCE ↗"
+        },
+        {
+          "url": "https://doc.518.fr/s/ViO2Hz-mR",
+          "label": "DOC ↗"
+        }
+      ],
+      "live": false,
+      "scene": "98193ab055f5"
+    },
+    {
+      "name": "RandomCondorcet",
+      "slug": "randomcondorcet",
+      "topic": "GOVERNANCE",
+      "text": "Implémentation du scrutin de Condorcet randomisé sur EVM, avec scrutin anonyme cryptographique — WIP.",
+      "links": [],
+      "live": false,
+      "scene": null
+    },
+    {
+      "name": "Arbitrage",
+      "slug": "arbitrage",
+      "topic": "ARBITRAGE",
+      "text": "Recherche d’opportunités d’arbitrage en cycles multi-chaînes et multi-paires. Simulation multi-marchés sur Polymarket.",
+      "links": [
+        {
+          "url": "https://github.com/Skyedge1903/Arbitrage",
+          "label": "DÉPÔT PRIVÉ ↗"
+        }
+      ],
+      "live": false,
+      "scene": "arbitrage"
+    }
+  ]
+}
