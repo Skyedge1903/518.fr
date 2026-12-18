@@ -5,6 +5,9 @@
   {% if page == 'home' %}
   <p class="gallery-info">Globe ASCII · Labyrinthe A* · Navier–Stokes · Spirale · Jeu de la vie</p>
   {% endif %}
+  {% if page in ('home', 'simulations') %}
+    {% with in_player=true %}{% include 'fluid.html' %}{% endwith %}
+  {% endif %}
   <div class="screen">
   </div>
   <div class="controls">

@@ -63,6 +63,12 @@ class LabTests(unittest.TestCase):
     def test_five_doors(self):
         html = self.client.get("/").text
         self.assertEqual(html.count('class="system-tile"'), 5)
+        self.assertEqual(html.count('class="fluid-model" hidden'), 1)
+        simulations = self.client.get("/pages/simulations.html").text
+        fluid = simulations.split('id="navierstokes"', 1)[1].split("</article>", 1)[0]
+        self.assertIn("∂ₜu + (u · ∇)u = −∇p + ν Δu", fluid)
+        self.assertIn("∇ · u = 0", fluid)
+        self.assertEqual(simulations.count('class="fluid-model"'), 2)
         self.assertEqual(re.findall('data-scene="(.*?)"', html),
                          [scene["id"] for scene in self.catalog["home"]])
         retired = {"671fe4d1c4bf", "36887efb0c61", "c0e62785ff11"}

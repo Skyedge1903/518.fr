@@ -1,0 +1,9 @@
+<details class="fluid-model"{% if in_player %} hidden{% endif %}>
+  <summary>Équations · Fluide incompressible 2D</summary>
+  <div class="fluid-laws">
+    <strong>∂ₜu + (u · ∇)u = −∇p + ν Δu</strong>
+    <strong>∇ · u = 0</strong>
+  </div>
+  <p>La vitesse u transporte le fluide. La pression p, divisée par la masse volumique constante, corrige la vitesse pour limiter la divergence. La viscosité ν lisse les écarts de vitesse entre voisins.</p>
+  <p>Le flux entre par la gauche. Déplace le disque pour modifier le sillage. Le calcul approche ces équations sur une grille de 800 × 450 cellules, avec ν = 0,00005 et 20 itérations de Jacobi pour la pression.</p>
+</details>

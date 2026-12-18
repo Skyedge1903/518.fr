@@ -75,6 +75,11 @@ function show(root, id) {
     "0" + (index + 1) + " / " + scenes[index].text;
   if (root === dialog) {
     select.value = id;
+    const model = dialog.querySelector(".fluid-model");
+    if (model) {
+      model.hidden = id !== "e40a1f6d0757";
+      model.open = false;
+    }
     mount(root.querySelector(".screen"), id);
   } else {
     screen.dataset.scene = id;
