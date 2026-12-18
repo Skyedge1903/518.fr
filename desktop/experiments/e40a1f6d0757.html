@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 	<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 	html {
 		overflow: hidden;
@@ -16,7 +17,7 @@
  	}
 </style>
 <style>
-body,canvas{margin:0;overflow:hidden;height:450px}canvas{display:block}
+body{margin:0;display:grid;place-items:center;min-height:100dvh}canvas,img{display:block;width:min(100vw,177.77778vh);height:auto;touch-action:none}
 </style></head>
 	<body>
 
@@ -112,15 +113,15 @@ const adv=program(vs,advFS),fvel=program(vs,forceVelFS),divP=program(vs,divFS),j
 
 canvas.style.touchAction = "none";
 canvas.onpointerdown = e => {
-    if (Math.hypot(e.offsetX - cyl[0], H - e.offsetY - cyl[1]) > cylR) return;
+    if (Math.hypot((e.offsetX*W/canvas.clientWidth) - cyl[0], H - (e.offsetY*H/canvas.clientHeight) - cyl[1]) > cylR) return;
     canvas.setPointerCapture(e.pointerId);
-    drag = [e.offsetX - cyl[0], H - e.offsetY - cyl[1]];
+    drag = [(e.offsetX*W/canvas.clientWidth) - cyl[0], H - (e.offsetY*H/canvas.clientHeight) - cyl[1]];
 };
 canvas.onlostpointercapture = () => drag = false;
 canvas.onpointermove = e => {
     if (!drag || !canvas.hasPointerCapture(e.pointerId)) return;
-    cyl[0] = Math.max(cylR, Math.min(W - cylR, e.offsetX - drag[0]));
-    cyl[1] = Math.max(cylR, Math.min(H - cylR, H - e.offsetY - drag[1]));
+    cyl[0] = Math.max(cylR, Math.min(W - cylR, (e.offsetX*W/canvas.clientWidth) - drag[0]));
+    cyl[1] = Math.max(cylR, Math.min(H - cylR, H - (e.offsetY*H/canvas.clientHeight) - drag[1]));
 };
 
 function setObstacle(pass) {

@@ -3,10 +3,26 @@ import json
 import re
 import unittest
 
-from main import NAV, PUBLIC, SCENES, app
+from main import NAV, PUBLIC, SCENES, PROJECTS, app
 
 
 class LabTests(unittest.TestCase):
+    def test_project_catalogue(self):
+        projects = json.loads(PROJECTS.read_text(encoding="utf-8"))
+        for section, entries in projects.items():
+            html = self.client.get(f"/pages/{section}.html").text
+            for entry in entries:
+                with self.subTest(slug=entry["slug"]):
+                    self.assertTrue(entry["scene"])
+                    self.assertTrue(any(link["url"].startswith("https://github.com/")
+                                        for link in entry["links"]))
+                    for link in entry["links"]:
+                        if link.get("private"):
+                            self.assertNotIn(f'href="{link["url"]}"', html)
+                        if link["url"].startswith("/experiments/"):
+                            with self.client.get(link["url"]) as response:
+                                self.assertEqual(response.status_code, 200)
+
     def setUp(self):
         self.client = app.test_client()
         self.catalog = json.loads(SCENES.read_text(encoding="utf-8"))
@@ -89,7 +105,7 @@ class LabTests(unittest.TestCase):
         self.assertEqual(html.count("<blockquote>"), 3)
         html = self.client.get("/pages/services.html").text
         groups = re.findall(r'<section class="service-group".*?</section>', html, re.S)
-        self.assertEqual([g.count('class="service-row"') for g in groups], [3, 5, 4])
+        self.assertEqual([g.count('class="service-row"') for g in groups], [2, 5, 4])
         self.assertEqual(self.client.get("/archive/pass2/main.py").status_code, 404)
         self.assertEqual(self.client.get("/experiments/36887efb0c61.html").status_code, 404)
 

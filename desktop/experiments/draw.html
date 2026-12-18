@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Solidity · tirage · 518</title
+  ><link rel="icon" href="data:," /><style>
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100dvh;
+      margin: 0;
+    }
+    canvas {
+      width: 100vmin;
+      height: 100vmin;
+    }
+  </style>
+  <body>
+    <canvas width="900" height="900" aria-label="Solidity · tirage"></canvas>
+    <script>
+      const c = document.querySelector("canvas"),
+        g = c.getContext("2d"),
+        tau = 2 * Math.PI,
+        violet = "#a474ff",
+        rose = "#ff95d2",
+        ice = "#eae0ff",
+        mint = "#b6f69a";
+      g.scale(2, 2);
+      g.translate(225, 225);
+      g.lineCap = "round";
+      function line(x, y, a, b, color, width = 1) {
+        g.strokeStyle = color;
+        g.lineWidth = width;
+        g.beginPath();
+        g.moveTo(x, y);
+        g.lineTo(a, b);
+        g.stroke();
+      }
+      function dot(x, y, r, color, stroke = 0) {
+        g.beginPath();
+        g.arc(x, y, r, 0, tau);
+        if (stroke) {
+          g.lineWidth = stroke;
+          g.strokeStyle = color;
+          g.stroke();
+        } else {
+          g.fillStyle = color;
+          g.fill();
+        }
+      }
+      function label(x, y, text, color = ice, size = 13) {
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+        g.font = "bold " + size + "px monospace";
+        g.fillStyle = color;
+        g.fillText(text, x, y);
+      }
+      function paint(t) {
+        const phase = t % 6,
+          index = (Math.floor(t / 6) * 7) % 16,
+          stop = Math.min(1, phase / 4);
+        dot(0, 0, 179, "#68449b", 1.5);
+        dot(0, 0, 125, "#855aca", 1);
+        for (let j = 0; j < 80; j++) {
+          let a = (tau * j) / 80;
+          line(
+            186 * Math.cos(a),
+            186 * Math.sin(a),
+            193 * Math.cos(a),
+            193 * Math.sin(a),
+            j % 5 ? violet : ice,
+            j % 5 ? 1 : 3,
+          );
+        }
+        for (let i = 0; i < 16; i++) {
+          const a = tau * ((i - index) / 16 - 3 * (1 - stop) ** 3) - tau / 4,
+            x = 151 * Math.cos(a),
+            y = 151 * Math.sin(a),
+            win = stop === 1 && i === index;
+          dot(x, y, 22, win ? mint : "#281450");
+          dot(x, y, 22, win ? mint : violet, 1.6);
+          label(
+            x,
+            y,
+            String(i + 1).padStart(2, "0"),
+            win ? "#201036" : ice,
+            16,
+          );
+        }
+        label(0, -195, "▼", mint, 26);
+        label(0, -52, "SOLIDITY", violet);
+        label(
+          0,
+          0,
+          stop === 1
+            ? "#" + String(index + 1).padStart(2, "0")
+            : "0x" +
+                Math.floor(255 * stop)
+                  .toString(16)
+                  .padStart(2, "0"),
+          stop === 1 ? mint : ice,
+          46,
+        );
+        label(0, 51, stop === 1 ? "TIRAGE" : "BLOCK", ice);
+      }
+      function frame(now) {
+        g.clearRect(-225, -225, 450, 450);
+        g.save();
+        paint(now / 1000);
+        g.restore();
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    </script>
+  </body>
+</html>

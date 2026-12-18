@@ -39,7 +39,11 @@
       "text": "Heuristique pour la n-coloration de graphe — projet en cours.",
       "links": [
         {
-          "url": "https://github.com/Skyedge1903/SpectralColor",
+          "url": "/experiments/8245d1328ad6.html",
+          "label": "DÉMO ↗"
+        },
+        {
+          "url": "https://github.com/Skyedge1903/PolynomialSolver/tree/master/spectral-color",
           "label": "SOURCE ↗"
         }
       ],
@@ -47,14 +51,15 @@
       "scene": "8245d1328ad6"
     },
     {
-      "name": "GeomServices",
+      "name": "GeomService",
       "slug": "geomservices",
       "topic": "GEO / OSINT",
-      "text": "Croisement de travaux sur les données et bases géographiques.",
+      "text": "Croisement de travaux sur les données et bases géographiques. Carte communale et recherche de DPE à partir d’une adresse grâce aux données ouvertes.",
       "links": [
         {
-          "url": "https://geomservices.com/",
-          "label": "SITE ↗"
+          "url": "https://github.com/Skyedge1903/GeomService",
+          "label": "SOURCE PRIVÉE",
+          "private": true
         }
       ],
       "live": false,
@@ -73,20 +78,6 @@
         {
           "url": "/pages/articles.html",
           "label": "ARTICLES ↗"
-        }
-      ],
-      "live": false,
-      "scene": "99e176fbf445"
-    },
-    {
-      "name": "Vision par ordinateur",
-      "slug": "vision-par-ordinateur",
-      "topic": "COMPUTER VISION",
-      "text": "Projets de vision par ordinateur, notamment dans le domaine médical.",
-      "links": [
-        {
-          "url": "https://algoscope.fr/",
-          "label": "SITE ↗"
         }
       ],
       "live": false,
@@ -125,20 +116,6 @@
       "scene": "34194e938566"
     },
     {
-      "name": "GeomDpe",
-      "slug": "geomdpe",
-      "topic": "GEO / OSINT",
-      "text": "Régénération d’un DPE à partir d’une adresse grâce aux données ouvertes.",
-      "links": [
-        {
-          "url": "https://github.com/Skyedge1903/GeomDpe",
-          "label": "SOURCE ↗"
-        }
-      ],
-      "live": false,
-      "scene": "1c1193330362"
-    },
-    {
       "name": "EmbeddedCode",
       "slug": "embeddedcode",
       "topic": "EMBEDDED",
@@ -147,14 +124,10 @@
         {
           "url": "https://github.com/Skyedge1903/EmbeddedCode",
           "label": "SOURCE ↗"
-        },
-        {
-          "url": "https://doc.518.fr/s/Tqz97gTBo",
-          "label": "DOC ↗"
         }
       ],
       "live": false,
-      "scene": null
+      "scene": "scan"
     },
     {
       "name": "Polynomial Solver",
@@ -163,8 +136,16 @@
       "text": "Laboratoire d’inférence V6 pour quatre jeux : Démineur, Wumpus, Sudoku et Reines.",
       "links": [
         {
+          "url": "/experiments/inference-v6.html",
+          "label": "DÉMO ↗"
+        },
+        {
           "url": "https://github.com/Skyedge1903/PolynomialSolver",
-          "label": "DÉPÔT PRIVÉ ↗"
+          "label": "SOURCE ↗"
+        },
+        {
+          "url": "https://doc.518.fr/s/Sm4ERpmGI",
+          "label": "ARTICLE ↗"
         }
       ],
       "live": false,
@@ -174,47 +155,37 @@
       "name": "Rubik’s Cube",
       "slug": "rubiks-cube",
       "topic": "PUZZLES",
-      "text": "Générateur et solveur de Rubik’s Cube géant paramétrique — projet en cours.",
-      "links": [],
-      "live": false,
-      "scene": null
-    },
-    {
-      "name": "SuperTally",
-      "slug": "supertally",
-      "topic": "IOT",
-      "text": "Codes C++ Arduino pour un système émetteur-récepteur contrôlé par une API locale, avec liaison BLE.",
+      "text": "Recherche bidirectionnelle sur les faces du cube. Le solveur retrouve une solution minimale jusqu’à six quarts de tour, sans connaître le mélange.",
       "links": [
         {
-          "url": "https://github.com/Skyedge1903/SuperTally",
+          "url": "/experiments/cube.html",
+          "label": "DÉMO ↗"
+        },
+        {
+          "url": "https://github.com/Skyedge1903/RubiksCube",
           "label": "SOURCE ↗"
         }
       ],
       "live": false,
-      "scene": null
-    },
-    {
-      "name": "DataProvider",
-      "slug": "dataprovider",
-      "topic": "GEO / OSINT",
-      "text": "Agrégateur de données géographiques et de sources OSINT à grande échelle.",
-      "links": [
-        {
-          "url": "https://github.com/Skyedge1903/DataProvider",
-          "label": "SOURCE ↗"
-        }
-      ],
-      "live": false,
-      "scene": null
+      "scene": "cube"
     },
     {
       "name": "Arachnide",
       "slug": "arachnide",
       "topic": "ROBOTICS",
-      "text": "Projet de réplicateur inspiré de Stargate, réalisé à 15 ans.",
-      "links": [],
+      "text": "Projet de réplicateur inspiré de Stargate, réalisé à 15 ans. Cinématique inverse et trajectoires des huit pattes.",
+      "links": [
+        {
+          "url": "/experiments/arachnide.html",
+          "label": "DÉMO ↗"
+        },
+        {
+          "url": "https://github.com/Skyedge1903/Arachnide",
+          "label": "SOURCE ↗"
+        }
+      ],
       "live": false,
-      "scene": null
+      "scene": "arachnide"
     }
   ],
   "simulations": [
@@ -243,7 +214,11 @@
       "text": "Visualisation des vitesses et mélanges de couleurs dans l’équation de Navier–Stokes.",
       "links": [
         {
-          "url": "https://codepen.io/DULA2025/pen/MYywMeG",
+          "url": "/experiments/e40a1f6d0757.html",
+          "label": "DÉMO ↗"
+        },
+        {
+          "url": "https://github.com/Skyedge1903/NavierStokes",
           "label": "SOURCE ↗"
         }
       ],
@@ -265,40 +240,19 @@
       "scene": "03f5f26f48d4"
     },
     {
-      "name": "QuantumRandom",
-      "slug": "quantumrandom",
-      "topic": "RANDOMNESS",
-      "text": "Exploitation du bruit de Poisson dans des vidéos nocturnes pour générer du hasard quantique via API.",
-      "links": [
-        {
-          "url": "https://github.com/Skyedge1903/QuantumRandom",
-          "label": "SOURCE ↗"
-        },
-        {
-          "url": "https://www.youtube.com/watch?v=L3iKvwoXZ38",
-          "label": "FLUX UTC−11 ↗"
-        }
-      ],
-      "live": false,
-      "scene": "350477a602b9"
-    },
-    {
       "name": "Janus",
       "slug": "janus",
       "topic": "COSMOLOGY",
-      "text": "Approximation N-body d’un univers à masses positives et négatives, selon le modèle Janus — WIP.",
+      "text": "Modèle simplifié à 288 corps. Les masses de même signe s’attirent et les signes opposés se repoussent. Étude inspirée de Janus.",
       "links": [
         {
           "url": "https://github.com/Skyedge1903/Janus",
-          "label": "SOURCE ↗"
-        },
-        {
-          "url": "https://www.januscosmologicalmodel.fr/post/janus",
-          "label": "MODÈLE ↗"
+          "label": "SOURCE PRIVÉE",
+          "private": true
         }
       ],
       "live": false,
-      "scene": null
+      "scene": "janus"
     }
   ],
   "economie": [
@@ -354,16 +308,25 @@
         }
       ],
       "live": false,
-      "scene": "98193ab055f5"
+      "scene": "draw"
     },
     {
       "name": "RandomCondorcet",
       "slug": "randomcondorcet",
       "topic": "GOVERNANCE",
-      "text": "Implémentation du scrutin de Condorcet randomisé sur EVM, avec scrutin anonyme cryptographique — WIP.",
-      "links": [],
+      "text": "Scrutin de Condorcet randomisé sur EVM. Simulateur à trois candidats. Anonymat cryptographique en chantier.",
+      "links": [
+        {
+          "url": "/experiments/ballot.html",
+          "label": "DÉMO ↗"
+        },
+        {
+          "url": "https://github.com/Skyedge1903/RandomCondorcet",
+          "label": "SOURCE ↗"
+        }
+      ],
       "live": false,
-      "scene": null
+      "scene": "ballot"
     },
     {
       "name": "Arbitrage",
@@ -373,11 +336,12 @@
       "links": [
         {
           "url": "https://github.com/Skyedge1903/Arbitrage",
-          "label": "DÉPÔT PRIVÉ ↗"
+          "label": "SOURCE PRIVÉE",
+          "private": true
         }
       ],
       "live": false,
-      "scene": "arbitrage"
+      "scene": "spread"
     }
   ]
 }

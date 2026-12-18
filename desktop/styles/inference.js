@@ -39,8 +39,6 @@ const features = {
     "game service",
     "3d recipes",
     "3t recipies",
-    "battle maps",
-    "battlemap",
     "impression 3d",
   ],
   public: [
@@ -165,6 +163,9 @@ const aliases = {
     "carte de france",
     "geo service",
     "geoservice",
+    "geomservice",
+    "dpe",
+    "data provider",
     "departements",
   ],
   machinelearning: [

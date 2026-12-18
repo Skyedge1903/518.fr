@@ -102,9 +102,10 @@ const bird2 = [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
          [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]];
 const birds = [bird1, bird2];
 // Dino state
-const dino = { x:50, y:300, vy:0, gravity:0.7, jump:-9.5, step:0 };
+const dino = { x:50, y:300, vy:0, gravity:0.7, jump:-14, step:0 };
 // Obstacles
-let obstacles = [];
+let obstacles = [{x: 560, cactus: true}];
+let nextCactus=false;
 let lastSpawn = 0;
 // Animation
 let t = 0;
@@ -112,15 +113,25 @@ let birdStep = 0;
 // Game loop
 function loop(timestamp){
   ctx.clearRect(0,0,canvas.width,canvas.height);
-  // --- Spawn bird ---
+  const ground = 300 + (corps.length+pattes[0].length)*PIX;
+  ctx.fillStyle = '#b589ff';
+  ctx.fillRect(0,ground,800,3);
+  for(let i=0;i<60;i++)ctx.fillRect((i*73-(t*4)%800+800)%800,ground+7+(i*19)%18,4+i%11,2);
   if(timestamp - lastSpawn > 1500){
-    obstacles.push({ x: canvas.width, y: 290 });
+    obstacles.push({ x: canvas.width, y: 290, cactus: nextCactus });
+    nextCactus = !nextCactus;
     lastSpawn = timestamp;
   }
   // --- Draw obstacles ---
   for(let i=obstacles.length-1; i>=0; i--){
     obstacles[i].x -= 4;
-    drawSprite(birds[birdStep], obstacles[i].x, obstacles[i].y);
+    const obstacle=obstacles[i];
+    if(obstacle.cactus){
+      ctx.fillStyle='#bc8aff';
+      for(const [x,y,w,h] of [[0,64,12,64],[-15,33,18,8],[-15,48,8,18],[10,42,18,8],[20,55,8,18]]){
+        ctx.fillRect(obstacle.x+x,ground-y,w,h);
+      }
+    } else drawSprite(birds[birdStep], obstacle.x, obstacle.y);
     if(obstacles[i].x < -100) obstacles.splice(i,1);
   }
   // --- Dino physics ---
@@ -143,7 +154,7 @@ function loop(timestamp){
 function ai(){
   for(let o of obstacles){
     let dist = o.x - dino.x;
-    if(dist < 100 && dist > 0){
+    if(dist < 123 && dist > 0 && dino.y === 300){
       dino.vy = dino.jump;
       break;
     }

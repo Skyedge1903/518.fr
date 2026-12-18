@@ -14,7 +14,7 @@ const topics = {
     "/pages/services.html",
   ],
   sites: [
-    "GeomServices, 3D Recipes et BattleMaps.",
+    "GeomService et 3D Recipes.",
     "Sites & projets web",
     "/pages/services.html#sites",
   ],
@@ -270,7 +270,7 @@ export function cheshire() {
     const project = projects.find((p) => p.slug === id);
     if (project) {
       const link = project.links.find((l) =>
-        /github.com|codepen.io/.test(l.url),
+        l.url.startsWith("https://github.com/"),
       );
       text = project.name + " — " + project.text;
       if (tips[id]) text += " " + tips[id];
@@ -279,7 +279,8 @@ export function cheshire() {
         href: "/pages/" + project.page + ".html#" + id,
       };
       if (/\b(source|github|code source)\b/.test(q.text)) {
-        if (link) {
+        if (link?.private) text += " Le dépôt est privé.";
+        else if (link) {
           text = "Voici le code de " + project.name + ".";
           action = { label: "Code source", href: link.url };
         } else text += " Je n’ai pas de dépôt associé à cette fiche.";

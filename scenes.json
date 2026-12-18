@@ -57,8 +57,20 @@
       "title": "Sudoku Violet - Loop"
     },
     {
+      "id": "scan",
+      "title": "EmbeddedCode"
+    },
+    {
       "id": "polynomial",
       "title": "Polynomial Solver"
+    },
+    {
+      "id": "cube",
+      "title": "Rubik’s Cube"
+    },
+    {
+      "id": "arachnide",
+      "title": "Arachnide"
     }
   ],
   "articles": [
@@ -69,20 +81,20 @@
   ],
   "simulations": [
     {
-      "id": "e40a1f6d0757",
-      "title": "Navier-Stokes Velocity Visualization"
-    },
-    {
       "id": "lenia",
       "title": "Mini-Lenia"
+    },
+    {
+      "id": "e40a1f6d0757",
+      "title": "Navier-Stokes Velocity Visualization"
     },
     {
       "id": "03f5f26f48d4",
       "title": "ChromeDino"
     },
     {
-      "id": "350477a602b9",
-      "title": "Spirale"
+      "id": "janus",
+      "title": "Janus"
     }
   ],
   "economie": [
@@ -95,11 +107,15 @@
       "title": "Ethereum Violet Loader"
     },
     {
-      "id": "98193ab055f5",
-      "title": "Roulette Loterie Violet"
+      "id": "draw",
+      "title": "SolidityLoterie"
     },
     {
-      "id": "arbitrage",
+      "id": "ballot",
+      "title": "RandomCondorcet"
+    },
+    {
+      "id": "spread",
       "title": "Arbitrage"
     }
   ]

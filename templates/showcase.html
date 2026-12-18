@@ -35,7 +35,8 @@
         {% if project.slug == 'navierstokes' %}{% include 'fluid.html' %}{% endif %}
         <div class="destinations">
           {% for link in project.links %}
-          <a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>
+          {% if link.private %}<span class="wip">{{ link.label }}</span>
+          {% else %}<a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>{% endif %}
           {% else %}<span class="wip">IN DEVELOPMENT</span>{% endfor %}
         </div>
       </div>
