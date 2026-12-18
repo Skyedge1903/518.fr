@@ -1,4 +1,5 @@
 .venv/
+instance/geomservice/
 __pycache__/
 *.py[cod]
 

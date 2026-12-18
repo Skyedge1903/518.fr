@@ -6,8 +6,13 @@ services:
     environment:
       - PYTHONUNBUFFERED=1
     restart: always
+    volumes:
+      - geomservice-cache:/app/instance/geomservice
     networks:
       - globalNetwork
+
+volumes:
+  geomservice-cache:
 
 networks:
   globalNetwork:

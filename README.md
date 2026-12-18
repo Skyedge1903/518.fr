@@ -56,3 +56,11 @@ Huit tests couvrent les routes, les ressources, le rendu initial des fiches, les
 - [Image du puzzle EdgePuzzle](https://github.com/Skyedge1903/EdgePuzzle/blob/main/img_double_set/partial_solution_480_without_marks.jpg) du projet d’origine.
 
 
+
+## Publier les applications intégrées
+
+Avant le commit du site, lancer `python tools/sync_lives.py --refresh`. La commande récupère les trois branches GitHub et exige la correspondance avec les commits locaux validés dans les dépôts voisins PolynomialSolver, GeomService et RandomCondorcet. Seuls les fichiers listés dans le script sont intégrés. Les archives, identifiants Git et données de cache restent hors de l’image.
+
+Vérifier le diff et versionner les fichiers avec `lives.lock.json`. Le build Docker vérifie automatiquement les empreintes avec `python tools/sync_lives.py`. Un retour à un commit du site restaure aussi les versions des trois applications. Le volume geomservice-cache conserve le cache des données publiques entre déploiements.
+
+Tests locaux avec `python -m unittest test_lab`, puis `node test_graph.cjs`.

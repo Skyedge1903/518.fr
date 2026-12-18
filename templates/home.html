@@ -18,9 +18,8 @@
   </div>
   {% include 'observatory.html' %}
 </section>
-<section class="ticker">
-  <div>ALGORITHMIE <b>✳</b> SIMULATION <b>✳</b> DATA SYSTEMS <b>✳</b> ARTIFICIAL LIFE <b>✳</b> COMPUTATIONAL ART <b>✳</b> ALGORITHMIE <b>✳</b> SIMULATION <b>✳</b> DATA SYSTEMS <b>✳</b>
-  </div>
+<section class="ticker" aria-hidden="true">
+  <div>{% for _ in range(4) %}<span>ALGORITHMIE <b>✳</b> SIMULATION <b>✳</b> DATA SYSTEMS <b>✳</b> ARTIFICIAL LIFE <b>✳</b> COMPUTATIONAL ART <b>✳</b></span>{% endfor %}</div>
 </section>
 <section id="systems" class="content-section systems-section">
   <div class="section-heading">

@@ -34,7 +34,7 @@
     },
     {
       "id": "b265ab425201",
-      "title": "RoboticHand"
+      "title": "Robotic Hand"
     },
     {
       "id": "polynomial-solver",
@@ -42,15 +42,15 @@
     },
     {
       "id": "geomservice",
-      "title": "GeomService"
-    },
-    {
-      "id": "machinelearning",
-      "title": "MachineLearning"
+      "title": "Geom Service"
     },
     {
       "id": "quantum-coloring",
       "title": "Quantum Coloring"
+    },
+    {
+      "id": "machinelearning",
+      "title": "Machine Learning"
     },
     {
       "id": "sudoku",
@@ -107,7 +107,7 @@
       "title": "Solidity Lottery"
     },
     {
-      "id": "random-condorcet",
+      "id": "condorcet-vote",
       "title": "RandomCondorcet"
     },
     {

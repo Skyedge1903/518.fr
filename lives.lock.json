@@ -1,0 +1,44 @@
+{
+  "PolynomialSolver": {
+    "commit": "fc005c47f92ac3680226d1667a5128a5511c203e",
+    "sha256": {
+      "desktop/experiments/polynomial-lab.html": "ead1de36428c256595ef76affe15ebadb3caec09a4df281f332d39f2217f00a9",
+      "desktop/styles/polynomial-live.css": "acce7ca83feb71ad643f0181bfdfa7e62a3ffc0720b492bd96b32a04cdd2525e",
+      "desktop/experiments/graph-coloring.js": "48fa27357de23b203be32461c80e56d47b15542b65dc615adafde7a9945c915a"
+    }
+  },
+  "RandomCondorcet": {
+    "commit": "029e5f157d0724b7f0403fed079feb664882f185",
+    "sha256": {
+      "desktop/experiments/random-condorcet.html": "5bf76139c282ac8129dde077c91afafa6397a6a8f2108ae28deca95a947edaac",
+      "desktop/experiments/random-condorcet-live.js": "40a4712e1e861958c371ab5a600bf53d885862e016a71f355fec2c3e0ac62049",
+      "desktop/styles/random-condorcet-live.css": "149e8e19e72f07742d21432ba3aaf0cb1ca6c2407f09bf17cde3d84dfacad772"
+    }
+  },
+  "GeomService": {
+    "commit": "4ee7a45d4cdeac8a40c3b93f5631b6b3680105af",
+    "sha256": {
+      "desktop/experiments/geom-service.html": "d3f63e9b638db9158bf3952d4c7b6972fa55a19f35d719343358ef42de9441a4",
+      "geomservice/__init__.py": "0147ad051dc3118d37db1bc040234413a045406f93523107b66813d9173bc25a",
+      "geomservice/dpe_report.py": "06edcf1a4ac04eb0b9fb52b1c6786faaa8b16d19ad282f8be68a9f98fa107d8c",
+      "geomservice/seed_data/communes.json": "523070b30e3f5b87a2bdc2a4306ba88a1546a05af507de5f531248564cb389bf",
+      "geomservice/seed_data/departements.geojson": "c08a1ad48299763b50ef649f05a911c1021500c94719a1aa22a9d06191e43fc3",
+      "desktop/experiments/geom-dpe/base/template/DPE_BASE.html": "743df3916848e83fa849d0183bc1f2ddbbc02534b0e51ed307f1b8e03af55b99",
+      "desktop/experiments/geom-dpe/base/template/backgroud.png": "171a4eb2fa7d8d6428cd1e141dd85bfdd070b7aa26c354ecbbc5ef6d63a454b2",
+      "desktop/experiments/geom-dpe/base/energie/etiquette_energie_A.png": "1ac34b2aa77b3c6869bea488c7ac7274ddc08828c9873cce0334ab1e1f8fe774",
+      "desktop/experiments/geom-dpe/base/energie/etiquette_energie_B.png": "f7560f9dd8bdeccada401e9f648925904c670465886277a4b060ca544c014eb6",
+      "desktop/experiments/geom-dpe/base/energie/etiquette_energie_C.png": "92f663c937c131f3e05f0a62123e788fba61436ea2b5023ec168a83a668d55d7",
+      "desktop/experiments/geom-dpe/base/energie/etiquette_energie_D.png": "7b56fef4f4d4d53643919a37f5b99ab0fd3304a46d797ddc15fabb137c93f82e",
+      "desktop/experiments/geom-dpe/base/energie/etiquette_energie_E.png": "a9c5f5574ee13b88a81cce547581f2ed5feb52686daa8a2542322bb561530c7a",
+      "desktop/experiments/geom-dpe/base/energie/etiquette_energie_F.png": "6c3fcbc69e87b210d0ffb29cb9a82d201785c730a282a61052c5e59b54ff59eb",
+      "desktop/experiments/geom-dpe/base/energie/etiquette_energie_G.png": "76cca33deff0f2fdfaf1d360bcd6ab242deb67cc45867f86d65c092121043eeb",
+      "desktop/experiments/geom-dpe/base/gaz/etiquette_gaz_A.png": "83b2ca877510694cb6bcf351dc65ee146ead68004509aa3ed54fa739e423c961",
+      "desktop/experiments/geom-dpe/base/gaz/etiquette_gaz_B.png": "d03b814d1f084157b0156e12c8d52e6309dd709fd5cfa7442f05c5023b96d574",
+      "desktop/experiments/geom-dpe/base/gaz/etiquette_gaz_C.png": "70a85ff46fa8b64c7cf20e1a634b21a9bcc5d194b80a6f58e5a4c87b4af17c42",
+      "desktop/experiments/geom-dpe/base/gaz/etiquette_gaz_D.png": "bf6f941b0716b868f5dddd6fc587a71d3c812a5c926f62b775aae19d6ae5905a",
+      "desktop/experiments/geom-dpe/base/gaz/etiquette_gaz_E.png": "6629195d9790e2cfb18b04df62da07ff8c586d4fb9a662afc7470e36f54cecca",
+      "desktop/experiments/geom-dpe/base/gaz/etiquette_gaz_F.png": "c42761cf26d9d7a4f34948dfb5ae85d7303bafc3399a661acabacad6a42f9a77",
+      "desktop/experiments/geom-dpe/base/gaz/etiquette_gaz_G.png": "147919ea8b58b786f5b966d050558d6db610b09d74d8c0f90c8c5eae3939665a"
+    }
+  }
+}

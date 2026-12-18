@@ -28,7 +28,14 @@ class LabTests(unittest.TestCase):
                 for url, label in re.findall(r'<a href="([^"]*)"[^>]*>([^<]+)</a>', block):
                     self.assertIn(label, ("SOURCE ↗", "ARTICLE ↗", "LIVE ↗"))
                     if label == "LIVE ↗":
-                        self.assertRegex(url, r"^https://(?:[\w-]+\.)?518\.fr/")
+                        if url.startswith("/live/"):
+                            self.assertEqual(self.client.get(url).status_code, 200)
+                            self.assertIn(
+                                f'href="{url}" target="_blank" rel="noopener"',
+                                html,
+                            )
+                        else:
+                            self.assertRegex(url, r"^https://(?:[\w-]+\.)?518\.fr/")
         services = self.client.get("/pages/services.html").text
         self.assertEqual(services.count('href="https://battlemap.fr/"'), 1)
 
@@ -43,8 +50,8 @@ class LabTests(unittest.TestCase):
                                         for link in entry["links"]))
                     for link in entry["links"]:
                         if link.get("private"):
-                            self.assertNotIn(f'href="{link["url"]}"', html)
-                        if link["url"].startswith("/experiments/"):
+                            self.assertIn(f'href="{link["url"]}"', html)
+                        if link["url"].startswith(("/experiments/", "/live/")):
                             with self.client.get(link["url"]) as response:
                                 self.assertEqual(response.status_code, 200)
 
@@ -138,8 +145,9 @@ class LabTests(unittest.TestCase):
         projects = json.loads((PUBLIC.parent / "projects.json").read_text(encoding="utf-8"))
         self.assertEqual([p["slug"] for p in projects["algorithmie"][:3]],
                          ["edgepuzzle", "robotichand", "polynomial-solver"])
+        self.assertEqual(projects["algorithmie"][4]["name"], "Quantum Coloring")
         edge = projects["algorithmie"][0]
-        self.assertEqual(len(edge["links"]), 2)
+        self.assertEqual(len(edge["links"]), 3)
         self.assertEqual(sum("EdgePuzzle" in link["url"] for project in projects["algorithmie"]
                              for link in project["links"]), 1)
         for items in projects.values():
@@ -149,10 +157,91 @@ class LabTests(unittest.TestCase):
                     self.assertRegex(item["links"][0]["url"],
                                      r"^https://(eternity|finance|node|lenia)\.518\.fr/")
                 else:
-                    self.assertFalse(any("LIVE" in link["label"] for link in item["links"]))
+                    for link in item["links"]:
+                        if link["label"] == "LIVE ↗":
+                            self.assertTrue(link["url"].startswith("/live/"))
         with self.client.get("/favicon.ico") as response:
             self.assertEqual(response.mimetype, "image/png")
         services = self.client.get("/pages/services.html").text
         for host, label in [("py", "IDE Python"), ("jpy", "Jupyter")]:
             row = services.split(f'href="https://{host}.518.fr/"')[1].split("</a>")[0]
             self.assertIn(f"<h3>{label}</h3>", row)
+
+    def test_internal_live_badges(self):
+        for section, slug in (
+            ("algorithmie", "polynomial-solver"),
+            ("algorithmie", "geomservices"),
+            ("economie", "randomcondorcet"),
+        ):
+            html = self.client.get(f"/pages/{section}.html").text
+            entry = re.search(rf'<a href="#{slug}"[^>]*>.*?</a>', html, re.S)
+            self.assertIsNotNone(entry)
+            self.assertIn("<b>LIVE</b>", entry.group(0))
+
+    def test_live_shell_has_brand_without_site_navigation(self):
+        for path, title in (
+            ("/live/polynomial-solver", "Polynomial Solver"),
+            ("/live/geom-service", "Geom Service"),
+            ("/live/random-condorcet", "RandomCondorcet"),
+        ):
+            html = self.client.get(path).text
+            header = html.split("</header>", 1)[0]
+            with self.subTest(path=path):
+                self.assertIn('class="brand"', header)
+                self.assertIn(title, header)
+                self.assertIn("MODE LIVE", header)
+                self.assertEqual(header.count("<a "), 1)
+                self.assertIn('<a class="brand" href="/"', header)
+                self.assertNotIn("class=\"main-nav\"", header)
+        with self.client.get("/styles/live-shell.css") as response:
+            self.assertEqual(response.status_code, 200)
+
+    def test_geom_service_live_uses_report_viewer(self):
+        live = self.client.get("/live/geom-service").text
+        self.assertIn('src="/geom-service/"', live)
+        page = self.client.get("/geom-service/").text
+        self.assertIn('id="dpe-dialog"', page)
+        self.assertIn('id="dpe-report-frame"', page)
+        self.assertIn('id="dpe-report-frame" class="dpe-report-frame"', page)
+        self.assertNotIn('class="dpe-report-grades"', page)
+        self.assertIn('row.addEventListener("click", () => openDetail(d))', page)
+
+    def test_archived_dpe_template_is_filled_with_local_assets(self):
+        from geomservice.dpe_report import render_aerial_map, render_dpe_report
+
+        template = PUBLIC / "experiments" / "geom-dpe" / "base" / "template" / "DPE_BASE.html"
+        report = render_dpe_report(
+            template,
+            {
+                "numero_dpe": "TEST12345678",
+                "date_etablissement_dpe": "2025-01-02",
+                "date_fin_validite_dpe": "2035-01-02",
+                "adresse_ban": "4 Rue de Test",
+                "numero_voie_ban": "4",
+                "nom_rue_ban": "Rue de Test",
+                "nom_commune_ban": "Amiens",
+                "code_postal_ban": "80000",
+                "etiquette_dpe": "C",
+                "etiquette_ges": "D",
+                "surface_habitable_logement": 82.5,
+                "type_batiment": "appartement",
+                "periode_construction": "1948-1974",
+                "conso_5_usages_par_m2_ep": 174,
+                "emission_ges_5_usages_par_m2": 28,
+                "cout_total_5_usages": 1200,
+                "coordonnee_cartographique_x_ban": 652469,
+                "coordonnee_cartographique_y_ban": 6862035,
+            },
+            assets_url="/geom-service/report-assets",
+            map_url="/geom-service/report-map/80021/TEST12345678",
+        )
+        self.assertIn("/geom-service/report-assets/base/energie/etiquette_energie_C.png", report)
+        self.assertIn("/geom-service/report-assets/base/gaz/etiquette_gaz_D.png", report)
+        self.assertIn("/geom-service/report-map/80021/TEST12345678", report)
+        self.assertNotIn("umap.openstreetmap.fr", report)
+        self.assertNotIn("Nom__commune_(BAN)", report)
+        self.assertNotIn('title="242"', report)
+        self.assertNotIn('title="36"', report)
+        self.assertIn('title="174"', report)
+        self.assertIn("Rue de Test", report)
+        self.assertIn("Localisation indisponible", render_aerial_map({}))

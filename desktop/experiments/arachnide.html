@@ -54,8 +54,11 @@
         joint = material(0x893bed),
         shell = material(0x351568),
         eye = new T.MeshBasicMaterial({ color: 0xe9b2ff });
+      const body = new T.Group();
+      body.rotation.y = Math.PI;
+      root.add(body);
       function oval(x, y, z, a, b, c, m) {
-        let o = mesh(sphere, m);
+        let o = mesh(sphere, m, body);
         o.position.set(x, y, z);
         o.scale.set(a, b, c);
         return o;
@@ -89,8 +92,9 @@
       for (let s of [-1, 1])
         for (let i = 0; i < 4; i++) {
           let nodes = [0, 1, 2, 3].map(() =>
-            oval(0, 0, 0, 0.088, 0.088, 0.088, joint),
+            mesh(sphere, joint, root),
           );
+          nodes.forEach(node => node.scale.setScalar(0.088));
           let rods = [0, 1, 2].map((j) =>
             mesh(
               new T.CylinderGeometry(j === 2 ? 0.016 : 0.068, 0.096, 1, 10),

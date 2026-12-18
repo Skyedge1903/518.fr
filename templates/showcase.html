@@ -5,7 +5,7 @@
       <a href="#{{ project.slug }}" data-topic="{{ project.topic }}" class="entry"{% if loop.index > 5 %} hidden{% endif %}>
         <small>{{ '%02d'|format(loop.index) }}</small>
         <span>{{ project.name }}</span>
-        {% if project.live %}<b>LIVE</b>{% endif %}
+        {% if project.live or project.links|selectattr('label', 'equalto', 'LIVE ↗')|list %}<b>LIVE</b>{% endif %}
       </a>
       {% endfor %}
     </nav>
@@ -35,8 +35,7 @@
         {% if project.slug == 'navierstokes' %}{% include 'fluid.html' %}{% endif %}
         <div class="destinations">
           {% for link in project.links %}
-          {% if link.private %}<span class="wip">{{ link.label }}</span>
-          {% else %}<a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>{% endif %}
+          <a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>
           {% else %}<span class="wip">IN DEVELOPMENT</span>{% endfor %}
         </div>
       </div>

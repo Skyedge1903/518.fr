@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 
 from flask import Flask, abort, render_template, send_from_directory
+from geomservice import create_blueprint
 
 app = Flask(__name__, static_folder=None)
 app.config["TEMPLATES_AUTO_RELOAD"] = os.getenv("WERKZEUG_RUN_MAIN") == "true"
@@ -17,6 +18,45 @@ NAV = {
 SCENES = ROOT / "scenes.json"
 PROJECTS = ROOT / "projects.json"
 QUOTES = ROOT / "quotes.json"
+
+app.register_blueprint(
+    create_blueprint(
+        name="geomservice",
+        url_prefix="/geom-service",
+        cache_dir=Path(os.getenv("GEOM_SERVICE_DATA", ROOT / "instance" / "geomservice")),
+        index_path=PUBLIC / "experiments" / "geom-service.html",
+        report_dir=PUBLIC / "experiments" / "geom-dpe",
+    )
+)
+
+LIVE_APPS = {
+    "polynomial-solver": {
+        "title": "Polynomial Solver",
+        "section": "Algorithmie",
+        "back_url": "/pages/algorithmie.html#polynomial-solver",
+        "source": "/experiments/polynomial-lab.html",
+    },
+    "geom-service": {
+        "title": "Geom Service",
+        "section": "Algorithmie",
+        "back_url": "/pages/algorithmie.html#geomservices",
+        "source": "/geom-service/",
+    },
+    "random-condorcet": {
+        "title": "RandomCondorcet",
+        "section": "Économie",
+        "back_url": "/pages/economie.html#randomcondorcet",
+        "source": "/experiments/random-condorcet.html",
+    },
+}
+
+
+@app.get("/live/<project>")
+def live_project(project):
+    settings = LIVE_APPS.get(project)
+    if settings is None:
+        abort(404)
+    return render_template("live_app.html", **settings)
 
 
 @app.route("/", defaults={"name": "home"})

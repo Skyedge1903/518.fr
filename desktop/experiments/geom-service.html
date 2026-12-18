@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+<meta name="api-base" content="@@API_BASE@@"><link rel="icon" href="data:," /><title>Geom Service · 518 Live</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      max-width: 1480px;
+      background:
+        radial-gradient(ellipse at 18% 40%, #22153d, transparent 58%), #0a0811;
+      color: #f6f1ff;
+      font:
+        14px/1.5 ui-monospace,
+        Consolas,
+        monospace;
+      padding: 0 5vw;
+      min-height: 100dvh;
+      color-scheme: dark;
+    }
+    header,
+    footer,
+    .line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    header,
+    footer,
+    small {
+      font-size: 11px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #b5aaca;
+    }
+    header,
+    footer {
+      padding: 22px 0;
+      flex-wrap: wrap;
+    }
+    header {
+      border-bottom: 1px solid #ffffff20;
+    }
+    header strong {
+      font: bold 32px Arial;
+      letter-spacing: -1px;
+      color: white;
+    }
+    em {
+      font-style: normal;
+      color: #a782ff;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 6%;
+      padding: 42px 0;
+    }
+    article {
+      min-width: 0;
+    }
+    section {
+      align-self: start;
+      position: sticky;
+      top: 20px;
+    }
+    h1,
+    h2 {
+      font: 600 clamp(38px, 5vw, 76px)/1 Arial;
+      letter-spacing: -0.07em;
+      margin: 10px 0 24px;
+    }
+    h2 {
+      font-size: 40px;
+      overflow-wrap: anywhere;
+    }
+    button,
+    input,
+    select {
+      background: #161125;
+      color: inherit;
+      font: inherit;
+      border: 1px solid #ffffff32;
+      padding: 12px;
+      min-width: 0;
+    }
+    button {
+      cursor: pointer;
+    }
+    button:hover,
+    button:focus {
+      background: #53349b;
+    }
+    input,
+    select {
+      flex: 1;
+      width: 100%;
+    }
+    select {
+      margin-top: 5px;
+    }
+    canvas {
+      width: 100%;
+      aspect-ratio: 1;
+      display: block;
+      cursor: crosshair;
+      background-image:
+        linear-gradient(#fff05b08 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff06 1px, transparent 1px);
+      background-size: 8% 8%;
+    }
+    #bars {
+      margin: 18px 0 30px;
+    }
+    .bar {
+      display: grid;
+      grid-template-columns: 20px 1fr 65px 55px;
+      gap: 10px;
+      align-items: center;
+      margin: 8px 0;
+      text-align: right;
+    }
+    .bar i {
+      height: 11px;
+      border-radius: 0 9px 9px 0;
+    }
+    .bar span {
+      color: #b6aacd;
+    }
+    p,
+    footer {
+      border-top: 1px solid #ffffff20;
+    }
+    p {
+      padding: 12px 0;
+      margin: 0;
+      font-size: 13px;
+    }
+    p b {
+      float: right;
+      padding: 0 9px;
+      color: #100e18;
+    }
+    p small {
+      display: block;
+      letter-spacing: 0.3px;
+    }
+    a {
+      color: inherit;
+    }
+    #message {
+      font-size: 12px;
+      color: #c7aeff;
+      min-height: 28px;
+      margin-top: 12px;
+    }
+    #loc {
+      color: #bef491;
+    }
+    .geo-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 48px;
+      border-bottom: 1px solid #ffffff20;
+      color: #b5aaca;
+    }
+    .geo-meta span { max-width: 62%; color: #bef491; font-size: 10px; text-align: right; }
+    .dpe-row {
+      display: grid;
+      grid-template-columns: 35px minmax(0, 1fr) 20px;
+      align-items: center;
+      gap: 4px 11px;
+      width: 100%;
+      margin: 0;
+      padding: 12px 10px;
+      border: 0;
+      border-bottom: 1px solid #ffffff20;
+      background: transparent;
+      text-align: left;
+      transition: background .2s ease, padding .2s ease;
+    }
+    .dpe-row:hover, .dpe-row:focus-visible { padding-left: 14px; background: #a782ff12; }
+    .dpe-row .dpe-grade { grid-row: span 2; float: none; display: grid; width: 30px; height: 30px; place-items: center; padding: 0; border-radius: 6px; }
+    .dpe-row .dpe-address { overflow: hidden; color: #f0eafa; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+    .dpe-row .dpe-sub { grid-column: 2; display: block; color: #a99dbb; font-size: 9px; letter-spacing: 0; text-transform: none; }
+    .dpe-row .dpe-open { grid-column: 3; grid-row: 1 / span 2; color: #bba5ff; font-size: 16px; }
+    dialog {
+      display: none;
+      width: min(940px, calc(100vw - 28px));
+      height: min(94dvh, 1050px);
+      max-height: 94dvh;
+      overflow: hidden;
+      padding: 0;
+      border: 1px solid #8065ba;
+      border-radius: 14px;
+      color: #f6f1ff;
+      background: #100c1d;
+      box-shadow: 0 32px 100px #000b;
+    }
+    dialog[open] { display: flex; flex-direction: column; }
+    dialog::backdrop { background: #05030bc9; backdrop-filter: blur(7px); }
+    .dpe-dialog-head { flex: 0 0 auto; display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; padding: 15px 19px 11px; border-bottom: 1px solid #ffffff20; }
+    .dpe-dialog-head small { color: #bba5ff; font-size: 9px; letter-spacing: .12em; }
+    .dpe-dialog-head h2 { margin: 4px 0 0; font-size: clamp(18px, 3vw, 25px); }
+    .dpe-dialog-head button { flex: none; width: 35px; height: 35px; padding: 0; border-radius: 50%; color: #f6f1ff; font-size: 20px; }
+    .dpe-dialog-summary { flex: 0 0 auto; margin: 0; padding: 7px 19px 9px; border: 0; color: #c4b8d5; font-size: 9px; }
+    #dpe-detail-message { flex: 0 0 auto; min-height: 0; padding: 0 19px 8px; color: #bba5ff; font-size: 9px; }
+    .dpe-report-frame { display: block; flex: 1 1 auto; width: 100%; min-height: 0; border: 0; background: #e9e7ef; }
+    .dpe-report-frame[hidden] { display: none; }
+    @media (max-width: 820px) {
+      body {
+        padding: 0 5vw;
+      }
+      main {
+        display: block;
+        padding: 18px 0;
+      }
+      section {
+        position: static;
+        margin-bottom: 35px;
+      }
+      canvas {
+        max-height: 65vh;
+        object-fit: contain;
+        max-width: 65vh;
+        margin: auto;
+      }
+      .geo-meta {
+        padding: 12px 0;
+      }
+      .geo-meta small {
+        display: none;
+      }
+      .line {
+        gap: 6px;
+      }
+      input {
+        font-size: 16px;
+      }
+    }
+    @media (max-width: 520px) {
+      .geo-meta span { max-width: 100%; font-size: 8px; }
+      dialog { width: calc(100vw - 10px); height: 96dvh; max-height: 96dvh; border-radius: 10px; }
+      .dpe-dialog-head { padding: 12px 13px 9px; }
+      .dpe-dialog-summary { padding-inline: 13px; }
+      #dpe-detail-message { padding-inline: 13px; }
+    }
+  </style>
+  <div class="geo-meta"><small>GEOM SERVICE　/　ATLAS COMMUNAL</small><span id="loc">Chargement…</span></div>
+  <main>
+    <section>
+      <small>01　/　Atlas communal</small>
+      <h1>Geom<em>Service.</em></h1>
+      <div class="line">
+        <input
+          type="search"
+          id="search"
+          placeholder="Commune ou code postal"
+          aria-label="Commune"
+        /><button id="zoom">Zoom +</button>
+      </div>
+      <select hidden id="choices" aria-label="Résultats"></select>
+      <canvas
+        id="map"
+        width="1150"
+        height="1150"
+        aria-label="Carte des communes de France"
+      ></canvas>
+      <div class="line">
+        <small id="position"></small><small>Cliquer pour explorer</small>
+      </div>
+    </section>
+    <article>
+      <small id="code">02　/　Diagnostic énergétique</small>
+      <h2 id="city"></h2>
+      <div class="line">
+        <small>Logements existants · depuis 07/2021</small
+        ><strong id="total"></strong>
+      </div>
+      <div id="bars"></div>
+      <form class="line">
+        <input
+          id="query"
+          type="search"
+          placeholder="Adresse ou numéro de DPE"
+          aria-label="Adresse ou numéro de DPE"
+          maxlength="90"
+        /><button>Rechercher</button>
+      </form>
+      <div role="status" id="message"></div>
+      <div id="rows"></div>
+    </article>
+  </main>
+  <dialog id="dpe-dialog" aria-labelledby="dpe-dialog-title">
+    <div class="dpe-dialog-head">
+      <div><small>RAPPORT DPE　/　RECONSTITUTION</small><h2 id="dpe-dialog-title">Diagnostic énergétique</h2></div>
+      <button id="dpe-close" type="button" aria-label="Fermer la fiche DPE">×</button>
+    </div>
+    <p class="dpe-dialog-summary" id="dpe-dialog-summary"></p>
+    <div id="dpe-detail-message" role="status">Chargement du rapport ADEME…</div>
+    <iframe id="dpe-report-frame" class="dpe-report-frame" title="Rapport DPE reconstitué" hidden sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe>
+  </dialog>
+  <footer>
+    <span
+      >Sources　 <a href="https://geo.api.gouv.fr/">API Géo</a> ·
+      <a href="https://data.ademe.fr/datasets/dpe03existant">ADEME</a> ·
+      <a href="https://github.com/gregoiredavid/france-geojson"
+        >France GeoJSON</a
+      ></span
+    >Diagnostics enregistrés · plusieurs DPE possibles par logement
+  </footer>
+  <script>
+    const API_BASE = document.querySelector('meta[name="api-base"]').content,
+      $ = (id) => document.getElementById(id),
+      ctx = $("map").getContext("2d"),
+      colors = [
+        "#78ebba",
+        "#a1ea8f",
+        "#cedf71",
+        "#ffdc78",
+        "#ffae79",
+        "#ff827d",
+        "#e76495",
+      ];
+    let current,
+      towns,
+      borders,
+      points = [],
+      zoom = false,
+      serial = 0,
+      detailSerial = 0;
+    const fmt = (n) => n.toLocaleString("fr-FR"),
+      norm = (s) =>
+        s
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[-']/g, " ");
+    function draw() {
+      const focus =
+        zoom || current[2] < -6 || current[2] > 10 || current[3] < 41;
+      const [x, y, k] = focus
+        ? [current[2], current[3], 420]
+        : [2.25, 46.25, 106];
+      const xy = ([a, b]) => [
+        575 + (a - x) * k * Math.cos((y * Math.PI) / 180),
+        575 + (y - b) * k,
+      ];
+      ctx.clearRect(0, 0, 1150, 1150);
+      for (const f of borders.features) {
+        let g = f.geometry;
+        ctx.beginPath();
+        for (const rings of g.type === "Polygon"
+          ? [g.coordinates]
+          : g.coordinates)
+          for (const ring of rings) {
+            ring.forEach((p, i) => ctx[i ? "lineTo" : "moveTo"](...xy(p)));
+            ctx.closePath();
+          }
+        ctx.fillStyle = current[0].startsWith(f.properties.code)
+          ? "#8758ff70"
+          : "#39285799";
+        ctx.fill();
+        ctx.strokeStyle = "#a48ad6aa";
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
+      points = [];
+      for (const t of towns) {
+        const [a, b] = xy(t.slice(2, 4));
+        if (a < 0 || b < 0 || a > 1150 || b > 1150) continue;
+        points.push([a, b, t]);
+        const r =
+          Math.min(8, Math.max(1, Math.sqrt(t[4]) / 64)) * (focus ? 1.6 : 1);
+        ctx.fillStyle = r > 3 ? "#e1caff" : "#aa7aff68";
+        ctx.beginPath();
+        ctx.arc(a, b, r, 0, 7);
+        ctx.fill();
+      }
+      const [a, b] = xy(current.slice(2, 4));
+      ctx.strokeStyle = "#cfff99";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(a, b, 18, 0, 7);
+      ctx.stroke();
+      ctx.fillStyle = "#ccff92";
+      ctx.fillRect(a - 5, b - 5, 10, 10);
+      ctx.font = "bold 32px monospace";
+      ctx.textAlign = a > 650 ? "right" : "left";
+      ctx.fillText(
+        current[1],
+        a + (a > 650 ? -28 : 28),
+        b < 35 ? b + 30 : b - 20,
+      );
+      $("position").textContent =
+        current[3].toFixed(3) + "° / " + current[2].toFixed(3) + "°";
+    }
+    $("map").onclick = (e) => {
+      let k = 1150 / e.target.clientWidth,
+        d = 32 ** 2,
+        hit;
+      for (const [x, y, t] of points) {
+        let q = (x - e.offsetX * k) ** 2 + (y - e.offsetY * k) ** 2;
+        if (q < d) {
+          d = q;
+          hit = t;
+        }
+      }
+      if (hit) select(hit);
+    };
+    $("zoom").onclick = () => {
+      if (current) {
+        zoom = !zoom;
+        $("zoom").textContent = zoom ? "Zoom −" : "Zoom +";
+        draw();
+      }
+    };
+    const choices = $("choices"),
+      search = $("search");
+    search.oninput = () => {
+      const v = norm(search.value.trim());
+      choices.hidden = !v;
+      choices.replaceChildren();
+      if (!v || !towns) return;
+      const hits = towns
+        .filter(
+          (t) =>
+            t[6].includes(v) ||
+            t[0].startsWith(v.toUpperCase()) ||
+            t[5].includes(v),
+        )
+        .sort((a, b) => Number(b[6] === v) - Number(a[6] === v));
+      choices.add(
+        new Option(hits.length ? "Choisir une commune" : "Aucun résultat", ""),
+      );
+      for (let t of hits.slice(0, 60))
+        choices.add(new Option(t[1] + " · " + t[0], t[0]));
+    };
+    choices.onchange = () => {
+      if (choices.value) select(towns.find((t) => t[0] === choices.value));
+    };
+    search.onkeydown = (e) => {
+      if (e.key === "Enter" && choices.length > 1) {
+        choices.selectedIndex = 1;
+        choices.onchange();
+      }
+    };
+    function select(t) {
+      detailSerial++;
+      if ($("dpe-dialog").open) $("dpe-dialog").close();
+      current = t;
+      choices.hidden = true;
+      search.value = "";
+      $("query").value = "";
+      $("city").textContent = t[1];
+      $("code").textContent = "02　/　DPE　·　INSEE " + t[0];
+      draw();
+      load();
+    }
+    document.querySelector("form").onsubmit = (e) => {
+      e.preventDefault();
+      if (current) load();
+    };
+    async function load() {
+      let id = ++serial;
+      $("message").textContent = "Consultation ADEME…";
+      for (let k of ["bars", "rows", "total"]) $(k).replaceChildren();
+      try {
+        let r = await fetch(
+            API_BASE + "/api/dpe/" +
+              current[0] +
+              "?q=" +
+              encodeURIComponent($("query").value),
+          ),
+          data = await r.json();
+        if (id !== serial) return;
+        if (!r.ok) throw Error();
+        $("total").textContent = fmt(data.total);
+        for (const [i, l] of [..."ABCDEFG"].entries()) {
+          let n = data.counts[l] || 0,
+            row = document.createElement("div");
+          row.className = "bar";
+          row.innerHTML =
+            l +
+            '<i style="background:' +
+            colors[i] +
+            ";width:" +
+            (100 * n) / Math.max(1, ...Object.values(data.counts)) +
+            '%"></i>' +
+            fmt(n) +
+            "<span>" +
+            ((100 * n) / (data.total || 1)).toFixed(1) +
+            "%</span>";
+          $("bars").append(row);
+        }
+        $("message").textContent = data.found
+          ? data.results.length + " plus récents sur " + fmt(data.found)
+          : "Aucun diagnostic trouvé";
+        for (let d of data.results) {
+          let row = document.createElement("button"),
+            badge = document.createElement("b"),
+            address = document.createElement("span"),
+            sub = document.createElement("small");
+          row.type = "button";
+          row.className = "dpe-row";
+          row.setAttribute("aria-label", `Ouvrir le DPE ${d.numero_dpe}`);
+          badge.className = "dpe-grade";
+          badge.textContent = d.etiquette_dpe || "—";
+          badge.style.background =
+            colors["ABCDEFG".indexOf(d.etiquette_dpe)] || "#d8cceb";
+          address.className = "dpe-address";
+          address.textContent = d.adresse_ban || "Adresse non renseignée";
+          sub.className = "dpe-sub";
+          sub.textContent = [
+            d.date_etablissement_dpe,
+            d.numero_dpe,
+            (d.surface_habitable_logement ?? "—") + " m²",
+          ].join(" · ");
+          const arrow = document.createElement("span");
+          arrow.className = "dpe-open";
+          arrow.setAttribute("aria-hidden", "true");
+          arrow.textContent = "↗";
+          row.append(badge, address, sub, arrow);
+          row.addEventListener("click", () => openDetail(d));
+          $("rows").append(row);
+        }
+      } catch {
+        if (id === serial)
+          $("message").textContent =
+            "ADEME indisponible · Réessayer la recherche";
+      }
+    }
+    function openDetail(summary) {
+      const detailId = ++detailSerial;
+      const dialog = $("dpe-dialog");
+      const frame = $("dpe-report-frame");
+      $("dpe-dialog-title").textContent = summary.adresse_ban || "Diagnostic énergétique";
+      $("dpe-dialog-summary").textContent = [
+        summary.etiquette_dpe ? `DPE ${summary.etiquette_dpe}` : "DPE non renseigné",
+        summary.date_etablissement_dpe,
+        summary.numero_dpe,
+      ].filter(Boolean).join(" · ");
+      $("dpe-detail-message").textContent = "Reconstitution du rapport depuis les données ADEME…";
+      frame.hidden = true;
+      if (!dialog.open) dialog.showModal();
+      const url = API_BASE + "/report/" + encodeURIComponent(current[0]) +
+        "/" + encodeURIComponent(summary.numero_dpe);
+      frame.onload = () => {
+        if (detailId !== detailSerial || frame.contentWindow.location.pathname !== url) return;
+        const page = frame.contentDocument.getElementById("pf1");
+        frame.hidden = !page;
+        $("dpe-detail-message").textContent = page
+          ? "Données ADEME · Coûts estimés · Document non officiel"
+          : "Rapport indisponible · Réessayer plus tard";
+      };
+      frame.contentWindow.location.replace(url);
+    }
+    $("dpe-close").addEventListener("click", () => $("dpe-dialog").close());
+    $("dpe-dialog").addEventListener("click", (event) => {
+      if (event.target === $("dpe-dialog")) $("dpe-dialog").close();
+    });
+    $("dpe-dialog").addEventListener("close", () => {
+      detailSerial++;
+      const frame = $("dpe-report-frame");
+      frame.hidden = true;
+      frame.onload = null;
+      frame.contentWindow.location.replace("about:blank");
+    });
+    Promise.all(
+      [API_BASE + "/api/communes", API_BASE + "/api/map"].map((p) => fetch(p).then((r) => r.json())),
+    )
+      .then(([data, geo]) => {
+        borders = geo;
+        towns = data.towns.sort((a, b) => b[4] - a[4]);
+        for (let t of towns) t.push(norm(t[1]));
+        $("loc").textContent =
+          data.region + " · " + fmt(towns.length) + " communes";
+        select(towns.find((t) => t[0] === "80021") || towns[0]);
+      })
+      .catch(() => ($("loc").textContent = "Atlas indisponible"));
+  </script>
+</html>

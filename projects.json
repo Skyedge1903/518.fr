@@ -13,13 +13,17 @@
         {
           "url": "https://github.com/Skyedge1903/EdgePuzzle",
           "label": "SOURCE ↗"
+        },
+        {
+          "url": "https://doc.518.fr/s/VXy8SdEI6",
+          "label": "ARTICLE ↗"
         }
       ],
       "live": true,
       "scene": "edge-puzzle"
     },
     {
-      "name": "RoboticHand",
+      "name": "Robotic Hand",
       "slug": "robotichand",
       "topic": "ROBOTICS",
       "text": "Main robotique proche de l’anatomie humaine, avec os imprimés en fibre de carbone et tendons techniques.",
@@ -39,11 +43,15 @@
       "text": "Laboratoire d’inférence V6 pour quatre jeux : Démineur, Wumpus, Sudoku et Reines. Spectral Color regroupe les heuristiques de coloration de graphes.",
       "links": [
         {
+          "url": "/live/polynomial-solver",
+          "label": "LIVE ↗"
+        },
+        {
           "url": "https://github.com/Skyedge1903/PolynomialSolver",
           "label": "SOURCE ↗"
         },
         {
-          "url": "https://doc.518.fr/s/Sm4ERpmGI",
+          "url": "https://doc.518.fr/s/aNRKB_Wju",
           "label": "ARTICLE ↗"
         }
       ],
@@ -51,37 +59,22 @@
       "scene": "polynomial-solver"
     },
     {
-      "name": "GeomService",
+      "name": "Geom Service",
       "slug": "geomservices",
       "topic": "GEO / OSINT",
       "text": "Croisement de travaux sur les données et bases géographiques. Carte communale et recherche de DPE à partir d’une adresse grâce aux données ouvertes.",
       "links": [
         {
+          "url": "/live/geom-service",
+          "label": "LIVE ↗"
+        },
+        {
           "url": "https://github.com/Skyedge1903/GeomService",
-          "label": "SOURCE PRIVÉE",
-          "private": true
+          "label": "SOURCE ↗"
         }
       ],
       "live": false,
       "scene": "geomservice"
-    },
-    {
-      "name": "MachineLearning",
-      "slug": "machinelearning",
-      "topic": "MACHINE LEARNING",
-      "text": "Notebooks et travaux de data science réalisés pendant les études.",
-      "links": [
-        {
-          "url": "https://github.com/Skyedge1903/MachineLearning",
-          "label": "SOURCE ↗"
-        },
-        {
-          "url": "https://doc.518.fr/s/oSkGRNe9X",
-          "label": "ARTICLE ↗"
-        }
-      ],
-      "live": false,
-      "scene": "machinelearning"
     },
     {
       "name": "Quantum Coloring",
@@ -100,6 +93,24 @@
       ],
       "live": false,
       "scene": "quantum-coloring"
+    },
+    {
+      "name": "Machine Learning",
+      "slug": "machinelearning",
+      "topic": "MACHINE LEARNING",
+      "text": "Notebooks et travaux de data science réalisés pendant les études.",
+      "links": [
+        {
+          "url": "https://github.com/Skyedge1903/MachineLearning",
+          "label": "SOURCE ↗"
+        },
+        {
+          "url": "https://doc.518.fr/s/oSkGRNe9X",
+          "label": "ARTICLE ↗"
+        }
+      ],
+      "live": false,
+      "scene": "machinelearning"
     },
     {
       "name": "Sudoku",
@@ -124,6 +135,10 @@
         {
           "url": "https://github.com/Skyedge1903/EmbeddedCode",
           "label": "SOURCE ↗"
+        },
+        {
+          "url": "https://md.picasoft.net/POt-tuVsRvOKe6dQCKiz_A",
+          "label": "ARTICLE ↗"
         }
       ],
       "live": false,
@@ -186,6 +201,10 @@
         {
           "url": "https://github.com/Skyedge1903/NavierStokes",
           "label": "SOURCE ↗"
+        },
+        {
+          "url": "https://doc.518.fr/s/Hk3rTFX0V",
+          "label": "ARTICLE ↗"
         }
       ],
       "live": false,
@@ -209,7 +228,7 @@
       "name": "Janus",
       "slug": "janus",
       "topic": "COSMOLOGY",
-      "text": "Modèle simplifié à 288 corps. Les masses de même signe s’attirent et les signes opposés se repoussent. Étude inspirée de Janus.",
+      "text": "Modèle simplifié à 1 024 corps. Les masses de même signe s’attirent et les signes opposés se repoussent. Étude inspirée de Janus.",
       "links": [
         {
           "url": "https://github.com/Skyedge1903/518.fr/blob/main/desktop/experiments/janus.js",
@@ -282,12 +301,16 @@
       "text": "Scrutin de Condorcet randomisé sur EVM. Simulateur à trois candidats. Anonymat cryptographique en chantier.",
       "links": [
         {
+          "url": "/live/random-condorcet",
+          "label": "LIVE ↗"
+        },
+        {
           "url": "https://github.com/Skyedge1903/RandomCondorcet",
           "label": "SOURCE ↗"
         }
       ],
       "live": false,
-      "scene": "random-condorcet"
+      "scene": "condorcet-vote"
     },
     {
       "name": "Arbitrage",
@@ -297,8 +320,7 @@
       "links": [
         {
           "url": "https://github.com/Skyedge1903/Arbitrage",
-          "label": "SOURCE PRIVÉE",
-          "private": true
+          "label": "SOURCE ↗"
         }
       ],
       "live": false,

@@ -1,142 +1,152 @@
 <!doctype html>
 <html lang="fr">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
-  /><title>RandomCondorcet · 518</title
-  ><link rel="icon" href="data:," /><style>
-    body {
-      display: grid;
-      place-items: center;
-      min-height: 100dvh;
-      margin: 0;
-    }
-    canvas {
-      width: 100vmin;
-      height: 100vmin;
-    }
-  </style>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090711">
+    <title>RandomCondorcet · Laboratoire 518</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/styles/random-condorcet-live.css">
+    <script src="/experiments/random-condorcet-live.js" defer></script>
+  </head>
   <body>
-    <canvas width="900" height="900" aria-label="RandomCondorcet"></canvas>
-    <script>
-      const c = document.querySelector("canvas"),
-        g = c.getContext("2d"),
-        tau = 2 * Math.PI,
-        violet = "#a474ff",
-        rose = "#ff95d2",
-        ice = "#eae0ff",
-        mint = "#b6f69a";
-      g.scale(2, 2);
-      g.translate(225, 225);
-      g.lineCap = "round";
-      function line(x, y, a, b, color, width = 1) {
-        g.strokeStyle = color;
-        g.lineWidth = width;
-        g.beginPath();
-        g.moveTo(x, y);
-        g.lineTo(a, b);
-        g.stroke();
-      }
-      function dot(x, y, r, color, stroke = 0) {
-        g.beginPath();
-        g.arc(x, y, r, 0, tau);
-        if (stroke) {
-          g.lineWidth = stroke;
-          g.strokeStyle = color;
-          g.stroke();
-        } else {
-          g.fillStyle = color;
-          g.fill();
-        }
-      }
-      function label(x, y, text, color = ice, size = 13) {
-        g.textAlign = "center";
-        g.textBaseline = "middle";
-        g.font = "bold " + size + "px monospace";
-        g.fillStyle = color;
-        g.fillText(text, x, y);
-      }
-      // Rankings ABC, BCA, CAB. Each group backs two edges of the cycle.
-      let groups = [4, 3, 2],
-        winner = -1;
-      function weights() {
-        const [a, b, c] = groups,
-          m = [a + c - b, a + b - c, b + c - a];
-        if (m[0] < 0) return [0, 1, 0];
-        if (m[1] < 0) return [0, 0, 1];
-        if (m[2] < 0) return [1, 0, 0];
-        return [m[1], m[2], m[0]];
-      }
-      const points = [
-          [0, -123],
-          [120, 78],
-          [-120, 78],
-        ],
-        colors = [rose, violet, mint];
-      function paint(t) {
-        let w = weights(),
-          sum = w.reduce((x, y) => x + y);
-        points.forEach(([x, y], i) => {
-          const j = (i + 1) % 3,
-            k = (i + 2) % 3,
-            [a, b] = points[j],
-            margin = groups[i] + groups[k] - groups[j];
-          line(x, y, a, b, "#614388", 3);
-          for (let n = 0; n < 6; n++) {
-            let u = (t * 0.46 + n / 6) % 1;
-            if (margin < 0) u = 1 - u;
-            dot(
-              x + (a - x) * u,
-              y + (b - y) * u,
-              3,
-              colors[margin > 0 ? i : j],
-            );
-          }
-          label(
-            (x + a) * 0.7,
-            (y + b) * 0.7 + (i === 1 ? 20 : 0),
-            Math.abs(margin),
-            ice,
-            16,
-          );
-        });
-        points.forEach(([x, y], i) => {
-          dot(x, y, 38, "#1b102d");
-          dot(x, y, 38, colors[i], winner === i ? 6 : 2);
-          label(x, y - 8, "ABC"[i], colors[i], 23);
-          label(x, y + 15, Math.round((100 * w[i]) / sum) + "%");
-        });
-        label(0, 0, winner < 0 ? "TIRER" : "→ " + "ABC"[winner], ice, 19);
-        label(
-          0,
-          166,
-          groups.map((n, i) => ["ABC", "BCA", "CAB"][i] + " ×" + n).join("   "),
-          ice,
-          15,
-        );
-        label(0, 198, "CLIC · TIRER   /   SOMMET · +2 VOIX", violet, 12);
-      }
-      c.onclick = (e) => {
-        const x = (450 * e.offsetX) / c.clientWidth - 225,
-          y = (450 * e.offsetY) / c.clientHeight - 225;
-        const i = points.findIndex(([a, b]) => Math.hypot(a - x, b - y) < 40);
-        if (i >= 0) {
-          groups[i] += 2;
-          winner = -1;
-          return;
-        }
-        const [a, b, third] = weights(),
-          v = Math.random() * (a + b + third);
-        winner = v < a ? 0 : v < a + b ? 1 : 2;
-      };
-      function frame(now) {
-        g.clearRect(-225, -225, 450, 450);
-        g.save();
-        paint(now / 1000);
-        g.restore();
-        requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
-    </script>
+    <main class="rc-shell">
+      <div class="rc-kicker">
+        <span><i></i> ÉCONOMIE <b>/</b> CHOIX SOCIAL</span>
+        <span class="rc-kicker-right">CONTRAT SOLIDITY <b>0.8.24+</b></span>
+      </div>
+
+      <header class="rc-hero">
+        <div>
+          <p class="rc-overline">LABORATOIRE DE SCRUTIN <span>— 01</span></p>
+          <h1>Random<span>Condorcet</span><sup>↗</sup></h1>
+        </div>
+        <p class="rc-intro">Un paradoxe, trois candidats : les majorités peuvent tourner en boucle. Explore les bulletins, observe le graphe, puis tire un candidat selon la règle du projet.</p>
+      </header>
+
+      <section class="rc-workspace" aria-label="Simulateur RandomCondorcet">
+        <section class="rc-panel rc-graph-panel" aria-labelledby="graph-heading">
+          <div class="rc-panel-head">
+            <div>
+              <p class="rc-section-index">01 <span>/</span> RÉSEAU DES MAJORITÉS</p>
+              <h2 id="graph-heading">Le cycle électoral</h2>
+            </div>
+            <span class="rc-state" id="cycle-state"><i></i><span>Initialisation</span></span>
+          </div>
+
+          <div class="rc-graph-stage">
+            <svg class="rc-graph" viewBox="0 0 720 520" role="img" aria-labelledby="graph-title graph-desc">
+              <title id="graph-title">Graphe des duels majoritaires entre A, B et C</title>
+              <desc id="graph-desc">Les flèches indiquent le candidat préféré à la majorité pour chaque duel. Leur épaisseur et leur étiquette montrent la marge.</desc>
+              <defs>
+                <linearGradient id="edge-gradient" gradientUnits="userSpaceOnUse" x1="160" x2="560" y1="82" y2="414">
+                  <stop offset="0" stop-color="#ff8bd6"/>
+                  <stop offset="1" stop-color="#9d78ff"/>
+                </linearGradient>
+                <linearGradient id="node-fill" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#29203a"/>
+                  <stop offset="1" stop-color="#100d19"/>
+                </linearGradient>
+                <filter id="edge-glow" filterUnits="userSpaceOnUse" x="100" y="20" width="520" height="460">
+                  <feGaussianBlur stdDeviation="5" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#b99aff"/>
+                </marker>
+              </defs>
+              <circle class="rc-orbit rc-orbit-a" cx="360" cy="260" r="190"/>
+              <circle class="rc-orbit rc-orbit-b" cx="360" cy="260" r="145"/>
+              <g class="rc-edge" id="edge-ab-group">
+                <path class="rc-edge-halo" id="edge-ab-halo" d="M 386 120 L 534 355"/>
+                <path class="rc-edge-line" id="edge-ab-line" d="M 386 120 L 534 355" marker-end="url(#arrow-violet)"/>
+                <g class="rc-edge-label" id="edge-ab-label" transform="translate(474 230)"><rect x="-39" y="-16" width="78" height="32" rx="16"/><text id="edge-ab-value" y="1">+3</text></g>
+              </g>
+              <g class="rc-edge" id="edge-bc-group">
+                <path class="rc-edge-halo" id="edge-bc-halo" d="M 506 400 L 214 400"/>
+                <path class="rc-edge-line" id="edge-bc-line" d="M 506 400 L 214 400" marker-end="url(#arrow-violet)"/>
+                <g class="rc-edge-label" id="edge-bc-label" transform="translate(360 430)"><rect x="-39" y="-16" width="78" height="32" rx="16"/><text id="edge-bc-value" y="1">+5</text></g>
+              </g>
+              <g class="rc-edge" id="edge-ca-group">
+                <path class="rc-edge-halo" id="edge-ca-halo" d="M 186 355 L 334 120"/>
+                <path class="rc-edge-line" id="edge-ca-line" d="M 186 355 L 334 120" marker-end="url(#arrow-violet)"/>
+                <g class="rc-edge-label" id="edge-ca-label" transform="translate(246 230)"><rect x="-39" y="-16" width="78" height="32" rx="16"/><text id="edge-ca-value" y="1">+1</text></g>
+              </g>
+              <g class="rc-center" id="graph-center">
+                <circle class="rc-center-halo" cx="360" cy="260" r="53"/>
+                <circle class="rc-center-disc" cx="360" cy="260" r="43"/>
+                <text class="rc-center-eyebrow" x="360" y="253">MARGE</text>
+                <text class="rc-center-value" id="center-value" x="360" y="275">3 / 5 / 1</text>
+              </g>
+              <g class="rc-node" id="node-A" transform="translate(360 82)" style="--node-color:#ee90d2">
+                <circle class="rc-node-aura" r="70"/><circle class="rc-node-ring" r="58"/><circle class="rc-node-core" r="48"/>
+                <text class="rc-node-letter" y="-5">A</text><text class="rc-node-share" id="share-A" y="22">56%</text>
+              </g>
+              <g class="rc-node" id="node-B" transform="translate(560 414)" style="--node-color:#a88bff">
+                <circle class="rc-node-aura" r="70"/><circle class="rc-node-ring" r="58"/><circle class="rc-node-core" r="48"/>
+                <text class="rc-node-letter" y="-5">B</text><text class="rc-node-share" id="share-B" y="22">11%</text>
+              </g>
+              <g class="rc-node" id="node-C" transform="translate(160 414)" style="--node-color:#9bdda9">
+                <circle class="rc-node-aura" r="70"/><circle class="rc-node-ring" r="58"/><circle class="rc-node-core" r="48"/>
+                <text class="rc-node-letter" y="-5">C</text><text class="rc-node-share" id="share-C" y="22">33%</text>
+              </g>
+              <text class="rc-graph-caption" x="360" y="505">FLÈCHE = MAJORITÉ · MARGE = INTENSITÉ DU DUEL</text>
+            </svg>
+            <div class="rc-graph-legend"><span><i class="legend-flow"></i> Flux des préférences</span><span id="graph-ballots">9 bulletins · nombre impair</span></div>
+          </div>
+
+          <div class="rc-outcome" aria-live="polite">
+            <div class="rc-outcome-icon" id="outcome-icon">↻</div>
+            <div><p class="rc-outcome-label" id="outcome-label">CYCLE DE CONDORCET</p><p class="rc-outcome-copy" id="outcome-copy">A bat B, B bat C, C bat A. Aucun candidat ne domine les deux autres.</p></div>
+          </div>
+        </section>
+
+        <aside class="rc-side">
+          <section class="rc-panel rc-ballots-panel" aria-labelledby="ballots-heading">
+            <div class="rc-panel-head rc-ballot-head">
+              <div><p class="rc-section-index">02 <span>/</span> BULLETINS</p><h2 id="ballots-heading">Composer l’électorat</h2></div>
+              <span class="rc-total"><strong id="ballot-total">9</strong><small>voix</small></span>
+            </div>
+            <p class="rc-help">Chaque classement ajoute ou retire une paire de bulletins, le total reste impair comme dans le contrat.</p>
+            <div class="rc-ballot-list" id="ballot-list" aria-label="Les six classements stricts">
+              <div class="rc-ballot-row" data-ranking="ABC"><span class="rc-rank-code">A<span>›</span>B<span>›</span>C</span><span class="rc-rank-name">ABC</span><strong class="rc-rank-count">4</strong><button class="rc-step" data-delta="-2" aria-label="Retirer deux bulletins ABC">−2</button><button class="rc-step rc-step-add" data-delta="2" aria-label="Ajouter deux bulletins ABC">+2</button></div>
+              <div class="rc-ballot-row" data-ranking="ACB"><span class="rc-rank-code">A<span>›</span>C<span>›</span>B</span><span class="rc-rank-name">ACB</span><strong class="rc-rank-count">0</strong><button class="rc-step" data-delta="-2" aria-label="Retirer deux bulletins ACB">−2</button><button class="rc-step rc-step-add" data-delta="2" aria-label="Ajouter deux bulletins ACB">+2</button></div>
+              <div class="rc-ballot-row" data-ranking="BAC"><span class="rc-rank-code">B<span>›</span>A<span>›</span>C</span><span class="rc-rank-name">BAC</span><strong class="rc-rank-count">0</strong><button class="rc-step" data-delta="-2" aria-label="Retirer deux bulletins BAC">−2</button><button class="rc-step rc-step-add" data-delta="2" aria-label="Ajouter deux bulletins BAC">+2</button></div>
+              <div class="rc-ballot-row" data-ranking="BCA"><span class="rc-rank-code">B<span>›</span>C<span>›</span>A</span><span class="rc-rank-name">BCA</span><strong class="rc-rank-count">3</strong><button class="rc-step" data-delta="-2" aria-label="Retirer deux bulletins BCA">−2</button><button class="rc-step rc-step-add" data-delta="2" aria-label="Ajouter deux bulletins BCA">+2</button></div>
+              <div class="rc-ballot-row" data-ranking="CAB"><span class="rc-rank-code">C<span>›</span>A<span>›</span>B</span><span class="rc-rank-name">CAB</span><strong class="rc-rank-count">2</strong><button class="rc-step" data-delta="-2" aria-label="Retirer deux bulletins CAB">−2</button><button class="rc-step rc-step-add" data-delta="2" aria-label="Ajouter deux bulletins CAB">+2</button></div>
+              <div class="rc-ballot-row" data-ranking="CBA"><span class="rc-rank-code">C<span>›</span>B<span>›</span>A</span><span class="rc-rank-name">CBA</span><strong class="rc-rank-count">0</strong><button class="rc-step" data-delta="-2" aria-label="Retirer deux bulletins CBA">−2</button><button class="rc-step rc-step-add" data-delta="2" aria-label="Ajouter deux bulletins CBA">+2</button></div>
+            </div>
+            <div class="rc-presets"><span>PRÉRÉGLAGES</span><button type="button" data-preset="cycle">Cycle canonique</button><button type="button" data-preset="winner">Vainqueur Condorcet</button></div>
+          </section>
+
+          <section class="rc-panel rc-lottery-panel" aria-labelledby="lottery-heading">
+            <div class="rc-panel-head rc-lottery-head">
+              <div><p class="rc-section-index">03 <span>/</span> TIRAGE PONDÉRÉ</p><h2 id="lottery-heading">Poids de la loterie</h2></div>
+              <button class="rc-reset" id="reset-button" type="button" aria-label="Réinitialiser les bulletins" title="Réinitialiser">↺</button>
+            </div>
+            <p class="rc-help" id="weight-explanation">Chaque candidat reçoit la marge du duel opposé.</p>
+            <div class="rc-probabilities" id="probabilities">
+              <div class="rc-probability" data-candidate="A"><span class="rc-candidate-label"><i></i>A</span><div class="rc-prob-track"><i id="bar-A" style="width:56%"></i></div><strong id="weight-A">5 · 56%</strong></div>
+              <div class="rc-probability" data-candidate="B"><span class="rc-candidate-label"><i></i>B</span><div class="rc-prob-track"><i id="bar-B" style="width:11%"></i></div><strong id="weight-B">1 · 11%</strong></div>
+              <div class="rc-probability" data-candidate="C"><span class="rc-candidate-label"><i></i>C</span><div class="rc-prob-track"><i id="bar-C" style="width:33%"></i></div><strong id="weight-C">3 · 33%</strong></div>
+            </div>
+            <button class="rc-draw" id="draw-button" type="button"><span>Tirer un candidat</span><i>↗</i></button>
+            <div class="rc-draw-result" id="draw-result" aria-live="polite"><span class="rc-result-mark">—</span><span id="draw-result-text">Le tirage est illustratif et local au navigateur.</span></div>
+          </section>
+        </aside>
+      </section>
+
+      <section class="rc-method" aria-label="Règle de la loterie">
+        <article><span>01</span><p>Un vainqueur de Condorcet gagne toujours.</p></article>
+        <article><span>02</span><p>Dans un cycle, la loterie maximale pondère chaque sommet par la marge du duel opposé.</p></article>
+        <article><span>03</span><p>Le ticket 5 donne B dans l’exemple [4,0,0,3,2,0].</p></article>
+      </section>
+
+      <footer class="rc-caution">
+        <span class="rc-caution-mark">!</span>
+        <p>Le tirage du navigateur est illustratif. Le contrat ne vérifie ni les bulletins ni la provenance du ticket. Anonymat cryptographique et aléa vérifiable restent à étudier. Aucun usage électoral réel.</p>
+        <a href="https://github.com/Skyedge1903/RandomCondorcet" target="_blank" rel="noopener">SOURCE SOLIDITY <span>↗</span></a>
+      </footer>
+    </main>
   </body>
 </html>

@@ -479,9 +479,10 @@ button {
   letter-spacing: 0.22em;
 }
 .ticker div {
+  display: flex;
   width: max-content;
   padding: 14px 0;
-  animation: tickerRun 35s linear infinite;
+  animation: tickerRun 44s linear infinite;
 }
 .ticker b {
   color: var(--violet2);
