@@ -132,9 +132,32 @@ class LabTests(unittest.TestCase):
             self.assertEqual(sum(' hidden' not in tag for tag in articles), 1)
             self.assertEqual(html.count('class="showcase"'), 1)
 
+    def test_articles_and_diptych(self):
+        html = self.client.get("/pages/articles.html").text
+        rows = re.findall(r'<a class="article-row".*?</a>', html, re.S)
+        self.assertIn(f"KNOWLEDGE ARCHIVE / {len(rows)}", html)
+        self.assertEqual(sum("Polynomial Solver" in row for row in rows), 1)
+        self.assertIn("aNRKB_Wju", rows[0])
+        self.assertNotIn("Sm4ERpmGI", html)
+        self.assertIn("bibliotheque.jpg", html)
+        self.assertIn("rose.webp", html)
+        model = re.search(r'data-model="([^"]+)"', html).group(1)
+        with self.client.get(model) as response:
+            self.assertEqual(response.status_code, 200)
+            self.assertIn("immutable", response.headers["Cache-Control"])
+        for file in ("three.module.min.js", "three.core.min.js"):
+            with self.client.get("/experiments/vendor/three-r185/" + file) as response:
+                self.assertEqual(response.status_code, 200)
+                self.assertIn("javascript", response.mimetype)
+
     def test_quotes_services_and_archives(self):
         html = self.client.get("/pages/economie.html").text
         self.assertEqual(html.count("<blockquote>"), 3)
+        quotes = re.findall(r"<blockquote>(.*?)</blockquote>", html, re.S)
+        for index, quote in enumerate(quotes, 1):
+            self.assertEqual(quote.count('class="quote-cat"'), 1)
+            self.assertIn(f'id="face-{index}"', quote)
+            self.assertNotRegex(quote, r"[:;]\)")
         html = self.client.get("/pages/services.html").text
         groups = re.findall(r'<section class="service-group".*?</section>', html, re.S)
         self.assertEqual([g.count('class="service-row"') for g in groups], [3, 5, 4])

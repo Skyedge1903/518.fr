@@ -1,0 +1,23 @@
+{# Crop the site portrait to its face. Keep the expressions inside the text line. #}
+<svg class="quote-cat" viewBox="72 12 226 190" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="face-{{ face }}">
+      <path d="M110 76 103 29 159 50Q186 44 212 50L266 30 260 76Q312 119 264 161Q193 218 110 166Q53 126 110 76Z"/>
+    </clipPath>
+  </defs>
+  <image href="/images/05c0a38b-74f4-48d5-b732-32e4b3505cc6-modified-VzStFQIGo2kzJrq3.png"
+         width="375" height="375" clip-path="url(#face-{{ face }})"/>
+  {% if face == 1 %}
+  <path d="M135 91Q152 51 176 85" fill="#722888" stroke="#722888" stroke-width="14"/>
+  <path d="M136 89Q151 73 171 86" fill="none" stroke="#ffbf9b" stroke-linecap="round" stroke-width="8"/>
+  {% elif face == 2 %}
+  <path d="M135 89Q151 56 174 88M195 88Q216 53 237 88" fill="#772b90" stroke="#772b90" stroke-width="14"/>
+  <path d="M138 90Q154 69 171 89M198 89Q214 67 234 88" fill="none" stroke="#ffbf9b" stroke-linecap="round" stroke-width="8"/>
+  <path d="M169 137Q184 140 200 136C205 166 171 175 169 137Z" fill="#ff8bc0" stroke="#4a195b" stroke-width="3"/>
+  {% else %}
+  {% for x in [157, 215] %}
+  <path transform="translate({{ x }} 86)" fill="#ffb5d8" stroke="#571950" stroke-width="3"
+        d="M0 16C-42 -12 -9 -27 0 -12C10 -27 42 -12 0 16Z"/>
+  {% endfor %}
+  {% endif %}
+</svg>

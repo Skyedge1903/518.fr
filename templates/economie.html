@@ -38,7 +38,11 @@
       </div>
     </div>
     <div class="quotes" id="citations">
-      {% for quote in guide.quotes %}<blockquote>{{ quote }}</blockquote>{% endfor %}
+      {% for quote in guide.quotes %}
+      <blockquote>
+        <span>{{ quote|replace(' »', ' »') }}&nbsp;{% with face=loop.index %}{% include 'quote-cat.html' %}{% endwith %}</span>
+      </blockquote>
+      {% endfor %}
     </div>
   </div>
 </section>

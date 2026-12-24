@@ -1,125 +1,109 @@
-<!DOCTYPE html>
-	<head>
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>Spirale ASCII · 518</title>
 <style>
-	html {
-		overflow: hidden;
-	}
-
-	* {
-		margin: 0;
-		padding: 0;
-		box-sizing: border-box;
- 	}
-
- 	iframe {
- 		max-width: 100%;
- 	}
+  html, body, canvas { margin: 0; width: 100%; height: 100%; display: block; overflow: hidden; }
 </style>
-<style>
-  html, body {
-    margin: 0;
-    padding: 0;
-    background: transparent;
-    overflow: hidden;
-  }
-  canvas {
-    display: block;
-    width: 800px;
-    height: 600px; /* hauteur fixe */
-  }
-</style><style>html,body{width:800px!important;height:600px!important;overflow:hidden}</style></head>
-	<body>
-
-
-<meta charset="UTF-8">
-<title>ASCII Galaxy – Iframe Ready</title>
-
-
-
-<canvas id="galaxyCanvas"></canvas>
-
-
+<canvas aria-label="Spirale de caractères violets autour d’un noyau lumineux"></canvas>
 <script>
-const canvas = document.getElementById("galaxyCanvas");
-const ctx = canvas.getContext("2d");
-
-let width = 800;
-let height = 600;
-canvas.width = width;
-canvas.height = height;
-
-const rowCount = 50;
-let colCount = Math.floor(width / 10);
-const lettersCount = 3000;
-
-const violetShades = [
-  '#EE82EE','#DA70D6','#DDA0DD','#BA55D3','#9932CC',
-  '#9400D3','#8A2BE2','#4B0082','#6A5ACD','#7B68EE'
-];
-const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-
-let letters = [];
-let centerX = colCount/2;
-let centerY = rowCount/2;
-
-// Initialisation des lettres en spirale
-function initLetters(){
-  letters = [];
-  centerX = colCount/2;
-  centerY = rowCount/2;
-  for(let i=0;i<lettersCount;i++){
-    const t = i / lettersCount;
-    const radius = Math.sqrt(t) * (Math.min(colCount/2, rowCount/2)-1);
-    const angle = -t*12*Math.PI + Math.random()*0.5;
-    letters.push({
-      r: radius,
-      a: angle,
-      char: chars[Math.floor(Math.random()*chars.length)],
-      color: violetShades[Math.floor(Math.random()*violetShades.length)],
-      speed: 0.01 + Math.random()*0.01
-    });
+  const canvas = document.querySelector("canvas");
+  const ctx = canvas.getContext("2d");
+  const tau = Math.PI * 2;
+  const alphabet = "51801{}<>*+./:=#%ABCDEF";
+  const palette = ["#623ce8", "#8b6cff", "#bba5ff", "#e7b6ff", "#f4f0ff"];
+  // Seed the glyphs once. All arms follow the same clock, so they never dissolve.
+  let seed = 518;
+  const random = () => (seed = Math.imul(1664525, seed) + 1013904223 >>> 0) / 4294967296;
+  const stars = Array.from({length: 400}, () => [random() * 800 - 400, random() * 450 - 225, random()]);
+  const dust = Array.from({length: 2600}, (_, i) => {
+    const radius = 12 + Math.pow(random(), .82) * 332;
+    const spread = (random() + random() + random() - 1.5);
+    return {
+      radius, spread, phase: (i % 3) * tau / 3 + spread * .57,
+      glyph: alphabet[Math.floor(random() * alphabet.length)],
+      light: random(), point: i % 4 !== 0,
+    };
+  });
+  const halo = ctx.createRadialGradient(0, 0, 1, 0, 0, 325);
+  halo.addColorStop(0, "#e5bdffed");
+  halo.addColorStop(.065, "#9d5bff8c");
+  halo.addColorStop(.32, "#6731db40");
+  halo.addColorStop(1, "#623ce800");
+  function angle(r, t) {
+    return 3.25 * Math.log1p(r / 65) - .24 * t + .13 * Math.sin(.47 * t - r / 85);
   }
-}
-
-// Dessin de la galaxie
-function drawSpiral(time){
-  ctx.clearRect(0,0,width,height);
-  const cellW = width/colCount;
-  const cellH = height/rowCount;
-
-  for(const l of letters){
-    const r = l.r;
-    const a = l.a + time*l.speed;
-    const x = Math.floor(centerX + r*1.65*Math.cos(a)); // largeur réduite
-    const y = Math.floor(centerY + r*0.75*Math.sin(a)); // hauteur légèrement écrasée
-    if(x>=0 && x<colCount && y>=0 && y<rowCount){
-      ctx.fillStyle = l.color;
-      ctx.fillText(l.char, x*cellW, y*cellH);
+  function draw(t) {
+    const scale = Math.min(canvas.width / 800, canvas.height / 450);
+    ctx.setTransform(scale, 0, 0, scale, canvas.width / 2, canvas.height / 2);
+    ctx.clearRect(-400, -225, 800, 450);
+    ctx.save();
+    ctx.fillStyle = "#bba5ff";
+    for (const [x, y, l] of stars) {
+      ctx.globalAlpha = l * (.44 + .24 * Math.sin(t + x)) * Math.max(0, 1 - (x/398)**4 - (y/222)**4);
+      ctx.fillRect(x, y, 1.6, 1.6);
     }
+    ctx.globalAlpha = 1;
+    ctx.rotate(-.16 + .035 * Math.sin(t * .31));
+    ctx.scale(1, .555 + .025 * Math.sin(t * .38));
+    ctx.globalCompositeOperation = "lighter";
+    ctx.fillStyle = halo;
+    ctx.fillRect(-330, -330, 660, 660);
+    for (let arm = 0; arm < 3; arm++) {
+      for (let ribbon = -2; ribbon <= 2; ribbon++) {
+        ctx.beginPath();
+        for (let r = 5; r <= 329; r += 2) {
+          const a = angle(r, t) + arm * tau/3 + ribbon * (.052 + .04 * Math.sin(r / 39 + t * .38));
+          ctx.lineTo(r * Math.cos(a), r * Math.sin(a));
+        }
+        ctx.lineWidth = ribbon ? 2 : 8;
+        ctx.strokeStyle = ribbon ? "#965bff35" : "#8346ff22";
+        ctx.stroke();
+      }
+    }
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = "bold 15px monospace";
+    for (const p of dust) {
+      const r = p.radius, a = angle(r,t) + p.phase;
+      const x = r * Math.cos(a), y = r * Math.sin(a);
+      const power = (1 - Math.abs(p.spread) * .54) * (.44 + p.light * .56);
+      ctx.globalAlpha = Math.min(1, (352 - r) / 78) * power;
+      ctx.fillStyle = palette[Math.min(4, Math.floor(2.85 * power + 1.5 * (1-r/350)))];
+      if (p.point) {
+        const diameter = 1 + 2.4 * p.light;
+        ctx.fillRect(x, y, diameter, diameter);
+      } else {
+        ctx.save();
+        ctx.translate(x,y);
+        ctx.scale(1, 1.7);
+        ctx.fillText(p.glyph, 0, 0);
+        ctx.restore();
+      }
+    }
+    ctx.restore();
   }
-}
-
-ctx.font = "12px monospace";
-initLetters();
-
-let time = 0;
-function animate(){
-  time++;
-  drawSpiral(time/20);
-  requestAnimationFrame(animate);
-}
-animate();
-
-window.addEventListener("resize", ()=>{
-  width = 800;
-  canvas.width = width;
-  canvas.height = height;
-  colCount = Math.floor(width/10);
-  centerX = colCount/2;
-  centerY = rowCount/2;
-  initLetters();
-});
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  let time = 0, last = 0, frame;
+  function animate(now) {
+    if (now - last >= 1000 / 40) {
+      time += Math.min(80, now - last) / 1000;
+      last = now;
+      draw(time);
+    }
+    frame = requestAnimationFrame(animate);
+  }
+  function refresh() {
+    cancelAnimationFrame(frame);
+    const dpr = Math.min(2, devicePixelRatio);
+    canvas.width = Math.round(innerWidth * dpr);
+    canvas.height = Math.round(innerHeight * dpr);
+    draw(time);
+    if (!document.hidden && !motion.matches) frame = requestAnimationFrame(animate);
+  }
+  window.addEventListener("resize", refresh);
+  motion.addEventListener("change", refresh);
+  document.addEventListener("visibilitychange", refresh);
+  refresh();
 </script>
-
-</body>
 </html>

@@ -18,7 +18,7 @@
 </section>
 <section class="content-section article-section">
   <div class="section-heading">
-    <div><span class="eyebrow">KNOWLEDGE ARCHIVE / 12</span>
+    <div><span class="eyebrow">KNOWLEDGE ARCHIVE / 11</span>
       <h2>Read the <em>patterns.</em></h2>
     </div>
     <p>Une bibliothèque de notes, de cours et de ressources pour comprendre les mécanismes derrière les technologies.</p>
@@ -36,8 +36,7 @@
     <a class="article-row" href="https://md.picasoft.net/POt-tuVsRvOKe6dQCKiz_A" target="_blank" rel="noopener" data-reveal>
       <span class="article-domain">ROBOTIQUE</span><h3>Embedded Code — rapport AI06 sur le TurtleBot</h3><span class="article-open">READ <b>↗</b></span>
     </a>
-<a class="article-row" href="https://doc.518.fr/s/Sm4ERpmGI" target="_blank" rel="noopener" data-reveal><span class="article-domain">ALGORITHMIE</span>
-    <h3>Polynomial Solver — ce que deux indices suffisent à prouver</h3><span class="article-open">READ <b>↗</b></span></a><a class="article-row" href="https://doc.518.fr/s/ws_jw7pcy" target="_blank" rel="noopener" data-reveal><span class="article-domain">ÉCONOMIE</span>
+    <a class="article-row" href="https://doc.518.fr/s/ws_jw7pcy" target="_blank" rel="noopener" data-reveal><span class="article-domain">ÉCONOMIE</span>
     <h3>Ethereum — l’actif qui change la notion de valeur</h3><span class="article-open">READ <b>↗</b></span></a><a class="article-row" href="https://doc.518.fr/s/ViO2Hz-mR" target="_blank" rel="noopener" data-reveal><span class="article-domain">BLOCKCHAIN</span>
     <h3>Introduction à la Blockchain</h3><span class="article-open">READ <b>↗</b></span></a><a class="article-row" href="https://doc.518.fr/s/Tqz97gTBo" target="_blank" rel="noopener" data-reveal><span class="article-domain">QUANTIQUE</span>
     <h3>Introduction à l’informatique quantique</h3><span class="article-open">READ <b>↗</b></span></a><a class="article-row" href="https://doc.518.fr/s/oSkGRNe9X" target="_blank" rel="noopener" data-reveal><span class="article-domain">DATA SCIENCE</span>
@@ -53,5 +52,25 @@
     <div><a class="resource-row" href="https://wiki.518.fr/" target="_blank" rel="noopener"><span>↗</span>Sauvegarde historique de Wikipédia 2012/2013</a><a class="resource-row" href="https://sorcier.518.fr/" target="_blank" rel="noopener"><span>↗</span>L’intégrale des vidéos de C’est pas sorcier</a>
     </div>
   </div>
+
+  <div class="diptych" role="group" aria-label="Curiosités de la bibliothèque">
+    <figure class="specimen">
+      <div class="rose-view">
+        <img src="{{ versioned('images/rose.webp') }}" loading="lazy" alt="Rose violette aux étamines dorées et au feuillage vert">
+        <canvas data-model="{{ versioned('images/rose.bin') }}" hidden tabindex="0"
+                aria-label="Rose en 3D. Faire glisser ou utiliser les flèches pour tourner. Espace pour reprendre ou suspendre."></canvas>
+      </div>
+      <figcaption>
+        <span>Rose <em>en orbite</em></span>
+        <button type="button" class="rose-motion" hidden></button>
+      </figcaption>
+    </figure>
+    <a class="specimen" href="{{ versioned('images/bibliotheque.jpg') }}" target="_blank" rel="noopener" aria-label="Voir la bibliothèque flottante en entier dans un nouvel onglet">
+      <img class="library-print" loading="lazy" decoding="async" src="{{ versioned('images/bibliotheque.jpg') }}"
+           alt="Un petit félin mauve au milieu de livres en lévitation dans une bibliothèque éclairée aux lanternes">
+      <span class="print-caption"><span>Bibliothèque <em>flottante</em></span><b>↗</b></span>
+    </a>
+  </div>
+  <script type="module" src="{{ versioned('styles/rose.js') }}"></script>
 </section>
 {% endblock %}

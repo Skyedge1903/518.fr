@@ -31,6 +31,14 @@ L’accueil associe le globe à Services, A* à Algorithmie, les fluides à Arti
 - quotes.json reprend les trois citations de la page Économie d’origine. Elles apparaissent dans le même ordre sur la page et dans le chat.
 - archive/references conserve le clone GitHub, le HTML public et l’export initial. archive/first, archive/previous-tests, archive/pass2 et archive/retired regroupent les anciennes versions, anciens tests et expériences retirées. Les archives et .audit restent hors du serveur, de Git et de Docker.
 
+## Illustrations des articles
+
+La spirale ASCII garde le cadre 800 × 450 du lecteur. Sa vignette correspond au premier état de la scène. En bas de page, le centre de la bibliothèque est cadré en CSS. Un clic ouvre le JPEG entier.
+
+La rose reprend le plan d’ouverture de l’épisode 008, avec sa trajectoire de caméra parcourue dans les deux sens pour fermer la boucle. Glisser pour tourner, cliquer ou appuyer sur Espace pour suspendre et reprendre. Les flèches permettent un réglage fixe. La préférence de mouvement réduit démarre en pause. Sans WebGL 2, le portrait fixe reste visible.
+
+Le fichier `desktop/images/rose.bin` contient les 13 pièces du modèle de Clément. Chaque bloc commence par trois entiers uint32 little-endian (identifiant, nombre de coordonnées, nombre d’indices), puis les coordonnées float32 et les indices uint32. `desktop/styles/rose.js` associe matériaux et éclairages au maillage. Le chargement de Three.js 0.185.1, distribué localement sous licence MIT dans `desktop/experiments/vendor/three-r185`, se déclenche à proximité de la rose. Les anciennes expériences gardent leur version de Three.js.
+
 ## Interactions locales
 
 Le Chat du Cheshire fonctionne dans le navigateur. inference.js classe les phrases par pondération de termes, contexte, proximité orthographique et recherche dans les descriptions du catalogue. wonderland.js gère les énigmes, les choix et les calculs simples. cheshire.js construit les réponses et applique les actions prévues. Les messages ne sont transmis à aucun service. Les 18 derniers messages et le sujet restent dans sessionStorage jusqu’à effacement par le bouton ↺ ou fermeture de l’onglet. La navigation charge les pages normalement. Les services tiers restent des destinations externes.
