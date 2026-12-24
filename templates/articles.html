@@ -53,24 +53,55 @@
     </div>
   </div>
 
-  <div class="diptych" role="group" aria-label="Curiosités de la bibliothèque">
-    <figure class="specimen">
-      <div class="rose-view">
-        <img src="{{ versioned('images/rose.webp') }}" loading="lazy" alt="Rose violette aux étamines dorées et au feuillage vert">
-        <canvas data-model="{{ versioned('images/rose.bin') }}" hidden tabindex="0"
-                aria-label="Rose en 3D. Faire glisser ou utiliser les flèches pour tourner. Espace pour reprendre ou suspendre."></canvas>
+  <section class="art-gallery" aria-labelledby="gallery-title">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">518 / ART LAB</span>
+        <h2 id="gallery-title">Galerie <em>des curiosités.</em></h2>
       </div>
-      <figcaption>
-        <span>Rose <em>en orbite</em></span>
-        <button type="button" class="rose-motion" hidden></button>
-      </figcaption>
-    </figure>
-    <a class="specimen" href="{{ versioned('images/bibliotheque.jpg') }}" target="_blank" rel="noopener" aria-label="Voir la bibliothèque flottante en entier dans un nouvel onglet">
-      <img class="library-print" loading="lazy" decoding="async" src="{{ versioned('images/bibliotheque.jpg') }}"
-           alt="Un petit félin mauve au milieu de livres en lévitation dans une bibliothèque éclairée aux lanternes">
-      <span class="print-caption"><span>Bibliothèque <em>flottante</em></span><b>↗</b></span>
-    </a>
-  </div>
-  <script type="module" src="{{ versioned('styles/rose.js') }}"></script>
+    </div>
+    <div class="art-grid">
+      {% for key, title, emphasis, alt in [
+        ('rose', 'Rose', 'en orbite', 'Rose violette aux étamines dorées et au feuillage vert'),
+        ('bibliotheque', 'Bibliothèque', 'flottante', 'Un petit félin mauve au milieu de livres en lévitation dans une bibliothèque éclairée aux lanternes'),
+        ('horloge', 'Horloge', 'steampunk', 'Horloge mécanique en laiton et acier violet à rouages apparents')
+      ] %}
+      <div class="art-slot">
+        <figure class="specimen" data-art="{{ key }}">
+          {% if key == 'bibliotheque' %}
+          <button type="button" class="art-view art-print" aria-label="Agrandir la bibliothèque flottante"
+                  aria-haspopup="dialog" data-enlarge>
+            <img loading="lazy" decoding="async" src="{{ versioned('images/bibliotheque.jpg') }}" alt="{{ alt }}">
+            <span class="art-expand" aria-hidden="true">⛶</span>
+          </button>
+          {% else %}
+          <div class="art-view">
+            <img src="{{ versioned('images/' ~ key ~ '.webp') }}" loading="lazy" alt="{{ alt }}">
+            <canvas data-model="{{ versioned('images/' ~ key ~ '.bin') }}" hidden tabindex="0"
+                    aria-label="{{ title }} en 3D. Glisser ou utiliser les flèches pour tourner. Espace pour suspendre ou reprendre."></canvas>
+            <button type="button" class="art-expand" data-enlarge aria-label="Agrandir · {{ title }} {{ emphasis }}" aria-haspopup="dialog">⛶</button>
+          </div>
+          {% endif %}
+          <figcaption>
+            <span>{{ title }} <em>{{ emphasis }}</em></span>
+            {% if key != 'bibliotheque' %}
+            <button type="button" class="art-motion" hidden></button>
+            {% endif %}
+          </figcaption>
+        </figure>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  <dialog class="art-viewer" aria-label="Galerie des curiosités">
+    <div class="controls">
+      <button type="button" data-prev aria-label="Œuvre précédente">←</button>
+      <button type="button" data-next aria-label="Œuvre suivante">→</button>
+      <span class="caption" aria-live="polite"></span>
+      <button type="button" data-dismiss aria-label="Fermer la galerie" autofocus>✕</button>
+    </div>
+    <div class="art-stage"></div>
+  </dialog>
+  <script type="module" src="{{ versioned('styles/gallery.js') }}"></script>
 </section>
 {% endblock %}

@@ -84,7 +84,7 @@
     ctx.restore();
   }
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  let time = 0, last = 0, frame;
+  let time = 0, last = 0, frame, visible = true;
   function animate(now) {
     if (now - last >= 1000 / 40) {
       time += Math.min(80, now - last) / 1000;
@@ -96,11 +96,19 @@
   function refresh() {
     cancelAnimationFrame(frame);
     const dpr = Math.min(2, devicePixelRatio);
-    canvas.width = Math.round(innerWidth * dpr);
-    canvas.height = Math.round(innerHeight * dpr);
+    if (document.hidden || !visible || !innerWidth || !innerHeight) return;
+    const w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);
+    if (canvas.width !== w) canvas.width = w;
+    if (canvas.height !== h) canvas.height = h;
     draw(time);
     if (!document.hidden && !motion.matches) frame = requestAnimationFrame(animate);
   }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    refresh();
+  }).observe(canvas);
+  canvas.addEventListener("contextrestored", refresh);
+  window.addEventListener("pageshow", refresh);
   window.addEventListener("resize", refresh);
   motion.addEventListener("change", refresh);
   document.addEventListener("visibilitychange", refresh);

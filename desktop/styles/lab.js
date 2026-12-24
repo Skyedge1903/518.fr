@@ -4,7 +4,7 @@ const [{ cheshire }, { catalog }, { observatory }] = await Promise.all(
   ["cheshire", "catalog", "sky"].map((name) => import(moduleUrl(name))),
 );
 
-const dialog = document.querySelector("dialog");
+const dialog = document.querySelector("[data-lab-dialog]");
 const select = dialog.querySelector("select");
 const scenes = [...select.options];
 const previewVersions = JSON.parse(document.body.dataset.previewVersions || "{}");
@@ -65,6 +65,12 @@ let screen = player?.querySelector(".screen");
 let visible = false;
 function refresh() {
   if (reduced.matches) tiles.forEach(clear);
+  // The Articles spiral pauses in its own iframe. Keep its canvas and clock
+  // across scroll, tab switches and modal viewing instead of remounting it.
+  if (screen?.dataset.scene === "adeca1c5ed4f" && !reduced.matches) {
+    if (visible && !document.hidden) mount(screen, screen.dataset.scene);
+    return;
+  }
   if (document.hidden || dialog.open) {
     tiles.forEach(clear);
     clear(screen);

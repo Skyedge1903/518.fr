@@ -132,7 +132,7 @@ class LabTests(unittest.TestCase):
             self.assertEqual(sum(' hidden' not in tag for tag in articles), 1)
             self.assertEqual(html.count('class="showcase"'), 1)
 
-    def test_articles_and_diptych(self):
+    def test_articles_and_gallery(self):
         html = self.client.get("/pages/articles.html").text
         rows = re.findall(r'<a class="article-row".*?</a>', html, re.S)
         self.assertIn(f"KNOWLEDGE ARCHIVE / {len(rows)}", html)
@@ -141,10 +141,19 @@ class LabTests(unittest.TestCase):
         self.assertNotIn("Sm4ERpmGI", html)
         self.assertIn("bibliotheque.jpg", html)
         self.assertIn("rose.webp", html)
-        model = re.search(r'data-model="([^"]+)"', html).group(1)
-        with self.client.get(model) as response:
-            self.assertEqual(response.status_code, 200)
-            self.assertIn("immutable", response.headers["Cache-Control"])
+        gallery = html.split('<section class="art-gallery"', 1)[1].split('</section>', 1)[0]
+        self.assertEqual(re.findall('data-art="(.*?)"', gallery), ["rose", "bibliotheque", "horloge"])
+        self.assertNotIn('target="_blank"', gallery)
+        self.assertEqual(gallery.count('data-enlarge'), 3)
+        self.assertIn('<dialog class="art-viewer"', html)
+        self.assertIn("horloge.webp", html)
+        models = re.findall(r'data-model="([^"]+)"', gallery)
+        self.assertEqual(len(models), 2)
+        for model in models:
+            with self.client.get(model) as response:
+                self.assertEqual(response.status_code, 200)
+                self.assertIn("immutable", response.headers["Cache-Control"])
+                self.assertGreater(response.content_length, 0)
         for file in ("three.module.min.js", "three.core.min.js"):
             with self.client.get("/experiments/vendor/three-r185/" + file) as response:
                 self.assertEqual(response.status_code, 200)

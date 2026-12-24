@@ -205,14 +205,19 @@
   filter: brightness(1.2) drop-shadow(0 0 4px #995dff59);
 }
 .quotes blockquote:nth-child(2) .quote-cat { transform: rotate(7deg); }
-.quotes blockquote:nth-child(3) .quote-cat { transform: rotate(-4deg); }
+.quotes blockquote:nth-child(3) .quote-cat { height: 2.44em; margin-top: -.64em; transform: rotate(-4deg); }
 
-.diptych {
+.art-gallery {
+  margin-top: clamp(52px, 6vw, 88px);
+  border-top: 1px solid var(--line);
+  padding-top: clamp(30px, 4vw, 58px);
+}
+.art-gallery .section-heading { margin-bottom: 30px; }
+.art-gallery h2 { font-size: clamp(27px, 3.2vw, 45px); }
+.art-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(12px, 2vw, 24px);
-  max-width: 800px;
-  margin: clamp(32px, 5vw, 64px) auto 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 24px);
 }
 .specimen {
   display: flex;
@@ -222,41 +227,77 @@
   border: 1px solid var(--line);
   background: var(--panel);
 }
-.rose-view, .library-print {
+.art-view {
   position: relative;
   width: 100%;
   aspect-ratio: 1;
   display: block;
-  object-fit: cover;
-  object-position: 50% 54%;
-}
-.rose-view {
   background:
     radial-gradient(ellipse at 50% 45%, #9656fb54, transparent 68%),
     linear-gradient(#ac8aff09 1px, transparent 1px) center / 32px 32px,
     linear-gradient(90deg, #ac8aff09 1px, transparent 1px) center / 32px 32px,
     var(--bg);
 }
-.rose-view canvas, .rose-view img {
+.art-view canvas, .art-view img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: contain;
 }
-.rose-view:has(canvas:not([hidden]))::after {
+.art-view:has(canvas:not([hidden]))::after {
   content: "↔  GLISSER";
   position: absolute;
-  top: 12px;
-  left: 14px;
+  top: 14px;
+  left: 12px;
   pointer-events: none;
   color: var(--lilac);
   font: 500 10px var(--mono);
   letter-spacing: .06em;
 }
-.rose-view:active::after { opacity: 0; }
-.rose-view canvas { cursor: grab; touch-action: none; }
-.rose-view canvas:active { cursor: grabbing; }
-.specimen figcaption, .print-caption {
+.art-view:active::after { opacity: 0; }
+.art-view canvas { cursor: grab; touch-action: none; }
+.art-view canvas:active { cursor: grabbing; }
+.art-print {
+  cursor: zoom-in;
+  padding: 0;
+  border: 0;
+}
+.art-grid .art-print img { object-fit: cover; object-position: 50% 54%; }
+.art-grid .art-print::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #633ae830, #9966ed25 62%, #4516984a);
+  pointer-events: none;
+}
+.art-grid [data-art="horloge"] .art-view::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(35deg, #6029da28, #9664ff0a);
+}
+.art-expand {
+  scroll-margin-top: 85px;
+  position: absolute;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  right: 9px;
+  top: 9px;
+  border: 1px solid var(--line);
+  color: var(--white);
+  font: 18px var(--mono);
+  background: #100924c9;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  cursor: zoom-in;
+}
+.art-expand:hover, .art-print:hover .art-expand { background: var(--violet); }
+.specimen figcaption {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -265,21 +306,48 @@
   min-height: 52px;
   padding: 0 14px;
   border-top: 1px solid var(--line);
-  font-size: clamp(12px, 1.25vw, 15px);
+  font-size: clamp(12px, 1.15vw, 15px);
 }
 .specimen em { color: var(--lilac); font-style: normal; }
-.specimen b { color: var(--lilac); font-size: 19px; }
-.rose-motion {
+.art-motion {
   font: 500 11px var(--mono);
   color: var(--lilac);
   min-height: 44px;
   background: none;
   padding: 0;
+  white-space: nowrap;
   border: none;
   cursor: pointer;
 }
-.rose-motion:hover, .specimen:hover b { color: var(--green); }
-.specimen:focus-visible, .specimen :focus-visible { outline: 2px solid var(--lilac); outline-offset: -3px; }
-@media (max-width: 600px) {
-  .diptych { grid-template-columns: 1fr; max-width: 340px; gap: 20px; }
+.art-motion:hover { color: var(--green); }
+.specimen :focus-visible { outline: 2px solid var(--lilac); outline-offset: -3px; }
+.art-viewer {
+  width: min(94vw, 84dvh, 960px);
+  max-width: none;
+  max-height: 96dvh;
+  margin: auto;
+  padding: 12px;
+}
+.art-viewer .controls { gap: 6px; }
+.art-viewer [data-dismiss] { flex-shrink: 0; }
+.art-viewer .caption { margin-left: 5px; }
+.art-viewer .art-expand { display: none; }
+.art-viewer .art-print {
+  background: var(--bg);
+  cursor: zoom-out;
+  height: min(73dvh, 960px);
+  aspect-ratio: auto;
+}
+.art-viewer .art-print img { object-fit: contain; }
+.art-viewer .specimen { border: 0; }
+.art-viewer .specimen[data-art="bibliotheque"] figcaption { display: none; }
+.art-viewer .art-view:not(.art-print) {
+  max-width: calc(94dvh - 135px);
+  margin-inline: auto;
+}
+@media (max-width: 800px) {
+  .art-grid { grid-template-columns: 1fr; max-width: 380px; margin: auto; gap: 20px; }
+  .art-viewer { padding: 8px; }
+  .art-viewer .caption { font-size: 10px; }
+  .art-viewer .controls button { min-width: 35px; padding: 0 7px; }
 }

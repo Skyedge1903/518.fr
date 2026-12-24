@@ -1,5 +1,5 @@
 {# Crop the site portrait to its face. Keep the expressions inside the text line. #}
-<svg class="quote-cat" viewBox="72 12 226 190" aria-hidden="true" focusable="false">
+<svg class="quote-cat" viewBox="{{ '72 -54 226 256' if face == 3 else '72 12 226 190' }}" aria-hidden="true" focusable="false">
   <defs>
     <clipPath id="face-{{ face }}">
       <path d="M110 76 103 29 159 50Q186 44 212 50L266 30 260 76Q312 119 264 161Q193 218 110 166Q53 126 110 76Z"/>
@@ -13,11 +13,16 @@
   {% elif face == 2 %}
   <path d="M135 89Q151 56 174 88M195 88Q216 53 237 88" fill="#772b90" stroke="#772b90" stroke-width="14"/>
   <path d="M138 90Q154 69 171 89M198 89Q214 67 234 88" fill="none" stroke="#ffbf9b" stroke-linecap="round" stroke-width="8"/>
-  <path d="M169 137Q184 140 200 136C205 166 171 175 169 137Z" fill="#ff8bc0" stroke="#4a195b" stroke-width="3"/>
+  <g transform="translate(268 151) rotate(9)">
+    <path d="M-22 -30Q-21 -10 -4 0Q-21 10 -22 30H22Q21 10 4 0Q21 -10 22 -30Z" fill="#291646" stroke="#ead5ff" stroke-width="5"/>
+    <path d="M-15 -18H15L0 -1ZM-17 24L0 11L17 24Z" fill="#ffca71"/>
+    <path d="M-27 -31H27M-27 31H27" stroke="#ffca71" stroke-linecap="round" stroke-width="9"/>
+  </g>
   {% else %}
-  {% for x in [157, 215] %}
-  <path transform="translate({{ x }} 86)" fill="#ffb5d8" stroke="#571950" stroke-width="3"
-        d="M0 16C-42 -12 -9 -27 0 -12C10 -27 42 -12 0 16Z"/>
-  {% endfor %}
+  <g transform="translate(187 -6) rotate(7)" stroke-linecap="round">
+    <path d="M-11 13C-11 5 -24 2 -24 -11A24 24 0 0 1 24 -11C24 2 11 5 11 13Z" fill="#ffcd53" stroke="#fff1ae" stroke-width="4"/>
+    <path d="M-11 19H11M-7 27H7" stroke="#c6a9ff" stroke-width="6"/>
+    <path d="M-34 -8H-45M34 -8H45M-27 -31L-34 -39M27 -31L34 -39M-5 9L-8 -8L0 -2L8 -8L5 9" fill="none" stroke="#ffebae" stroke-width="5"/>
+  </g>
   {% endif %}
 </svg>

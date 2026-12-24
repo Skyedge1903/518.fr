@@ -33,11 +33,13 @@ L’accueil associe le globe à Services, A* à Algorithmie, les fluides à Arti
 
 ## Illustrations des articles
 
-La spirale ASCII garde le cadre 800 × 450 du lecteur. Sa vignette correspond au premier état de la scène. En bas de page, le centre de la bibliothèque est cadré en CSS. Un clic ouvre le JPEG entier.
+La spirale ASCII garde le cadre 800 × 450 du lecteur. Sa vignette correspond au premier état de la scène. Le lecteur conserve le canevas de la spirale hors champ et suspend l’animation. La Galerie des curiosités ouvre les trois œuvres dans une fenêtre modale. Le voile violet et le recadrage de la bibliothèque ne s’appliquent qu’à la vignette. Les flèches permettent de parcourir les œuvres et Échap ferme la galerie.
 
 La rose reprend le plan d’ouverture de l’épisode 008, avec sa trajectoire de caméra parcourue dans les deux sens pour fermer la boucle. Glisser pour tourner, cliquer ou appuyer sur Espace pour suspendre et reprendre. Les flèches permettent un réglage fixe. La préférence de mouvement réduit démarre en pause. Sans WebGL 2, le portrait fixe reste visible.
 
-Le fichier `desktop/images/rose.bin` contient les 13 pièces du modèle de Clément. Chaque bloc commence par trois entiers uint32 little-endian (identifiant, nombre de coordonnées, nombre d’indices), puis les coordonnées float32 et les indices uint32. `desktop/styles/rose.js` associe matériaux et éclairages au maillage. Le chargement de Three.js 0.185.1, distribué localement sous licence MIT dans `desktop/experiments/vendor/three-r185`, se déclenche à proximité de la rose. Les anciennes expériences gardent leur version de Three.js.
+Le fichier `desktop/images/rose.bin` contient les 13 pièces du modèle de Clément. Chaque bloc commence par trois entiers uint32 little-endian (identifiant, nombre de coordonnées, nombre d’indices), puis les coordonnées float32 et les indices uint32. `desktop/styles/gallery.js` associe matériaux et éclairages au maillage. Le chargement de Three.js 0.185.1, distribué localement sous licence MIT dans `desktop/experiments/vendor/three-r185`, se déclenche à proximité de la rose. Les anciennes expériences gardent leur version de Three.js.
+
+Le maillage de l’horloge est extrait de `horloge_steampunk.3mf`. Les coordonnées du fichier `desktop/images/horloge.bin` sont centrées sur le cadran, avec les axes du modèle transformés en (y, z, x) et une échelle de 1/100. Les blocs 0 à 9 correspondent aux matériaux du 3MF, 10 à 14 aux roues, 15 et 16 aux aiguilles et 17 aux deux contours du boîtier sans indices. Le mouvement des pièces est illustratif. Les deux modèles partagent les mêmes commandes de rotation et de pause. Chaque vue conserve son état pendant l’agrandissement.
 
 ## Interactions locales
 
